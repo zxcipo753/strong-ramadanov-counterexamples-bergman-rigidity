@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: Please cite the manuscript when using the results or the accompanying verification program.
+message: Please cite the manuscript when using the results, the verification program or the Lean library.
 type: software
 title: Strong Ramadanov counterexamples in dimensions N ≥ 6. Bergman logarithms and rigidity on Reinhardt and Hartogs domains
 authors:
@@ -10,7 +10,7 @@ authors:
   given-names: Qian
   email: qianpeng@student.unimelb.edu.au
   orcid: https://orcid.org/0009-0009-2486-2485
-version: v1.0.0
+version: v1.1.0
 date-released: '2026-12-26'
 license: CC-BY-4.0
 keywords:
@@ -36,5 +36,5 @@ preferred-citation:
     orcid: https://orcid.org/0009-0009-2486-2485
   year: 2026
   month: 12
-  version: v1.0.0
+  version: v1.1.0
   date-released: '2026-12-26'

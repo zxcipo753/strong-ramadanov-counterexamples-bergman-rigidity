@@ -5,7 +5,7 @@
 [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485)  
 December 26, 2026 · [Correspondence](mailto:qianpeng@student.unimelb.edu.au)
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Exact calculations](verify.py) · [Citation metadata](CITATION.cff)
+[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Lean 4 archive](ramadanov-lean4-l89.tar.xz) · [Exact calculations](verify.py) · [Citation metadata](CITATION.cff)
 
 ## Two conditions on the boundary
 
@@ -50,6 +50,22 @@ Theorem 7 removes the bounds for rotational annuli in dimensions two through fiv
 
 The unrestricted strong problem in dimensions two through five and the unrestricted classical problem in higher dimensions remain outside these results.
 
+## Scope of the Lean 4 proofs
+
+The [Lean library](ramadanov-lean4-l89.tar.xz) proves parts of Theorems 1 and 2 and selected implications of Theorems 3–9. None of the nine numbered statements is formalized in full under the definitions of the paper.
+
+- **Theorem 1.** Both analytic defining solutions and the stated topology are proved in all the indicated dimensions. The proof excludes local ambient biholomorphic sphere charts. Extending an intrinsic CR equivalence to such a chart remains external.
+- **Theorem 2.** For the $S^5$ family, the radial logarithmic jet bounds hold for the series on the right of (17). Their transfer to the Euclidean Bergman kernel assumes the harmonic system, its addition law, the vanishing of the complementary functions on the zero section, exact norm identities and density. Constructing this system for the domains remains external.
+
+To check the archived evidence with Python 3 and its standard library, run
+
+```sh
+tar -xJf ramadanov-lean4-l89.tar.xz
+(cd LEAN_BUNDLE && python3 -B check_bundle.py)
+```
+
+The checker reads the complete compressed export and verifies its SHA-256, the declaration index, source inventory, axiom reports and saved kernel transcripts. It runs no new kernel replay. Inside the archive, read the scope clarifications in `README.md` together with `SCOPE_MANIFEST.md` and the types in `verification/statements.log`. The manuscript hash there identifies the published source used for the audit. The theorem statements and their line numbers are unchanged.
+
 ## Reproduce the calculations
 
 The verifier uses only the Python standard library. It was tested on CPython 3.8.10 and 3.13.5. Run from the directory containing this file.
@@ -88,6 +104,6 @@ tectonic --keep-logs --reruns 3 --outdir build main.tex
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-The manifest covers the seven other files in the archive. The build directory is separate from the distributed files.
+The manifest covers the eight other release files, including the Lean archive. The build directory is separate from the distributed files.
 
 Copyright © 2026 Peiwei Wu and Qian Peng. The manuscript and verification program are distributed under [Creative Commons Attribution 4.0 International](LICENSE).

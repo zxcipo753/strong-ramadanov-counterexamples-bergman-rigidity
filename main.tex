@@ -3000,9 +3000,24 @@ continuation, prime-power tail, moment determinacy, argument in
 arbitrary symmetric powers, integrations by parts, and geometric
 rigidity are proved in the text.
 
-\section*{Acknowledgments}
-This work was developed with AI assistance from Antigravity and Codex for proof exploration, computational verification, and manuscript drafting. All mathematical claims, derivations, and final text were verified by the authors, who take full responsibility for the content.
+\section*{Formalization}
+\addcontentsline{toc}{section}{Formalization}
+In Lean 4 we constructed both families of analytic defining solutions, proved the stated topological properties, excluded local ambient biholomorphic sphere charts and established the radial logarithmic jet bounds for the series on the right of (17), leaving the extension of intrinsic CR equivalences and the harmonic decomposition identifying this series with the Euclidean Bergman kernel outside the formalization.
 
+For the $S^5$ family the transfer to the kernel in Theorem~\ref{thm:separate}
+assumes entire functions satisfying the real addition formula, one
+complementary function per block vanishing on the zero section, and
+exact $L^2$ norms of finite linear combinations. It also assumes that
+finite sums with coefficient norm at most one are dense in the
+holomorphic $L^2$ unit ball. For Theorems~\ref{thm:reinhardt}--\ref{thm:ellipsoid}
+the library proves selected implications, including the sine-profile
+and affine-ball converses. None of the nine numbered theorems is
+formalized in full under the definitions of this paper.
+
+\section*{Acknowledgments}
+This work was developed with AI assistance from Antigravity and Codex for proof exploration, computational verification, Lean 4 formalization, and manuscript drafting. All mathematical claims, derivations, and final text were verified by the authors, who take full responsibility for the content.
+
+\clearpage
 \phantomsection
 \addcontentsline{toc}{section}{References}
 \begingroup
