@@ -1,0 +1,34 @@
+{
+  "title": "Strong Ramadanov counterexamples in dimensions N ≥ 6. Bergman logarithms and rigidity on Reinhardt and Hartogs domains",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publisher": "Zenodo",
+  "publication_date": "2026-12-26",
+  "version": "v1.0.0",
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>For every complex dimension N = 5 + k ≥ 6 we construct a bounded strictly pseudoconvex domain in complex Euclidean space whose Cheng–Yau defining function extends real analytically across the entire boundary, although no nonempty open boundary patch is spherical. The domain retracts onto the five-sphere. At each point where the fiber collapses, the logarithmic coefficient of the diagonal Bergman kernel has vanishing order at most 5 times the binomial coefficient (2k + 16 choose 4) along the inward radial curve in the zero section. The order is at most one for 6 ≤ N ≤ 20. This separates the strong Ramadanov condition from infinite-order vanishing of the Bergman logarithm. A second construction has core the six-sphere for N ≥ 7.</p><p>In every dimension N ≥ 2 we prove that a smoothly bounded strictly pseudoconvex complete Reinhardt domain has flat Bergman logarithm exactly when it is a diagonal ellipsoid. For radially varying Hermitian ellipsoid fibers collapsing simply over a ball or an annulus, we use symmetric powers of the moment matrices to classify the log-flat domains. The ball case gives a linear ellipsoid. The annular case gives a sine profile multiplied by a Hermitian matrix exponential and has locally spherical boundary.</p><p>For collapsing ball fibers over arbitrary smooth bounded planar domains, we characterize the strong condition by a scalar curvature equation without rotational symmetry of the base. Its solutions have curvature −2 under explicit bounds in dimensions two through five and under a dimension-dependent uniform smallness condition in every dimension. Further results treat rotational annuli, rational squared radii, real ellipsoids and nonsymmetric perturbations in complex dimension two.</p>",
+  "keywords": [
+    "Ramadanov conjecture",
+    "Bergman kernel",
+    "Fefferman obstruction",
+    "Cheng–Yau equation",
+    "Grauert tubes",
+    "complete Reinhardt domains",
+    "Hartogs domains",
+    "CR sphericity"
+  ]
+}

@@ -1,0 +1,3214 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage[textwidth=6.28in,textheight=9in,headheight=14pt,headsep=16pt,footskip=26pt,centering]{geometry}
+\usepackage{microtype,booktabs,enumitem,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,66,90}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered,pdfencoding=auto,
+  pdftitle={Strong Ramadanov counterexamples in dimensions N ≥ 6. Bergman logarithms and rigidity on Reinhardt and Hartogs domains},
+  pdfauthor={Peiwei Wu and Qian Peng}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem*{shoot}{Lemma (Shooting)}
+\newtheorem*{boundarylemma}{Lemma (Endpoint regularity)}
+
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\taylor}{\mathrel{\sim_{\mathrm{Tay}}}}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2em,itemsep=.3em,topsep=.35em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Peiwei Wu and Qian Peng}
+\fancyhead[R]{\small\itshape The Ramadanov problems}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.35em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\title{\vspace{-2.2em}\Large\bfseries Strong Ramadanov counterexamples in dimensions \(N\ge 6\)\\[6pt]
+\large\mdseries Bergman logarithms and rigidity on Reinhardt and Hartogs domains}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $N=5+k\ge6$ we construct a bounded strictly pseudoconvex
+domain in $\C^N$ whose Cheng--Yau defining function extends real
+analytically across the boundary, although no open boundary patch is
+spherical. The domain retracts onto $S^5$. At every point where its
+ball fiber collapses, the Bergman logarithmic coefficient has order
+at most $5\binom{2k+16}{4}$ along the inward radial curve in the zero
+section, and at most one for $6\le N\le20$. Thus the examples disprove
+the strong Ramadanov conjecture while failing the classical hypothesis.
+
+We prove that a smoothly bounded strictly pseudoconvex complete
+Reinhardt domain has flat Bergman logarithm precisely when it is a
+diagonal ellipsoid. We also classify log-flat domains with radially
+varying Hermitian ellipsoid fibers over balls and annuli, allowing the
+principal axes to vary. For ball fibers over an arbitrary planar domain
+we characterize the strong hypothesis by a scalar curvature equation.
+We obtain local sphericity under explicit curvature bounds in dimensions
+two through five and under a uniform smallness condition in every
+dimension.
+\end{abstract}
+
+\section{The two boundary conditions}\label{sec:1}
+
+Consider a domain $|w|^2<t(z)$ over a complex manifold, where $t$ is
+positive inside and vanishes at the boundary of the base. As the base
+point approaches a zero of $t$, the whole sphere in its fiber collapses.
+Two boundary expansions can detect this collapse. The first determines
+whether the Cheng--Yau solution is smooth. The second records the
+logarithmic singularity of the Bergman kernel. We shall construct a domain on which
+the first expansion is analytic while the second has a nonzero
+logarithmic jet at every collapse point. We then ask what each condition
+forces when the base or the fibers have additional symmetries.
+
+For a positive defining function \(v\) in complex dimension \(n\) put
+\begin{equation}\label{eq:1}
+ J_n^+(v)=(-1)^n\det M(v)
+ =(-1)^n\det\begin{pmatrix}v&v_{\bar j}\\v_i&v_{i\bar j}\end{pmatrix}
+ =v^{n+1}\det\big((-\log v)_{i\bar j}\big).
+\end{equation}
+The last equality follows by taking the Schur complement of \(v\).
+Admissibility means that \(-\log v\) is strictly plurisubharmonic.
+We write \(v_+\) for the admissible solution of \(J_n^+(v_+)=1\) with
+zero boundary values \cite{CY}. Thus \(\rho=-v_+\) satisfies
+\(-\det M(\rho)=1\) in either parity.
+
+The strong Ramadanov conjecture in the form of
+Gregorovic, Kossovskiy, Li and Shi \cite[Conjecture~1.1]{GKLS}
+asks whether \(v_+\in C^{n+2}(\overline D)\) forces local sphericity
+of the boundary of a smoothly bounded strictly pseudoconvex domain
+\(D\Subset\C^n\). Here local sphericity means local CR equivalence to
+the unit sphere. The Lee--Melrose expansion and Graham's obstruction
+criterion identify this regularity with vanishing of the Fefferman
+obstruction along the boundary, which in turn gives smoothness
+\cite{EXX,Graham,LM}. See also \cite[\S2.3]{EX} for the Euclidean
+obstruction flatness conjecture. Throughout, the adjective \emph{strong}
+refers to this defining-function condition.
+
+\begin{theorem}\label{thm:strong}
+For every \(N\ge6\) there is a bounded strictly pseudoconvex domain
+\(D_N\Subset\C^N\) with real analytic boundary such that \(v_+\) extends
+real analytically to a neighborhood of \(\overline D_N\) and no nonempty
+relatively open subset of \(\partial D_N\) is spherical. The domain
+deformation retracts onto \(S^5\) and its boundary is diffeomorphic to
+\(S^5\times S^{2N-6}\). Both are simply connected.
+
+For every \(N\ge7\) there is a second such family, with core \(S^6\)
+and boundary diffeomorphic to \(S^6\times S^{2N-7}\).
+\end{theorem}
+
+The classical Ramadanov conjecture concerns the expansion of the diagonal
+Bergman kernel for Euclidean Lebesgue measure \cite{EX,Feff,Ram}. We use the
+convention
+\[
+ K_D(Z,Z)=A(Z)v_+(Z)^{-N-1}+\Psi(Z)\log v_+(Z)
+\]
+when \(v_+\) is smooth. For general smooth boundaries we use any smooth positive defining
+function in its place. Both coefficients are smooth up to the boundary.
+The logarithmic coefficient is determined modulo a flat function, so its
+boundary jets are intrinsic to this expansion. The classical hypothesis
+is that all these jets vanish.
+
+To specify the curves used below, take the first family and write
+\(N=5+k\). In the coordinates of \eqref{eq:12}, the base is
+\(\sum_{j=0}^5 z_j^2=1\), \(|z|^2=\cosh r\), and the fiber is
+\(|w|^2<t(r)\), with \(t(R)=0\). Set \(\cosh^2R=125/2\) and
+\(\alpha=\sinh^{2/3}R\). For an ordered orthonormal pair
+\((\xi,\eta)\) in \(\R^6\) put
+\[
+ z(r)=\cosh(r/2)\xi+i\sinh(r/2)\eta,\qquad
+ \gamma_{\xi,\eta}(s)=\Phi(z(R-s),0),\quad s\ge0\ \text{small}.
+\]
+Here \(\Phi\) is the Euclidean chart in \eqref{eq:12}. The points
+\(\gamma_{\xi,\eta}(0)\) exhaust the collapse locus, and \(s\) is a
+transverse parameter since \(t(R-s)=\alpha s+O(s^2)\).
+
+\begin{theorem}\label{thm:separate}
+Let \(D_N\) belong to the \(S^5\) family of Theorem~\ref{thm:strong}.
+For every \(k=N-5\ge1\) and every pair \((\xi,\eta)\) as above,
+\[
+ \ord_{s=0}(\Psi\circ\gamma_{\xi,\eta})
+ \ \le\ 5\binom{2k+16}{4}.
+\]
+For each \(6\le N\le20\) the two polynomials \(U_k,V_k\in\mathbb Q[A_*]\) defined in
+Section~\ref{sec:7} are coprime. Consequently the trace
+and the first inward radial derivative cannot both vanish at any collapse
+point. For \(N=6\) the trace at every such point is
+\begin{equation}\label{eq:2}
+ \Psi(\gamma_{\xi,\eta}(0))=
+ \frac{74016}{390625}\,\frac{\coth^7 R}{\pi^6\sinh^4 R\,\alpha}>0.
+\end{equation}
+For \(13\le N\le16\) it is strictly negative at every such point.
+\end{theorem}
+
+Here the order is the least \(j\ge0\) with nonzero \(j\)th derivative.
+The theorem separates smooth solvability from the classical log-flatness
+hypothesis in each dimension \(N\ge6\). These domains leave the classical
+implication undecided. We make no assertion about the Bergman logarithm
+of the \(S^6\) family.
+
+\subsection*{The role of the radius and of the fiber}
+Kan's invariant K\"ahler--Einstein equation on a Grauert tube
+\cite[(5.1), Proposition~5.1]{Kan} gives a potential which diverges at
+a prescribed radius. For a potential \(\psi\) we need \(e^{-\psi}\) to
+extend analytically with a simple zero. In base dimension five the
+sixth-order equation in inverse coordinates is independent of the
+sixth coefficient of the unknown \(H\) in \eqref{eq:8}.
+The residual is proportional to
+\(\coth^2 R\,(\coth^2 R-1)(123\coth^2R-125)\).
+The last factor selects a finite radius. Sections~\ref{sec:2}
+and~\ref{sec:3} show that compatibility there controls the actual
+solution, including the free coefficient.
+
+On the nonzero fibers the geometry is related to the obstruction-flat
+circle and sphere bundles of Ebenfelt, Xiao and Xu
+\cite[Theorem~1.1]{EXX1}, \cite[Theorems~1.2--1.3 and Corollary~1.8]{EXX2}.
+Their Euclidean corollary concerns spheres over interior base points.
+Our profile reaches $r=R$, where one fiber coordinate supplies a
+volume-preserving chart. Sections~\ref{sec:4} and~\ref{sec:5} give
+the chart and the topological obstruction to sphericity.
+
+The logarithm requires a different limit. Compare the disk bundles over
+compact Hermitian symmetric spaces in \cite{EZ} and the high tensor powers
+in \cite[Theorems~1.9 and~1.11]{EXX3}. Evaluation on the zero section
+keeps the weight \(t^k\) fixed. We let the spherical harmonic degree tend
+to infinity. Sections~\ref{sec:6} and~\ref{sec:7} recover the logarithmic
+jets from the resulting moments. A sufficiently long zero jet would force
+a rational approximation to those moments and then an entire extension
+of the radial profile. Section~\ref{sec:8} rules out that extension.
+
+\subsection*{Classical rigidity}
+
+Multiplying a smooth defining function by a positive smooth factor
+preserves the log jet. Call the boundary \emph{log-flat} if all jets
+of $\Psi$ vanish there. Local sphericity implies log-flatness by
+locality and the ball kernel \cite{Feff,EXX3}. The converse is known
+in dimension two \cite{Ebe,GrahamB}. We treat several global classes
+in higher dimensions, leaving the unrestricted question open.
+
+\begin{theorem}[Complete Reinhardt domains]\label{thm:reinhardt}
+Let $D\Subset\C^N$, $N\ge2$, have smooth strictly pseudoconvex boundary
+and be complete Reinhardt, so decreasing the coordinate moduli
+independently preserves membership. Let $R_i$ be its axis radii.
+The boundary is log-flat if and only if
+\[
+                    D=\left\{z:\ \sum_{i=1}^N |z_i|^2/R_i^2<1\right\}.
+\]
+For a real analytic boundary it suffices that the full Taylor jet of
+$\Psi$ vanish at one boundary point on each axis.
+\end{theorem}
+
+Boichu--Coeur\'e \cite{BC} and Nakazawa \cite{Nak} treat $N=2$,
+where even the boundary value of $\Psi$ suffices \cite[p.~1661]{Ebe}.
+In higher dimensions the mixed jets at one axis
+constrain the moments but allow gaps among integer roots. Comparing
+pairs of axes by prime valuations fixes the slopes, and monotonicity
+in all indices removes the gaps. Section~\ref{sec:reich} also treats
+torus-invariant polarizations of projective space.
+
+For $k\ge1$ and a positive Hermitian matrix $A$, let
+$\mathcal E(A)=\{\xi\in\C^k:\xi^*A^{-1}\xi<1\}$. Its principal axes
+may vary with the base point in the next two results.
+
+\begin{theorem}[Annular base]\label{thm:matrixann}
+Let $L>0$, $s=(\pi/L)\log |z|^2$ and
+\[
+ D_A=\{(z,\xi)\in\C^*\times\C^k:0<s<\pi,\ \xi\in\mathcal E(A(s))\}.
+\]
+Assume $D_A$ has smooth strictly pseudoconvex boundary and $A$ is
+smooth Hermitian on $[0,\pi]$, positive definite inside, with
+$A(0)=A(\pi)=0$ and $A'(0),-A'(\pi)>0$. The boundary is log-flat
+if and only if it is locally spherical, and both hold precisely when
+\begin{equation}\label{eq:3}
+           A(s)=\sin s\, C\exp(sH)C^*,\qquad C\in{\rm GL}_k(\C),\quad H=H^*
+\end{equation}
+with constant $C,H$. For $A$ real analytic through $[0,\pi]$, a zero log
+jet at one inner collapse point suffices.
+\end{theorem}
+
+\begin{theorem}[Ball base]\label{thm:matrixball}
+Let $p\ge1$ and
+\[
+ \Omega_A=\{(z,\xi)\in\C^p\times\C^k: |z|<1,\ \xi\in\mathcal E(A(|z|^2))\}.
+\]
+Assume $\Omega_A$ has smooth strictly pseudoconvex boundary.
+Let $A(y)$ be smooth Hermitian on $[0,1]$, positive definite for $0\le y<1$,
+with $A(1)=0$ and $-A'(1)>0$. The boundary is log-flat if and only if
+$A(y)=(1-y)A(0)$. For $A$ real analytic through the closed interval,
+a zero log jet at one point with $|z|=1$, $\xi=0$ suffices.
+\end{theorem}
+
+The annular domain retracts onto its base and has fundamental group
+$\mathbb Z$. Its spherical charts may have monodromy. The ball case
+gives a single complex linear map onto a ball. In both cases the
+volume of each fiber determines only $\det A$. In
+Section~\ref{sec:matrix} we use all homogeneous degrees in the fiber
+to recover $A$ itself. The resulting ordinary differential equations
+have increasing order, yet only $k$ blocks of solutions can occur in
+the translation argument that excludes extra complex zeros.
+
+\subsection*{The strong hypothesis over a planar domain}
+
+We now allow arbitrary dependence on a planar base, keeping the unitary
+symmetry of the ball fibers. Let $U\Subset\C$ be a connected smoothly
+bounded domain of arbitrary connectivity. Let $t\in C^\infty(\overline U)$
+be positive in $U$ and vanish simply on $\partial U$. Set
+\begin{equation}\label{eq:4}
+ \begin{gathered}
+ D_t=\{(z,\xi)\in U\times\C^k:|\xi|^2<t(z)\},\quad N=k+1,\quad k\ge1,\\
+ \phi=-\log t,\qquad g=\phi_{z\bar z}>0,\qquad
+ \Delta=g^{-1}\partial_z\partial_{\bar z},\qquad K=-\Delta\log g .
+ \end{gathered}
+\end{equation}
+This normalization gives $K=-2$ for $t=1-|z|^2$. Neither $U$ nor $t$
+need be rotationally symmetric.
+
+\begin{theorem}[Planar base]\label{thm:planar}
+Under \eqref{eq:4}, $v_+\in C^{N+2}(\overline{D_t})$ if and only
+if the scalar expression $\mathcal C_k$ of \eqref{eq:40}--\eqref{eq:42}
+vanishes on $U$. Under each of the indicated curvature bounds,
+these conditions are equivalent to $K\equiv-2$.
+\[
+\begin{array}{c|cccc}
+ N&2&3&4&5\\ \hline
+ \text{curvature condition}&\text{none}&K\le4/3&K\le0&-15\le K\le0
+\end{array}
+\]
+For each $k\ge1$ there is also an $\epsilon_k>0$ depending only on
+$k$ such that the same equivalence holds if
+$\|K+2\|_\infty\le\epsilon_k$. In every dimension $K\equiv-2$ gives a smooth solution and local
+sphericity everywhere, including at fiber collapse.
+\end{theorem}
+
+In dimension two local sphericity already follows from the symmetry
+theorem of Curry and Ebenfelt~I \cite[Theorem~1.3]{CE}, applied to fiber
+rotation. For $k\ge2$, Webster's curvature criterion on the open sphere
+bundle is recalled in \cite[Remark~1.5]{EXX2}. The metric there is $kg$,
+so its value $-2/k$ corresponds to $-2$ here. Our task is to force the
+curvature from the defining equation and to reach the collapsed fibers.
+Sections~\ref{sec:scalar} and~\ref{sec:energy} do this without smallness
+of curvature derivatives. The bounds are sufficient and need not be optimal.
+
+For a rotational annulus the strong hypothesis forces the scalar sine
+profile without any curvature bound when $1\le k\le4$
+(Theorem~\ref{thm:rotational}). For rational $t$ it gives an explicit rational
+ball map in every dimension (Theorem~\ref{thm:rational}).
+Theorem~\ref{thm:ellipsoid} treats real ellipsoids using the local Fefferman
+obstruction, and Section~\ref{sec:conormal} treats nonsymmetric
+perturbations in dimension two. These concern the strong condition.
+The classical results above use infinite-order vanishing directly.
+The unrestricted strong question in dimensions two through five
+and the general case of ball topology are beyond the examples of
+Theorem~\ref{thm:strong}. Appendix~\ref{app:limits} gives the dimension
+threshold for the round construction, and Appendix~\ref{app:checks}
+describes the finite computations.
+
+\section{The radial boundary problem}\label{sec:2}
+
+For $m\ge2$, put $d=m+1$ and define
+\[
+ q(z)=\sum_{j=0}^m z_j^2,\quad X_m=\{q=1\},\quad U=|z|^2=\cosh r,
+ \qquad \omega=\left.\iota_{\sum z_j\partial_{z_j}}(dz_0\wedge\cdots\wedge dz_m)\right|_{X_m}.
+\]
+In coordinates $\xi=(z_1,\ldots,z_m)$ with $z_0\ne0$, the form is
+$z_0^{-1}d\xi_1\wedge\cdots\wedge d\xi_m$ by differentiation of $q=1$. Write
+$\omega=a_\omega\,d\xi$ in an arbitrary chart. Mixed complex derivatives transform
+tensorially under holomorphic coordinate changes, so $J_m^+(t)=|a_\omega|^2$ is chart
+independent.
+
+At $r>0$ real orthogonal transformations reduce $z$ to $(C,iS,0,\ldots,0)$ with
+$C=\cosh(r/2)$ and $S=\sinh(r/2)$. Indeed the real and imaginary parts are orthogonal and
+their squared lengths differ by one. In the preceding chart,
+\[
+ U_1=-2iS,\quad U_j=0\ (j>1),\qquad
+ (U_{i\bar j})=\operatorname{diag}(U/C^2,1,\ldots,1).
+\]
+For $\psi=-\log t=P(U)$ the first diagonal entry of its Hessian is
+$(UP_U+(U^2-1)P_{UU})/C^2=\psi''(r)/C^2$ and the others are $P_U=\psi'(r)/\sinh r$. The
+density $C^{-2}$ cancels. With $p=\psi'$ the two forms of the equation are
+\begin{equation}\label{eq:5}
+ p^{m-1}p'=e^{d\psi}A(r),\qquad
+ (-t')^{m-1}\big((t')^2-tt''\big)=A(r),\qquad A(r)=\sinh^{m-1}r.
+\end{equation}
+
+\begin{shoot} For every $R>0$ equation \eqref{eq:5} has a solution smooth and even at the
+center with $p,p'>0$ on $(0,R)$ and $\psi\to+\infty$ at $R$. Moreover $t=e^{-\psi}$ extends
+$C^1$ to $R$ with $t'(R)=-A(R)^{1/d}$.\end{shoot}
+
+\begin{proof} For initial value $a=\psi(0)$ use
+\[
+ \psi(r)=a+\int_0^r v\left(m\int_0^1 b^{m-1}
+ \left(\frac{\sinh(vb)}{vb}\right)^{m-1}e^{d\psi(vb)}\,db\right)^{1/m}dv .
+\]
+The quotient has value one at zero. On the closed unit ball about $a$ in the space of
+continuous even functions on $[-\delta,\delta]$, the argument of the root is bounded above
+and away from zero. The map has Lipschitz constant $O_a(\delta^2)$ and preserves the ball
+for small $\delta$, locally uniformly in $a$. This gives existence, uniqueness and
+continuous dependence near zero. The equation gains one derivative at a time and gives
+$p'(0)=e^{da/m}$. Smooth even functions of $r$ are smooth in $r^2$ on the one-sided
+interval, and $r^2$ is smooth in $U-1$. The Hessian at the center is positive with
+$P_U(1)=p'(0)$.
+
+The integral for $p^m$ and \eqref{eq:5} give $p,p'>0$ and continuation at every positive
+finite endpoint where $\psi$ stays bounded. At an infinite endpoint $\psi$ would diverge
+too, since $p$ is increasing. Let $R(a)$ be the maximal right endpoint. Changing variables
+to $\sigma=\psi(r)$ gives
+\begin{equation}\label{eq:6}
+ p(r)^d=d\int_a^{\psi(r)} e^{d\sigma}A(r(\sigma))\,d\sigma .
+\end{equation}
+For $0<r_0<R(a)$ the part after $\psi(r_0)$ bounds $p^d$ below by
+$A(r_0)(e^{d\psi}-e^{d\psi(r_0)})$. Integration of $dr=d\psi/p$ yields
+\begin{equation}\label{eq:7}
+ R(a)-r_0\le A(r_0)^{-1/d} e^{-\psi(r_0)}
+ \int_0^\infty(e^{dv}-1)^{-1/d}dv .
+\end{equation}
+The integral is finite at both ends. In particular $R(a)<\infty$. Continuous dependence
+through $r_0$ gives lower semicontinuity of $R(a)$. For upper semicontinuity apply
+\eqref{eq:7} to nearby initial values and then let $r_0\uparrow R(a)$. As $a\to+\infty$,
+\eqref{eq:7} at an arbitrary fixed $r_0$ whenever the solution reaches it gives $R(a)\to0$.
+As $a\to-\infty$, while $\psi\le a+1$ on $[0,M]$, the integral for $p^m$ bounds $p$ by $C_M
+e^{d(a+1)/m}$. A first rise by one before $M$ becomes impossible. Hence $R(a)\to\infty$.
+Choose $a$ giving the required $R$.
+
+Multiplying \eqref{eq:6} by $e^{-d\psi}$ gives a weighted average with mass tending to one.
+Its mass on each fixed initial segment tends to zero, and on the tail $A(r(\sigma))\to
+A(R)$. Thus $tp\to\alpha=A(R)^{1/d}$, proving the claim.
+\end{proof}
+
+The same proof works for $A(r)=\sinh^{m-1}r\cosh^b r$ with $b\ge0$, inserting
+$\cosh^b(vb')$ in the inner integral with integration variable $b'$. We use this
+observation for the projective-space tests.
+
+\section{Exactly one compatibility condition}\label{sec:3}
+
+Let $x=t/\alpha$, $s(x)=R-r$, $H=(tp/\alpha)^d$, $B(s)=A(R-s)/A(R)$ and $G=B(s(x))$.
+Formula \eqref{eq:6} gives on the inner collar
+\begin{equation}\label{eq:8}
+ s'=H^{-1/d},\qquad xH'=d(H-G),\qquad s(0)=0,\quad H(0)=1 .
+\end{equation}
+We write $F_j$ for the $j$th Taylor coefficient, including the factorial denominator.
+
+\begin{boundarylemma} The profile is smooth at $R$ if and only if $G_d=0$. If $G_d\ne0$ it
+fails to be $C^{d+1}$ there.\end{boundarylemma}
+
+\begin{proof} Continuity of $H$ gives $s\in C^1$. When $1\le j<d$ and $G\in C^j$,
+differentiate on $x>0$ and integrate back from a fixed small $b_0>0$ to obtain
+\[
+ H^{(j)}(x)=(x/b_0)^{d-j}H^{(j)}(b_0)
+       +d\int_{x/b_0}^1 v^{d-j-1}G^{(j)}(x/v)\,dv .
+\]
+The limit is $dG^{(j)}(0)/(d-j)$ by dominated convergence. The mean value theorem extends
+this derivative to zero. Iteration gives $H\in C^{d-1}$ and $s,G\in C^d$. At order $d$ the
+equation reads
+\begin{equation}\label{eq:9}
+ x(H^{(d)})'=-dG^{(d)}.
+\end{equation}
+If $G_d\ne0$, integration gives an unbounded $H^{(d)}$, incompatible with $t\in C^{d+1}$
+because $H=(-t'/\alpha)^d$ in inverse coordinates.
+
+For the converse, boundedness of $G^{(d)}$ first gives $H^{(d)}=O(1+|\log x|)$. In $d$
+derivatives of $H^{-1/d}$ the highest derivative enters linearly with bounded multiplier.
+The same holds for $s^{(d+1)}$ in $G^{(d+1)}$. Both are $O(1+|\log x|)$. Integration using
+$G_d=0$ now gives $G^{(d)}=O(x(1+|\log x|))$. Equation \eqref{eq:9} gives a finite limit of
+$H^{(d)}$. Once $H\in C^\ell$ for $\ell\ge d$, we have $G\in C^{\ell+1}$ and
+$G^{(d)}(x)/x=\int_0^1G^{(d+1)}(vx)\,dv$ is $C^{\ell-d}$. This proves $H\in C^{\ell+1}$ and hence
+smoothness by induction and inversion of $s$. The value of $H_d$ is free in the local
+recurrence.
+\end{proof}
+
+\subsection*{Analyticity at both endpoints}
+Suppose $G_d=0$. We show that the profile extends real analytically through both endpoints.
+At zero the integral contraction in Section~\ref{sec:2} works on even holomorphic functions
+on a small complex disk, using integration along the radial segment. The inner argument
+stays in a disk about $e^{da}$ avoiding zero if one uses a sufficiently small fixed ball
+about the constant $a$ and then shrinks the disk. The same estimates in the sup norm prove
+convergence there. In the interior use ordinary analytic ODE theory.
+
+At the resonant endpoint write \eqref{eq:8} as $xZ'=\mathcal F(x,Z)$, $Z=(s,H)$, with
+analytic right side near $(0,0,1)$. Choose an integer $M$ larger than a bound for
+$\|\mathcal F_Z\|$ in a fixed small complex neighborhood. Subtract the actual degree-$M$
+Taylor polynomial $P_M$ and set $W=(Z-P_M)/x^M$. Then
+\[
+ xW'+M W=R(x,W),\qquad
+ R(x,W)=x^{-M}\big(\mathcal F(x,P_M+x^M W)-xP_M'\big).
+\]
+The right side is analytic by Taylor agreement, $R(0,0)=0$, and $\|R_W\|<M$ on a small
+product neighborhood. On a small closed ball of functions about zero the map
+$W\mapsto\int_0^1 v^{M-1}R(vx,W(vx))\,dv$
+is a contraction and maps the ball into itself after shrinking the $x$ disk. Its
+holomorphic fixed point restricts to the smooth real solution by the same uniqueness on a
+real interval, since the actual $W$ is continuous and vanishes at zero. Smooth inversion in
+the endpoint lemma can therefore be replaced by analytic inversion.
+
+\subsection*{The resonant radii}
+Only the first $d$ coefficients of $s$ are needed to evaluate $G_d$. For a round base let
+$h=\coth R$, $u=h^2$, $B=(\cosh s-h\sinh s)^{m-1}$. Starting with $s_1=H_0=1$, use
+\begin{equation}\label{eq:10}
+ \begin{aligned}
+  G_j&=[x^j]B(s(x)),\quad H_j=\frac{dG_j}{d-j},\quad
+  s_{j+1}=\frac{[x^j]H^{-1/d}}{j+1}\quad(1\le j<d),\\
+  G_d&=[x^d]B(s(x)).
+ \end{aligned}
+\end{equation}
+The row for $m=1$ uses $A=1$. In even base dimension we display the single factor $h$ separately.
+
+\begin{center}\renewcommand{\arraystretch}{1.13}\begin{tabular}{@{}cl@{}}\toprule
+$m$ & $G_{m+1}$ \\ \midrule
+1 & $0$ \\
+2 & $-h(u-1)/4$ \\
+3 & $-2u(u-1)/27$ \\
+4 & $h(u-1)(37u-36)/256$ \\
+5 & $2u(u-1)(123u-125)/3125$ \\
+6 & $-h(u-1)(18899u^2-37228u+18225)/186624$ \\
+\bottomrule\end{tabular}\end{center}
+
+A second way to reproduce the table is to put $y(s)=t(R-s)/\alpha$ and start with $y=s$. At
+step $j$ let $e_j$ be the coefficient of $s^j$ in
+\begin{equation}\label{eq:11}
+ B(s)-(y')^{m-1}\big((y')^2-yy''\big).
+\end{equation}
+For $j<d$ add $e_js^{j+1}/((j+1)(d-j))$ to $y$. Indeed the linear change in
+the left side of the differential equation at this order is $d\,\delta y'-s\,\delta y''$.
+At $j=d$ we have $e_d=G_d$, since in coordinates $x=y(s)$ expression \eqref{eq:11}
+is $G-H+xH'/d$ with $H=(y')^d$, and all lower coefficients vanish. This argument works on
+finite jets before any assertion of higher regularity.
+
+For $m=5$ the direct coefficients $y_2,\ldots,y_6$ are
+\[
+ -\frac{2h}5,\quad \frac{25-9u}{150},\quad -\frac{8h^3}{375},\quad
+ -\frac{(7u+25)(17u-25)}{75000},\quad
+ \frac{h(11619u^2-23750u+11875)}{562500}.
+\]
+The tests for $m=2,3,4$ have no zero for $u>1$. For $m=5$ the extra factor has its simple
+zero at $u=125/123$, giving $\cosh^2R=125/2$. For $m=6$ the quadratic is negative at one
+and strictly increasing thereafter, so its larger root is also admissible. These are the
+radii used in Theorem~\ref{thm:strong}.
+
+\section{A Euclidean realization through the entire boundary}\label{sec:4}
+
+The quadric has one complex dimension fewer than its ambient space.
+We use one fiber coordinate to move along the holomorphic transverse line spanned by $z$.
+For a map $(z,w_1)\mapsto\lambda(w_1)z$ the volume factor is
+$\lambda^m\lambda'$. Prescribing it to be one determines the power in \eqref{eq:12}.
+
+Fix either $m=5$ or $m=6$ with its radius above. Let $N=m+k$, $k\ge1$, $w=(w_1,w')\in\C^k$,
+and take $c>d\sqrt{t(0)}$ real. Use the root positive on the positive real axis and set
+\begin{equation}\label{eq:12}
+ \begin{aligned}
+ \mathcal U_k&=\{(z,w)\in X_m\times\C^k:r<R,\ |w|^2<t(r)\},\qquad
+ V=t(r)-|w|^2,\\
+ \lambda&=(c+d w_1)^{1/d},\qquad \Phi(z,w)=(\lambda z,w'),\qquad
+ D=\Phi(\mathcal U_k),\qquad v_+\circ\Phi=V .
+ \end{aligned}
+\end{equation}
+The closure is compact since $|z|^2\le\cosh R$ and $|w|^2\le t(0)$. The domain is connected
+by contraction of $w$ and then of $\Im z$, preserving $q=1$ as in Section~\ref{sec:5}. The
+analytic extension of $t$ is negative just beyond $R$ since $t'(R)=-\alpha$. The entire
+boundary is $V=0$, $r\le R$. The differential is nonzero in the fiber when $w\ne0$, and
+equals $-\alpha\,dr$ at $w=0,r=R$.
+
+At $w\ne0$ a local outward defining function is $\psi+\log|w|^2$. Its Levi form is
+\[
+ \mathcal L_\psi(\zeta)+
+ \frac{|w|^2|\eta|^2-|\langle\eta,w\rangle|^2}{|w|^4}.
+\]
+Equality to zero requires $\zeta=0$, $\eta$ parallel to $w$, and complex tangency then
+requires $\eta=0$. At the collapsed fiber complex tangency gives $\partial U(\zeta)=0$. The
+Levi form of $-V$ there on the tangent space is $\alpha\mathcal L_U(\zeta)/\sinh
+R+|\eta|^2$, strictly positive off zero.
+
+In $M(V)$ the fiber Hessian is $-I_k$ and the mixed base-fiber Hessian vanishes. Its Schur
+complement restores $t$ in the scalar entry. The sign $(-1)^k$ from that block cancels the
+change in \eqref{eq:1}, so
+\begin{equation}\label{eq:13}
+ J_N^+(V)=J_m^+(t)=|a_\omega|^2.
+\end{equation}
+At $w=0$ the complex Hessian of $-\log V$ has positive blocks $\partial\bar\partial\psi$
+and $t^{-1}I_k$. By \eqref{eq:1} and \eqref{eq:13} it stays nonsingular along every fiber
+radius. It is positive definite throughout.
+
+The right half-plane branch is defined in a neighborhood of the compact closure. For
+$(Z,W')=\Phi(z,w)$ one has $q(Z)=\lambda^2$. Its square root on the sector $|\arg
+q(Z)|<2\pi/d$ equals $\lambda$ (in fact $|\arg q(Z)|<\pi/d$). Consequently
+$w_1=(\lambda^d-c)/d$, $z=Z/\lambda$, $w'=W'$, also for odd $d$. This gives injectivity
+near the closure. The $m$ tangent columns scale by $\lambda$ and the transverse column is
+$\lambda' z$. The volume pullback is
+\begin{equation}\label{eq:14}
+ \Phi^*(dZ\wedge dW')=\pm\lambda^m\lambda'\,\omega\wedge dw
+                       =\pm\omega\wedge dw .
+\end{equation}
+This proves biholomorphicity there. By \eqref{eq:13}--\eqref{eq:14}, $J_N^+(v_+)=1$ exactly
+in Euclidean coordinates. For $m=5$ the formula on the image is
+\[
+ v_+(Z,W')=t\!\left(\operatorname{arcosh}\frac{|Z|^2}{|q(Z)|}\right)
+          -\frac{|q(Z)^3-c|^2}{36}-|W'|^2.
+\]
+The image is specified by \eqref{eq:12}, which fixes the sheet.
+
+For uniqueness, the ratio of two positive $C^2$ defining solutions extends positively to
+the boundary. There their bordered determinants differ by the $(N+1)$st power of this
+ratio. To see this, factor each function as a common smooth defining function times a $C^1$
+factor and remove the derivatives of the factors using the border. Thus the ratio tends to
+one. At a positive interior maximum of the difference of the two logarithmic potentials the
+first Hessian is bounded above by the second, contradicting \eqref{eq:1} and positivity of
+both. Interchange the two solutions. The boundary regularity of the Cheng--Yau solution
+suffices for this comparison \cite{CY,LM,EXX}.
+
+Completeness also follows directly. For large $L$ the function $-v_++Lv_+^2$ is strictly
+plurisubharmonic in a collar by tangential positivity and the positive normal term at the
+boundary. Put $b=v_+-Lv_+^2$. The smooth difference of $-\log b$ and $-\log v_+$ has
+bounded Hessian, absorbed by $\mathcal L_{-b}/b$ after shrinking the collar. The remaining
+$|\partial b|^2/b^2$ bounds a positive multiple of the square of the derivative of $\log b$
+along real curves. Escape to the boundary has infinite length.
+
+\section{Topology and nonsphericity}\label{sec:5}
+
+Write
+\[
+ z=\sqrt{1+|y|^2}\,\xi+i y,\qquad \xi\in S^m,\quad y\in T_\xi S^m,
+ \qquad r=2\operatorname{arsinh}|y| .
+\]
+The inverse uses $\xi=\Re z/|\Re z|$, $y=\Im z$. The domain retracts onto the zero section
+by shrinking $w$ and $y$. In $TS^m\oplus\R^{2k}$ each unit direction $(Y,W)$ meets the
+boundary at one positive distance $b$. Indeed $b^2|W|^2-t(2\operatorname{arsinh}(b|Y|))$
+starts negative, reaches a nonnegative value and has positive derivative up to and at the
+meeting. This includes $W=0$ by $t'(R)<0$ and $Y=0$ by evenness at the center and the first
+term. The implicit function theorem gives a smooth radial graph with inverse fiber
+normalization. Since $(y,a)\mapsto y+a\xi$ trivializes $TS^m\oplus\R$, the boundary is
+$S^m\times S^{m+2k-1}$.
+
+If it were locally spherical everywhere, the spherical charts would give a developing map to
+the standard sphere that is everywhere a local diffeomorphism. Indeed by Poincaré--Alexander
+each transition germ
+extends uniquely to a global sphere automorphism. Continue a chosen chart along a path
+using these automorphisms. Subdividing a homotopy into chart rectangles gives path
+independence by simple connectivity of both sphere factors. See also Kloeckner and Minerbe \cite{KM} on developing
+maps. The image is open and compact. The map is thus a covering, trivial since the target
+is simply connected. Yet projection onto $S^m$ has a section, so $H_m$ is nonzero, unlike
+that of $S^{2N-1}$. This proves Theorem~\ref{thm:strong} apart from the strengthening below. The
+same retraction precludes ball topology or a convex realization of these domains.
+
+In fact no nonempty open piece of these boundaries is spherical. The defining function just
+constructed is real analytic on a neighborhood of the closure, including the center since
+the Taylor series there is even. In CR dimension at least two the Chern--Moser--Weyl tensor
+is analytic for an analytic strictly pseudoconvex defining function, and its identical
+vanishing characterizes local sphericity. See Reiter and Son \cite[Theorem~3.1]{RS}.
+Vanishing on an open set would imply vanishing on the entire connected boundary, contrary
+to the preceding argument. This statement concerns spherical neighborhoods, and does not
+require pointwise nonvanishing of the curvature tensor. This completes the proof of
+Theorem~\ref{thm:strong}.\hfill$\square$
+
+\section{The kernel at a collapsed fiber}\label{sec:6}
+
+From now through Section~\ref{sec:8}, $m=5$. Use $d\mu=|a_\omega|^2dV_\xi$, with $dV$
+ordinary real Lebesgue measure in complex coordinates. By \eqref{eq:14}, pulling functions
+back by $\Phi$ is unitary for the volume $d\mu\,dV_w$. Evaluation at $w=0$ kills every
+nonconstant homogeneous fiber term. Equivalently one can project orthogonally by averaging
+the fiber phase. Integration of the constant term over the ball of squared radius $t$ gives
+\begin{equation}\label{eq:15}
+ K_{D_N}(\Phi(z,0),\Phi(z,0))=\frac{k!}{\pi^k}K_k(z,z),
+\end{equation}
+where $K_k$ uses the measure $t^k d\mu$ on $\{r<R\}\subset X_5$.
+
+Use the angular probability measure on ordered orthonormal two-frames $(\xi,\eta)$ in
+$\R^6$ and write $z=C\xi+iS\eta$. The radial factor of $d\mu$ is $(\pi^5/12)\sinh^4 r\,dr$.
+Indeed in the chart of Section~\ref{sec:2} the radial and in-plane rotation directions give
+$C/2$ and $C$, with density $C^{-2}$. The other four pairs give $(CS)^4$. Multiply by
+$|S^5||S^4|=8\pi^5/3$.
+
+\subsection*{Harmonics and their weighted norms}
+The harmonic decomposition can be obtained directly from the real sphere. On the real
+sphere take an orthonormal basis for the degree-$\ell$ spherical harmonics with probability
+surface measure, and continue their homogeneous harmonic polynomials to $X_5$. They have
+dimension
+\[
+ d_\ell=\binom{\ell+5}5-\binom{\ell+3}5=n^2(n^2-1)/12,\qquad n=\ell+2 .
+\]
+The standard harmonic decomposition follows by splitting polynomials into harmonic pieces
+times powers of the squared norm and using polynomial density on the real sphere. The
+degree spaces are irreducible under rotations. For instance the stabilizer of one point
+fixes a single line in each degree, since its invariant harmonics obey the zonal equation
+$(1-U^2)P''-5UP'+\ell(\ell+4)P=0$ with unique polynomial solution up to scale. Projecting
+the point evaluation vector onto any invariant summand therefore gives either itself or
+zero. Rotations of the vector span the space. Distinct degrees are inequivalent by their
+dimensions.
+
+These spaces exhaust the holomorphic Hilbert space as well. Restriction to the compact real
+sphere is continuous by interior evaluation bounds, is equivariant and is injective by
+holomorphic uniqueness on a maximal totally real slice. The orthogonal complement of the
+closed span, if nonzero, would have some nonzero harmonic projection after restriction.
+Taking the adjoint of that equivariant projection would give a copy of this degree in the
+complement. Its restriction must be the unique copy in $L^2(S^5)$, contradicting
+injectivity. This avoids any polynomial approximation assumption on the tube.
+
+The reproducing sum for each degree on the real sphere is $d_\ell
+C_\ell^2(\xi\cdot\eta)/C_\ell^2(1)$ by the zonal equation and the trace, where the
+superscript of $C_\ell^2$ is the Gegenbauer parameter. Polarizing and continuing to
+$(z,\bar z)$ replaces the argument by $\cosh r$. Explicitly
+\[
+ C_\ell^2(\cosh r)=\frac{n\cosh(nr)-\coth r\,\sinh(nr)}{2\sinh^2 r}.
+\]
+This follows by taking half the derivative in $U$ of $\sinh(nr)/\sinh r$, or by the zonal
+equation. Rotation invariance makes the weighted Gram matrix scalar in each degree. Its
+scalar is obtained by integrating the reproducing sum and dividing by $d_\ell$. Thus each
+degree contributes $d_\ell$ times its zonal value divided by the radial integral of that
+value.
+
+\subsection*{An exact Laplace representation}
+Set $s=R-r$, $S(s)=\sinh(R-s)$, $H_r=\coth r$, $T(s)=t(R-s)$, and extend $t$ evenly to
+$[-R,R]$. Define, for integers $n\ge2$,
+\begin{equation}\label{eq:16}
+ \begin{aligned}
+ D(n)&=e^{-nR}\int_{-R}^R e^{nr}
+ (n\sinh^2 r-\sinh r\cosh r)t(r)^k\,dr
+       =\int_0^{2R} e^{-ns}f(s)\,ds,\\
+ f(s)&=\frac{(S^3T^k)'(s)}{S(s)},\qquad
+ Q(n)=\frac{n^2(n^2-1)}{D(n)} .
+ \end{aligned}
+\end{equation}
+In the first integral, integration by parts removes the factor $n$.
+There are no endpoint terms since $k\ge1$, and
+$f=3SS'T^k+S^2(T^k)'$ is regular at $s=R$. In particular, setting
+\[
+ I_\ell=\int_0^R C_\ell^2(\cosh r)\sinh^4 r\,t(r)^k\,dr
+\]
+gives $D(n)=4e^{-nR}I_\ell>0$ by evenness and the norm formula.
+The exponential bracket below equals
+$4e^{-nR}\sinh^2r\,C_\ell^2(\cosh r)$. Thus the factors of four cancel,
+as do the factors of $12$ from the radial measure and the multiplicity.
+Equation \eqref{eq:15} gives
+\begin{equation}\label{eq:17}
+ K_{D_N}(\Phi(z,0),\Phi(z,0))=
+ \frac{k!}{\pi^N\sinh^2 r}\sum_{n\ge2} Q(n)
+ \left((n-H_r)e^{-ns}+(n+H_r)e^{-n(R+r)}\right).
+\end{equation}
+There is no further volume factor by \eqref{eq:14}. At $r=0$ the expression is
+read by its removable limit, or directly from the zonal expansion.
+
+\section{The logarithmic coefficient}\label{sec:7}
+
+Repeated integration by parts gives the full large-$n$ expansion
+$D(n)\sim\sum_{j\ge0}f^{(j)}(0)n^{-j-1}$, beginning with $\sinh^2R\,\alpha^k k!n^{-k}$.
+Write the Laurent expansion of $Q(n)$ as a polynomial of degree $k+4$ plus $\sum_{j\ge1}q_j
+n^{-j}$. Define the formal series
+\[
+ F(s)=\sum_{j\ge1}q_j\frac{(-s)^{j-1}}{(j-1)!}.
+\]
+For a fixed frame, write $\taylor$ for equality of Taylor jets at $s=0$. On the zero section,
+\begin{equation}\label{eq:18}
+ \Psi(\Phi(z,0))\taylor \frac{k!}{\pi^N S(s)^2}\big(F'(s)+\coth(R-s)F(s)\big).
+\end{equation}
+Indeed the reflected exponential in \eqref{eq:17} is smooth near $s=0$. Summing the
+polynomial part of the other term gives only poles and smooth terms by differentiation of a
+geometric series. The log coefficient of $\sum_{n\ge2}n^{-j}e^{-ns}$ is
+$-(-s)^{j-1}/(j-1)!$, first by $-\log(1-e^{-s})$ and then by integration. Multiplication by
+$n$ is negative differentiation of that exponential series. For any integer $a\ge0$, a
+remainder $O(n^{-a-3})$ in $Q$ leaves a summable majorant $O(n^{-2})$ even after the extra
+factor $n$ and $a$ derivatives. The sum of the remainder is therefore $C^a$. This proves
+the jet identity without assuming convergence of the formal series. Also $\log T-\log s$ is
+smooth. The leading pole in \eqref{eq:17} is $N!/(\pi^N\alpha^{N+1}s^{N+1})$, in agreement
+with \eqref{eq:1}.
+
+\subsection*{Evaluation of the trace}
+We scale the variable so that the moment calculation is rational apart from a single free
+coefficient. Put $h=\coth R$, $\delta=h^{-2}=123/125$, $x=hs$ in this calculation,
+$b(x)=S(s)/S(0)$, $a(x)=T(s)/(\alpha s)$. Thus $b_j=(-1)^j\delta^{\lfloor j/2\rfloor}/j!$.
+Applying \eqref{eq:11} in the scaled coordinate gives
+\[
+ (a_0,\ldots,a_7)=\left(1,-\frac25,\frac{13}{125},-\frac8{375},
+ \frac{1501}{468750},-\frac{527}{1171875},A_*,
+ \frac45 A_*-\frac{15542}{341796875}\right).
+\]
+Here $A_*=a_6$ is fixed by the solution at the center. Put $Z_0=1$ and for $j\ge1$ set
+\begin{equation}\label{eq:19}
+ Z_j=\frac{(k+j)!}{k!}[x^j]a^k b^2+
+      \frac{(k+j-1)!}{k!}[x^{j-1}]a^k b b',
+ \qquad P(x)=\frac{1-\delta x^2}{\sum_{j\ge0}Z_j x^j}.
+\end{equation}
+The two terms in $Z_j$ come from \eqref{eq:16} before integration by parts. Consequently
+$Q(n)\sim n^{k+4}P(h/n)/(S(0)^2\alpha^k k!)$. At $k=1$, series division gives
+$P_7-P_6=-74016/390625$. In particular the free jet cancels. Since the value in
+\eqref{eq:18} uses $h q_1-q_2$, this proves \eqref{eq:2}.
+
+\subsection*{Fiber derivatives}
+ Formula \eqref{eq:18} also determines the full Taylor series at collapse. Write $\mathcal L_k(s)$ for its right side, including the prefactor, for $N=5+k$. With $u_w=|w|^2$ the joint series is
+\begin{equation}\label{eq:20}
+ \Psi(\Phi(z,w))\ \taylor\,
+ \sum_{j\ge0}\frac{\pi^j}{j!}\,u_w^j\mathcal L_{k+j}(s).
+\end{equation}
+Indeed we may take invariant smooth coefficients by averaging on the product chart, using
+\eqref{eq:14} and the rotations of the base and fiber. For fixed $s>0$ orthogonal
+projection to homogeneous fiber degree $j$ gives the coefficient of $u_w^j$ in the diagonal
+kernel as
+$(k+j)! K_{k+j}(z,z)/(\pi^k j!)$. For example on the first fiber axis only the monomial
+$w_1^j$ survives, with squared norm $\pi^k j!T^{k+j}/(k+j)!$ on the fiber, by elementary
+ball integration. On the expansion side, after $j$ differentiations in $u_w$ at zero, only
+the terms leaving $\log(T-u_w)$ undifferentiated can contain a logarithm of $s$. All other
+factors have smooth coefficients times finite powers of $T$ or its reciprocal. Smooth
+invariant functions have smooth one-sided profiles in $u_w$ by evenness on that axis.
+Comparing the log terms with \eqref{eq:15}--\eqref{eq:18} in dimension $5+k+j$ proves
+\eqref{eq:20} for each $j$. No interchange of infinite Taylor sums at the corner is used.
+
+\subsection*{Coprimality in dimensions six through twenty}
+ For $6\le N\le20$ at least one of the value and the first inward radial derivative in \eqref{eq:18} is nonzero. This refinement uses a finite rational certificate. Simultaneous vanishing would give $q_2=h q_1$ and $q_3=q_1$, since $(\coth(R-s))'|_{s=0}=h^2-1$. In the notation of \eqref{eq:19} this would force a common root of the two polynomials in $A_*$ given by
+\[
+ U_k=P_{k+6}-P_{k+5},\qquad V_k=P_{k+7}-\delta P_{k+5}.
+\]
+The degree of $a_j$ in $A_*$ is at most $\lfloor j/6\rfloor$. This follows from
+\eqref{eq:11} because the free parameter first occurs in degree six of $a$ and the equation
+for $a$ uses $a,xa',x^2a''$ with products of additive degree. Indeed for $y=xa$ the term
+$yy''$ is $a(2xa'+x^2a'')$. Products and inversion of a series with constant term one
+preserve this degree bound, as does \eqref{eq:19}. For $1\le k\le15$ both degrees are at
+most three. The following table records the degrees and the degree of the gcd in
+$\mathbb Q[A_*]$.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+ $k$ & $1$ & $2$--$4$ & $5$ & $6$--$10$ & $11$ & $12$--$15$\\ \midrule
+ $\deg U_k$ & 0&1&1&2&2&3\\
+ $\deg V_k$ & 1&1&2&2&3&3\\
+ $\deg\gcd(U_k,V_k)$ & 0&0&0&0&0&0\\ \bottomrule
+\end{tabular}
+\end{center}
+For an explicit reproduction, evaluate \eqref{eq:11} through degree 22 at
+$A_*=0,1,2,3,4$. Form the coefficients of \eqref{eq:19} at each node, or
+equivalently use the derivative in \eqref{eq:16}. For each row of values $w_i$,
+form $\sum_{j=0}^4\binom{A_*}{j}(\nabla^j w)_0$, where
+$(\nabla w)_i=w_{i+1}-w_i$. Divide the two resulting polynomials
+successively with remainder. The last nonzero remainder, counting the
+last nonzero divisor for an exact division, is constant in every case.
+These finite rational computations are implemented in the companion
+verifier. They exclude a simultaneous zero for any shooting parameter.
+
+\subsection*{The sign depends on the dimension}
+Equations \eqref{eq:18} and \eqref{eq:19} give the trace at every collapse point as
+\[
+ \Psi(\gamma_{\xi,\eta}(0))
+ =-\frac{h^{k+6}}{\pi^{5+k}\sinh^4 R\,\alpha^k}U_k(A_*).
+\]
+For $8\le k\le11$ the polynomial $U_k$ has degree two.
+For the integers $\mu,e$ in the table write
+$10^{-e}U_k((\mu+X)/10^6)=aX^2+bX+c$. Rational substitution gives
+the indicated integer parts.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+ $k$ & $N$ & $\mu$ & $e$ & $\lfloor a\rfloor$ & $\lfloor b\rfloor$ & $\lfloor c\rfloor$\\\midrule
+ 8 & 13 & 54 & 6 & 2 & 0 & 16\\
+ 9 & 14 & 52 & 8 & 1 & $-2$ & 10\\
+ 10 & 15 & 52 & 9 & 6 & $-4$ & 22\\
+ 11 & 16 & 52 & 11 & 3 & $-3$ & 3\\\bottomrule
+\end{tabular}
+\end{center}
+The unit intervals alone imply $a>0$ and $b^2<4ac$ in all four rows.
+Thus $U_k$ is positive on the entire real line, giving strictly
+negative traces in these dimensions. For $k=1$, \eqref{eq:2} has the opposite
+sign. The bound for arbitrary $k$ below uses neither the gcds nor
+these signs.
+
+\section{A finite obstruction in every fiber dimension}\label{sec:8}
+
+We now prove the all-dimensional assertion of Theorem~\ref{thm:separate}. The special
+multiplicities in \eqref{eq:17} imply that vanishing of sufficiently many log coefficients
+forces a rational recurrence. Its consequence for $T$ is impossible.
+
+\subsection*{A rational approximation forced by vanishing}
+Set $L=5\binom{2k+16}{4}$. Suppose \eqref{eq:18} vanishes through degree $L$. Then
+$F'+\coth(R-s)F=O(s^{L+1})$ formally. Since $S'/S=-\coth(R-s)$,
+we have $(F/S)'=O(s^{L+1})$, so $F$ agrees with a constant times $S$
+through degree $L+1$. Now $S''=S$ gives $q_{j+2}=q_j$ for $1\le j\le L$.
+Replace the negative part of
+$Q$ by $(q_1 n+q_2)/(n^2-1)$ and keep its polynomial part. This gives $Q_*=P_*(n)/(n^2-1)$,
+$\deg P_*=k+6$, differing from $Q$ by $O(n^{-L-3})$ at infinity. Hence
+\[
+ D_*(n)=\frac{n^2(n^2-1)^2}{P_*(n)},\qquad
+ D(n)-D_*(n)=O(n^{-L-2k-7}).
+\]
+This is a statement about expansions at infinity. The strictly proper fraction $D_*$ is the
+Laplace transform on a right half-plane of an entire exponential polynomial $f_*$, by
+partial fractions. A term $(n-\lambda)^{-a}$ corresponds to $s^{a-1}e^{\lambda s}/(a-1)!$.
+Thus $f_*$ is in a differentiation-invariant space of dimension at most $k+6$. Matching
+jets gives
+\begin{equation}\label{eq:21}
+ \begin{aligned}
+ f-f_*&=O(s^{L+2k+6}),\qquad E=S^3T^k,\\
+ E_*(s)&=\int_0^s S(v)f_*(v)\,dv,\qquad E-E_*=O(s^{L+2k+7}).
+ \end{aligned}
+\end{equation}
+All orders in \eqref{eq:21} mean Taylor agreement of smooth functions. The derivatives of
+$E_*$ including itself span a space of dimension at most $2(k+6)+1$, since multiplication
+by $S$ uses two exponentials and integration adds at most one dimension.
+
+\subsection*{From a finite jet to a differential identity}
+The function $E_*$ is an exponential polynomial, but taking a $k$th
+root need not preserve this property. We therefore eliminate the root
+from the radial equation before using finite dimensionality. For a
+variable $E$ put
+\begin{equation}\label{eq:22}
+ \begin{aligned}
+ W&=E'S-3ES',\qquad B=W(ES)'-W'ES,\\
+ \mathcal P(E)&=(6-6k)E'SWB-(18+10k)ES'WB\\
+              &\quad+4kESW'B+kESWB'.
+ \end{aligned}
+\end{equation}
+For $T=(E/S^3)^{1/k}$ one has $T'/T=W/(kES)$ and
+\begin{equation}\label{eq:23}
+ \frac{(T')^4((T')^2-TT'')}{S^4}
+       =\frac{T^6 W^4B}{k^5 E^6 S^{10}} .
+\end{equation}
+The logarithmic derivative of \eqref{eq:23} multiplied by $kESWB$ is \eqref{eq:22}. For the
+actual profile \eqref{eq:23} equals one, so $\mathcal P(E)=0$. By \eqref{eq:21}, $\mathcal
+P(E_*)$ vanishes at least to order $L$, since at most three derivatives occur.
+
+Each term in \eqref{eq:22} has four factors from derivatives of $E$ of order zero or higher
+and four from derivatives of $S$. Products of these types span a differentiation-invariant
+space of dimension at most
+$\binom{2k+13+3}{4}\binom{2+3}{4}=L$ by symmetric powers. A function in such a space solves
+a monic constant-coefficient linear equation of order at most $L$ by Cayley--Hamilton. Its
+first $L$ zero initial data imply that it is identically zero. Thus $\mathcal
+P(E_*)\equiv0$.
+
+Near $s=0$, $E_*/S^3$ has a zero of multiplicity $k$ with leading coefficient $\alpha^k$.
+Choose its analytic root $T_*=\alpha s+O(s^2)$. In the punctured collar \eqref{eq:23} for
+$T_*$ tends to one, with all factors used for logarithmic differentiation nonzero. Equation
+\eqref{eq:22} makes it constant, so $T_*$ solves \eqref{eq:5} in the inward coordinate.
+Factoring $T_*^k-T^k$ costs $k-1$ orders in \eqref{eq:21}, so $T_*-T=O(s^{L+k+8})$. In
+particular the coefficient of $s^7$ agrees. For degrees above seven the slope in
+\eqref{eq:11} never vanishes, so all Taylor coefficients agree.
+
+The endpoint analyticity proved in Section~\ref{sec:3} now gives equality of
+the germs. By interior analyticity we obtain
+\begin{equation}\label{eq:24}
+ t(r)^k=E_*(R-r)/\sinh^3 r
+\end{equation}
+for every $0<r<R$.
+
+\subsection*{The divisor of the continued profile}
+The right side $U(r)$ is meromorphic on the plane, with possible poles only at $i\pi\mathbb
+Z$. It is regular and positive at zero by the real center limit. The positive root gives an
+even, real analytic germ of $t$ there by smooth evenness on the real axis. In particular
+$U$ is even and real under conjugation.
+
+Continue this germ along the imaginary axis and put $b(\theta)=t(i\theta)$. It is real and
+positive initially, $b'(0)=0$, $b''(0)>0$. The continued equation is
+\begin{equation}\label{eq:25}
+ (b')^4\big(bb''-(b')^2\big)=\sin^4\theta .
+\end{equation}
+We check that continuation never stops. At a zero or pole of $U$ of order $j\ne0$ (signed),
+a local branch has leading power $a=j/k$. In \eqref{eq:5} the leading term on the left then
+has coefficient $a^5$ times the sixth power of the nonzero leading coefficient and exponent
+$6a-6$. This comparison is valid on a slit disk by analytic continuation along paths
+avoiding the discrete divisor of $U$. It rules out poles everywhere. Away from $i\pi\mathbb
+Z$ it forces $a=1$. At the lattice, comparison with a fourth-order zero could instead allow
+$a=5/3$. To exclude this possibility, consider the positive imaginary axis. There, as long
+as the root stays positive with $b'>0$, \eqref{eq:25} gives $b''\ge (b')^2/b>0$. Thus
+neither a first zero nor a first loss of positive derivative is possible. At a finite
+endpoint $U$ is regular and its limit is nonzero, so the root continues. Evenness treats
+the other half-axis. This excludes zeros of $U$ at the lattice as well.
+
+Every zero of the entire function $U$ therefore has multiplicity $k$. Continuing the root
+around any closed curve gives trivial monodromy by the argument principle, so $t$ extends
+to an entire even function. It has at most exponential growth. Indeed $E_*$ is an
+exponential polynomial. Since $|\sinh(x+iy)|^2=\sinh^2x+\sin^2y$, $|\sinh r|$ has a uniform
+positive lower bound outside disjoint fixed small disks around $i\pi\mathbb Z$. The maximum
+principle fills the disks in \eqref{eq:24}. Cauchy's estimate gives the same growth for
+$t'$.
+
+Equation \eqref{eq:5} forces every zero of $t'$ onto $i\pi\mathbb Z$. By \eqref{eq:25} only
+its simple zero at zero remains. Thus $t'(r)/r$ is an even zero-free entire function of at
+most exponential growth. It is constant. To see this, take an entire logarithm $g$. The
+bound $\Re g\le C(1+|r|)$ and the Borel--Carathéodory inequality on disks of radii $2M,M$
+give $\max_{|r|\le M}|g|=O(1+M)$. Cauchy's estimates make $g$ affine, and evenness of its
+exponential forces the linear term to vanish. Now $t$ is quadratic, whereas the right side of
+\eqref{eq:5} is $\sinh^4 r$. This contradiction proves Theorem~\ref{thm:separate}.\hfill$\square$
+
+\section{Complete Reinhardt domains}\label{sec:reich}
+
+In the examples of Theorem~\ref{thm:separate}, a single inverse power of a
+moment expansion can detect the logarithm. We now reverse the question.
+If all such powers disappear, when does an asymptotic expansion
+determine the moments exactly? We first establish the analyticity
+needed for this passage.
+
+\subsection{Analyticity of a circle graph}\label{sec:graph}
+
+Scale each coordinate to make $R_i=1$. Let $E$ be the image of $D$ under $x_j=|z_j|^2$, with
+coordinate faces included. Near a boundary point take a smooth invariant defining function $r$
+negative inside, for instance signed distance. In each coordinate the outward radial derivative
+is nonnegative by completeness, which passes to the closure by approximation. If $z_i\ne0$ and
+that derivative vanishes, the complex $i$-direction is tangent. Along the radius the second
+derivative is then nonpositive, by the one-sided interior inequality. The angular term in the
+planar Laplacian vanishes, contradicting positivity of the Levi form. Thus every nonzero
+coordinate has strictly positive outward derivative. At a zero coordinate, the derivative with
+respect to $x_i$ is precisely the strictly positive Levi entry there. These assertions about
+smooth functions of squared moduli follow also by restricting to real axes and using evenness
+in each variable.
+
+On a patch with $z_i\ne0$ the graph is therefore
+\[
+|z_i|^2=e^{-\phi(z')},\qquad g_{a\bar b}=\phi_{a\bar b}>0,qquad
+       z'=(z_j)_{j\ne i}.
+\]
+Indeed the Levi form of $\log|z_i|^2+\phi$ on the complex tangent pulls back to $g$. Only the
+full circle over each base point in this patch is needed in the following argument. Take a
+small ball in the $d=N-1$ base variables. This ball admits a complete K\"ahler metric,
+regardless of completeness of $g$. For the positive trivial line bundle with metric $e^{-\phi}$
+the graph is the dual circle bundle. By locality and Ebenfelt, Xiao and Xu
+\cite[Proposition~1.5 and Theorem~1.11]{EXX3}, classical flatness implies
+\begin{equation}\label{eq:26}
+a_{d+2}(\phi)=0,
+\end{equation}
+where the $a_j$ are the \emph{canonically twisted} coefficients normalized by $(m/\pi)^d$ and
+$a_0=1$. The local weighted space uses $e^{-m\phi}dV_{\rm Eucl}$, since the canonical metric
+cancels the metric volume. In this notation its scalar kernel on the diagonal is multiplied by
+$e^{-m\phi}/\det g$ to give the normalized pointwise kernel before removing $(m/\pi)^d$.
+
+Here is a local check of ellipticity. The universal curvature-polynomial assertion in that
+proposition gives analytic dependence on finitely many jets when $g>0$. At a point with $g=I$,
+replace the potential, modulo pluriharmonic terms, by $\lambda^{-2}\phi(\lambda z)$. The
+coefficient $a_j$ scales by $\lambda^{2j}$, by coordinate invariance and scaling the metric by
+a constant (equivalently, replace $m$ by a constant multiple of $m$ in the weighted kernel and
+rescale $\det g$). Positive rational scalings follow by comparing integer subsequences, then
+all positive scalings by continuity. Each derivative of order $r\ge3$ has weight $r-2$. Thus at
+most $2j+2$ derivatives occur and the top jet occurs linearly with coefficient depending only
+on the metric. The invariant scalar symbol is a multiple of $|\zeta|^{2j+2}$ by transitivity of
+the unitary group.
+
+To see it is nonzero, use $\phi=|z|^2+\epsilon |z_1|^{2j+2}$ on a fixed ball, $\epsilon>0$. At
+zero the weighted kernel is the reciprocal of the integral of the weight, by averaging
+rotations. After rescaling by $\sqrt m$, Gaussian integration gives
+\[
+\int e^{-m\phi}dV=(\pi/m)^d(1-\epsilon(j+1)!m^{-j}+O(m^{-2j})).
+\]
+The error follows from the quadratic Taylor remainder for $e^{-s}$, $s\ge0$, and exponentially
+small Gaussian tails. Here $\det g(0)=1$. Inversion detects the top jet with coefficient
+$1/(j+1)!$ on $(\sum_a\partial_a\partial_{\bar a})^{j+1}\phi$
+at $g=I$, since that operator gives $((j+1)!)^2$ on $|z_1|^{2j+2}$. Compare Lu and Shi
+\cite[Lemma~5.1]{LS}, where the linearization is taken at an invariant reference metric. Thus
+\eqref{eq:26} is an analytic elliptic scalar equation of order $2d+6$, locally uniformly
+elliptic on smaller patches. Morrey's interior analyticity theorem \cite{Morrey} gives real
+analyticity of the potential in the base coordinates. These patches cover the boundary.
+Invariant real analytic functions are real analytic in the squared moduli, including at zero
+coordinates, by their convergent power series. In the analytic alternative of
+Theorem~\ref{thm:reinhardt} we use the graph directly. The elliptic argument applies unchanged
+to any such transverse holomorphic circle coordinate with the indicated side and all its
+rotations present.
+
+\subsection{Section moments and their reciprocal polynomials}\label{sec:mellin}
+
+For $\alpha\in\mathbb Z_{\ge0}^N$ write
+\begin{equation}\label{eq:27}
+I(\alpha)=\int_E x^\alpha\,dx,\qquad
+           \pi^N K_D(z,z)=\sum_{\alpha\ge0}\frac{x^\alpha}{I(\alpha)}.
+\end{equation}
+The second identity follows by the torus decomposition into monomials, or by Taylor expansion
+on the polydiscs in $D$ and orthogonality. Fix $i$, write $a=\alpha_i$, $\beta=\alpha_{\hat i}$
+and $m=N-1+|\beta|$. With $y=x_i$, define
+\[
+M_\beta(y)=\int_{(y,x')\in E}(x')^\beta\,dx',\qquad
+ I_i(a,\beta)=\int_0^1 y^a M_\beta(y)\,dy .
+\]
+Here and below the subscript $i$ records the position of $a$. For $0\le y<1$ the section
+boundary on each ray $x'=r\theta$, $\theta\ge0$, $\sum\theta_j=1$, has positive radial
+derivative, by Section~\ref{sec:graph}. Completeness and strict crossing give a unique
+endpoint. Its radius is real analytic in $y$ locally uniformly over the closed simplex, also at
+$y=0$. This follows from the analytic implicit function theorem in finitely many patches, using
+invariant analytic local defining functions. For instance on a nonzero coordinate patch use the
+graph there. The ray integral proves analyticity of $M_\beta$ on $[0,1)$.
+
+At $y=1$ the closed section consists only of the axis point. Otherwise reducing a nonzero
+transverse coordinate slightly would put a point with $x_i=1$ inside. The graph near that point
+is
+\[
+y=F_i(x')=1-\sum_{j\ne i}c_{ij}x_j+\tfrac12\sum_{j,l\ne i}F_{jl}x_jx_l+O(|x'|^3),
+ \qquad c_{ij}>0.
+\]
+Here $F_{jl}=\partial_j\partial_l F_i(0)$. For $\delta=1-y$ substitute $x_j=\delta
+r\theta_j/c_{ij}$. The upper radial endpoint is analytic in $\delta$ with expansion
+\[
+r=1+\delta Q(\theta)+O(\delta^2),\qquad
+ Q(\theta)=\tfrac12\sum_{j,l\ne i}\frac{F_{jl}}{c_{ij}c_{il}}\theta_j\theta_l .
+\]
+In particular $M_\beta$ is analytic through 1. The radial Jacobian and weight give $r^{m-1}dr$.
+With $L_i=\prod_{j\ne i}c_{ij}$, put
+\[
+C_{i\beta}=\frac{\prod_{j\ne i}\beta_j!}{L_i\prod_{j\ne i}c_{ij}^{\beta_j}},
+ \qquad
+ T_i(\beta)=\tfrac12\sum_{j,l\ne i}\frac{F_{jl}}{c_{ij}c_{il}}
+             (\beta_j+1)(\beta_l+1+\mathbf{1}_{j=l}).
+\]
+The simplex integral of $\theta^\beta$ is $\prod\beta_j!/(m-1)!$, and the weighted average of
+$Q$ is $T_i/[m(m+1)]$. The one-coordinate simplex has mass 1. Consequently
+\begin{equation}\label{eq:28}
+\begin{aligned}
+ M_\beta(y)&=\frac{C_{i\beta}}{m!}\delta^m
+             \left(1+\frac{T_i(\beta)}{m+1}\delta+O(\delta^2)\right),\\
+ I_i(a,\beta)&\sim\frac{C_{i\beta}}{\prod_{r=1}^{m+1}(a+r)}
+       \left(1+\frac{T_i(\beta)}{a+m+2}+O(a^{-2})\right).
+\end{aligned}
+\end{equation}
+Taylor expansion and the beta integral give the latter expansion to every order in inverse powers
+of $a$, also for real $a\to+\infty$.
+
+Take the coefficient of $(x')^\beta$ in \eqref{eq:27} at $x'=0$. After averaging the smooth
+coefficients over the torus, use a finite mixed $z',\bar z'$ derivative divided by
+$(\beta!)^2$. The resulting series in $y$ has at most a pole of order $N+1+|\beta|$ plus a
+smooth one-sided remainder near 1. Indeed, use $F_i(x')-y$ for the defining function in
+Fefferman's expansion, differentiate and Taylor expand the smooth numerator. Each logarithmic
+contribution after differentiation is smooth on this radius because the full boundary jet at
+the axis point vanishes.
+
+By \eqref{eq:28}, $1/I_i(a,\beta)$ has a full asymptotic series with polynomial part
+$P_{i\beta}(a)$ of degree $m+1$ and leading coefficient $1/C_{i\beta}$. The generating series
+of that polynomial has only a pole at 1.
+
+\paragraph{Detecting a negative power.} If a first nonzero negative power $c a^{-h}$ remained,
+apply $(y\partial_y)^{h-1}$ to the difference series. It would equal $-c\log(1-y)+O(1)$ as
+$y\uparrow1$ by absolute summability of the remaining $O(a^{-2})$ coefficients, which is
+impossible for a finite principal part plus a smooth function. Thus
+\[
+I_i(a,\beta)\sim 1/P_{i\beta}(a)
+\]
+to all orders. This comparison of coefficients also holds on the positive real axis by \eqref{eq:28}.
+
+\paragraph{Recovering the full moment.} Analyticity now turns the asymptotic conclusion into an
+identity. The Laplace transform of $e^{-s}M_\beta(e^{-s})$ is $I_i(a,\beta)$ in the variable $a$.
+The inverse transform of $1/P_{i\beta}$ is a finite sum of exponential polynomials by partial
+fractions. Its Taylor jet at zero agrees with that of $e^{-s}M_\beta(e^{-s})$, since each
+derivative at zero gives the corresponding inverse-power coefficient by integration by parts.
+Equivalently, integrate the Taylor polynomial on a short interval and bound the tail
+exponentially. Analytic continuation on the real interval $s\ge0$ gives equality there. Hence the
+transforms agree for all sufficiently large real $a$.
+
+Finally Taylor subtraction of $M_\beta$ at $y=0$ continues its Mellin integral meromorphically
+to the plane with at most \emph{simple poles at negative integers}. There is no numerator to
+cancel any zero of $P_{i\beta}$. We have proved the exact formula
+\begin{equation}\label{eq:29}
+\begin{gathered}
+ I_i(a,\beta)=\frac{C_{i\beta}}{\prod_{r\in S_{i\beta}}(a+r)},\qquad
+ S_{i\beta}\subset\mathbb Z_{>0},\quad |S_{i\beta}|=m+1,\\
+ \sum_{r\in S_{i\beta}}r=\frac{(m+1)(m+2)}2-T_i(\beta).
+\end{gathered}
+\end{equation}
+The last equality compares the second terms of \eqref{eq:28}. Distinctness is essential. A single
+axis still allows gaps in the list of integers.
+
+\paragraph{Two limits of the axis test.}
+For the domain $x_1+x_2+x_1x_2<1$, the section at $x_1=y$ has
+$M_0(y)=(1-y)/(1+y)$. Substituting $y=e^{-s}$ and expanding
+$e^{-s}\tanh(s/2)$ in the Laplace integral gives
+\[
+ I_1(a,0)^{-1}=2a^2+4a+3-\frac{3}{2a^2}+O(a^{-3}).
+\]
+The coefficient of $a^{-1}$ vanishes. One Euler derivative exposes the
+logarithm. In a different direction, perturb the graph $x_2=1-x_1$
+by a small nonzero smooth bump supported in $1/3<x_1<2/3$.
+The graph remains decreasing and the boundary strictly pseudoconvex.
+All log jets at both axes still vanish by locality. This explains the
+analyticity hypothesis when only axis data are imposed.
+
+\subsection{The slopes at two axes}
+
+Fix distinct $i,j$. Abbreviate $S_b=S_{i,b e_j}$ and $V_a=S_{j,a e_i}$, with omitted indices
+understood. Applying \eqref{eq:29} in the two orders gives, for all $a,b\ge0$ integers,
+\begin{equation}\label{eq:30}
+\prod_{r\in S_b}(a+r)= b!\,c_{ij}^{-b} H_a\prod_{t\in V_a}(b+t),
+ \qquad H_a=\frac{L_j c_{ji}^{a}}{L_i a!}.
+\end{equation}
+Setting $b=0$ shows $H_a$ is rational. Setting $b=1$ shows $c_{ij}$ is rational. We show that
+every prime valuation of $c_{ij}$ vanishes.
+
+Fix a prime $p$. For each fixed $a$, divide the valuation of \eqref{eq:30} by $b$ and let
+$b\to\infty$. The right side tends to
+\begin{equation}\label{eq:31}
+\frac{1}{p-1}-\nu_p(c_{ij}),
+\end{equation}
+by counting multiples of $p^h$ in $b!$ and using the fixed length of $V_a$. Its product
+contributes $O_a(\log b)$ before division by $b$. Average the left side over $0\le a<p^L$ for
+fixed $L$. This finite average has the same limit, without a uniform estimate in $a$. The
+contribution of $1\le h\le L$ to this average is exactly
+\[
+\frac{N+b}{b}\sum_{h=1}^L p^{-h}.
+\]
+For the tail, \eqref{eq:29} gives $\sum_{r\in S_b}(a+r)\le Cb^2$ for large $b$, with $C$
+independent of $L$ once $b\ge p^L$ and $b\ge N$. If $d_h$ of these distinct positive integers
+are divisible by $p^h$, their sum is at least $p^h d_h(d_h+1)/2$. Thus the averaged tail
+divided by $b$ is at most \[
+ \sqrt{2C}\sum_{h>L}p^{-h/2}
+   =\sqrt{2C}\,\frac{p^{-(L+1)/2}}{1-p^{-1/2}} .
+\]
+Taking $b\to\infty$ first and then $L\to\infty$ makes \eqref{eq:31} equal to $1/(p-1)$.
+Positivity and rationality imply $c_{ij}=1$.
+
+\subsection{Elimination of gaps}
+
+For the normalized simplex $E_* =\{x\ge0:\sum x_i<1\}$ put
+\[
+R(\alpha)=\frac{I_*(\alpha)}{I(\alpha)},\qquad
+ I_*(\alpha)=\frac{\prod\alpha_i!}{(N+|\alpha|)!}.
+\]
+For each $i$, order $S_{i\beta}$ as $r_1<\cdots<r_{m+1}$. By \eqref{eq:29} and the slope conclusion,
+\[
+R(\alpha)=\prod_{l=1}^{m+1}\frac{a+r_l}{a+l}.
+\]
+Each $r_l\ge l$. This expression decreases weakly in each coordinate, so $1\le R(\alpha)\le
+R(0)$. At $a=0$ the product bound and $\prod(1+d_l)\ge1+\sum d_l$ for $d_l\ge0$ give
+\[
+0\le -T_i(\beta)=\sum_l(r_l-l)\le (m+1)(R(0)-1).
+\]
+The homogeneous quadratic part of $T_i$ vanishes on the nonnegative orthant by testing integer
+rays. In fact the basis vectors and their pairwise sums already determine it. It is the
+quadratic form of the scaled Hessian of $F_i$ in Section~\ref{sec:mellin}. Hence all $F_{jl}=0$ and the
+whole polynomial $T_i$ is zero. Every $r_l=l$. Formula \eqref{eq:29} now gives all the
+simplex moments.
+
+Polynomial approximation on $[0,1]^N$ identifies the two volume measures. The open
+positive-coordinate regions agree because both have regular boundaries, and completeness and
+openness recover the coordinate faces. Thus $D$ is the normalized ball. Conversely its kernel
+is $N!\pi^{-N}(1-|z|^2)^{-N-1}$, and diagonal complex scaling gives the result for all the
+ellipsoids. This proves Theorem~\ref{thm:reinhardt}.\hfill$\square$
+
+\subsection{A consequence for projective space}
+
+Lu and Shi prove local rigidity near invariant positive polarizations
+on compact Hermitian symmetric spaces \cite[Theorems~1.3, 1.5 and 1.6]{LS}.
+Theorem~\ref{thm:reinhardt} yields the following case of their global
+question \cite[Conjecture~11.2]{LS}. Here the kernel is the Bergman kernel
+of the disk bundle. The corresponding Szeg\H{o} condition is a separate
+one \cite{EXX4}.
+
+\begin{corollary}
+Let $h$ be a smooth positive Hermitian metric on $\mathcal O(1)$ over
+$\mathbb{CP}^{N-1}$, invariant under the coordinate torus. If the dual
+unit circle bundle is Bergman log-flat, the dual squared norm on
+$\C^N\setminus\{0\}$ is $\sum |z_i|^2/R_i^2$. In particular $h$ is
+Fubini--Study up to a projective linear change and constant scale.
+\end{corollary}
+
+\begin{proof}
+Away from its zero section the tautological line bundle is biholomorphic
+to $\C^N\setminus\{0\}$. Write $H$ for the dual squared norm there. It is
+homogeneous of degree two under positive dilations and comparable with
+$|z|^2$ by compactness. The Levi form of $\log H$ is positive in horizontal
+directions and vanishes in the radial direction. Hence $H=1$ is strictly
+pseudoconvex. On every line parallel to a coordinate axis, $H$ is radial
+and subharmonic in that coordinate, hence nondecreasing in the modulus.
+For lines through zero this follows directly from homogeneity. The
+sublevel with the origin included is therefore complete Reinhardt.
+Log-flatness transfers locally near its boundary by
+\cite[Theorem~1.2 and Corollary~1.4]{EXX3}. Theorem~\ref{thm:reinhardt}
+identifies the unit sublevel, and homogeneity determines $H$.
+\end{proof}
+
+\section{Hermitian ellipsoid fibers}\label{sec:matrix}
+
+Theorems~\ref{thm:matrixann} and~\ref{thm:matrixball} require a
+matrix version of the moment argument. It is useful to see first why
+the scalar argument alone is insufficient. On the disk take
+\[
+ R(f)=\begin{pmatrix}1+f^2&f\\ f&1\end{pmatrix},\qquad
+ A(y)=(1-y)R(y/10),\qquad y=|z|^2 .
+\]
+The determinant is exactly $(1-y)^2$, as for round fibers. Yet the
+$(1,2)$ entry of $[R(1/20),R(1/30)]$ is $1/36000$. Since $A(0)=I$,
+a constant diagonalizing congruence could be normalized to be unitary,
+which would contradict this commutator. In fiber coordinates $(u,v)$
+the domain is $y+|h|^2+|v|^2<1$, $h=u-yv/10$. Its boundary is smooth
+by the simple collapse and the nonzero fiber differential elsewhere.
+For a vector $(Z,U,V)$ its Levi form is bounded below on the boundary by
+\[
+ \tfrac7{10}|Z|^2+\tfrac9{10}|V|^2+
+      |\partial h(Z,U,V)|^2 .
+\]
+Indeed $|\bar\partial h|^2$ contributes nonnegatively and the mixed
+second derivatives cost at most
+$(|Z|^2+|Z||V|)/5$, since $|z|,|v|,|h|\le1$. Thus the example
+satisfies strict pseudoconvexity. Its degree-zero fiber moment misses
+the deformation entirely.
+
+\subsection{The annular moment matrices}\label{sec:matmom}
+
+Assume log-flatness in Theorem~\ref{thm:matrixann}. The boundary is real analytic. Away from
+$\xi=0$ use the common rotation of all fiber coordinates, with local variables $\xi_j\ne0$ and
+ratios $\xi_i/\xi_j$. In these variables the radial graph in $|\xi_j|^2$ has the form used in
+Section~\ref{sec:graph}. At either collapse circle the base rotation is transverse and gives
+the same kind of graph, using $z$ or $1/z$ according to the side. Thus the circle graph
+argument of Section~\ref{sec:graph} applies. To recover $A$ analytically, in a fixed nonzero
+direction $d$ take the squared radius $(d^* A^{-1} d)^{-1}$. It is analytic inside by the
+graph, and at the ends by inverting the analytic graph $s$ as a function of the squared fiber
+parameter. Simple collapse gives nonzero derivative for this inversion. Divide the radius by
+$s$ at 0 or $\pi-s$ at $\pi$ before taking its reciprocal. Polarization in finitely many
+directions then gives the analytic entries of the inverse of the rescaled matrix, hence of $A$.
+Normalize $A'(0)=I$ by a constant complex change of fiber coordinates and set
+$B=-A'(\pi)>0$.
+
+Fix $b\ge0$. In an orthonormal basis of $V_b=\operatorname{Sym}^b\C^k$ put
+\[
+F_b(s)=\det A(s)\ \operatorname{Sym}^b A(s),\qquad m=k+b,\qquad
+ M_b(\lambda)=\int_0^\pi e^{-\lambda s}F_b(s)\,ds.
+\]
+The zeroth symmetric power is 1. In degree $b$, integration of $\xi^{\otimes b}(\xi^{\otimes
+b})^*$ over the fiber gives a positive constant times $F_b$. This follows by changing variables by $A^{1/2}$ and
+using unitary invariance of the unit ball integral. Combining with base area in logarithmic polar
+coordinates gives the matrix $M_b(-\theta(n+1))$ up to a scalar independent of $n$, for Laurent
+power $z^n$, $n\in\mathbb Z$, $\theta=L/\pi$. The two rotations are independent. Their Fourier
+subspaces consist exactly of these Laurent powers times homogeneous polynomials, by
+holomorphicity and the presence of the fiber origins. Orthogonality and Fourier completeness
+therefore give the bidegree $(b,b)$ part in $\xi,\bar\xi$ of the diagonal kernel, up to a fixed
+scalar, as
+\begin{equation}\label{eq:32}
+(\xi^{\otimes b})^*\left(\sum_{n\in\mathbb Z}e^{\theta ns}
+                          M_b(-\theta(n+1))^{-1}\right)\xi^{\otimes b}.
+\end{equation}
+All entries can be recovered separately by mixed differentiation at $\xi=0$, since the
+monomials $\bar\xi^\alpha\xi^\beta$ are independent. In particular, inverse matrices here
+cannot be replaced by reciprocals of diagonal entries.
+
+As $s\to0$, the terms $n\ge0$ of the matrix sum are analytic by an exponential estimate. On a
+fixed closed interval inside $(0,\pi)$ the matrix $F_b$ dominates a positive scalar matrix, so
+the inverse moment norms decay exponentially for $n\to+\infty$. The single term $n=-1$ is
+analytic as well. For $n=-j-1$, $j\ge1$, the sum after removing a harmless common exponential
+involves $M_b(\theta j)^{-1}e^{-\theta js}$. Since $F_b(s)=s^m(I+O(s))$, the inverse moments
+have a full large-positive-$\lambda$ expansion with leading term $\lambda^{m+1}I/m!$. The pole
+and smooth remainder argument of Section~\ref{sec:mellin} applied entry by entry with
+$y=e^{-\theta s}$ shows that the expansion of $M_b(\lambda)^{-1}$ has no negative powers.
+Indeed, the first inverse power $\lambda^{-h}$ would be detected also on the progression
+$\lambda=\theta j$, with nonzero factor $\theta^{-h}$. Along the inward radius the simple
+endpoint collapse makes $1-y$ a defining parameter. Differentiation of the singular power times the smooth
+numerator gives only finite poles and a smooth remainder on that radius.
+A flat logarithmic jet contributes only a smooth remainder. Denote the polynomial part by
+$P_b(\lambda)$.
+
+The leading coefficient of $P_b$ is $I/m!$, so formal inversion recovers
+the complete expansion of $M_b$. The inverse Laplace transform of the
+strictly proper rational matrix $P_b^{-1}$ is an entire
+exponential polynomial with the Taylor jet of $F_b$ at zero. By real analyticity this gives an
+entire continuation of $F_b$, with
+\begin{equation}\label{eq:33}
+\int_0^\infty e^{-\lambda s} F_b(s)\,ds=P_b(\lambda)^{-1}
+                   \quad(\operatorname{Re}\lambda\gg1).
+\end{equation}
+The integral in \eqref{eq:33} uses the \emph{continued} function. The integral over $[0,\pi]$
+has a different, exponentially small endpoint contribution. With $\partial=d/ds$ we obtain
+\begin{equation}\label{eq:34}
+P_b(\partial)F_b=0,\qquad F_b^{(j)}(0)=0\ (0\le j<m),\qquad F_b^{(m)}(0)=m!I.
+\end{equation}
+Indeed in the transform of the differential equation the initial data subtract exactly $I$ from $P_b P_b^{-1}$.
+
+\subsection{Translation and a finite Fourier expansion}
+
+At $\pi$ the same lower derivatives vanish and the $m$th derivative is $(-1)^m m!B_b$ with
+$B_b=\det B\ \operatorname{Sym}^b B$. Uniqueness of the order $m+1$ system \eqref{eq:34}
+implies
+\begin{equation}\label{eq:35}
+F_b(s+\pi)=(-1)^m F_b(s) B_b.
+\end{equation}
+The continuation is Hermitian on the real axis by reflection. Hence $F_b(s)$ commutes with
+$B_b$. In particular $A(s)$ commutes with $B$ by taking $b=1$. We require no commutation of
+$A(s)$ with $A(t)$ for distinct parameters. Remove the exponential change of
+scale by putting
+\[
+\begin{aligned}
+ T(s)&=A(s)\exp(-s\log B/\pi),\\
+ G_b(s)&=F_b(s)\exp(-s\log B_b/\pi)=\det T(s)\ \operatorname{Sym}^b T(s).
+\end{aligned}
+\]
+On each eigenspace of $B_b$, the exponential shifts $\lambda$ by a real constant in
+\eqref{eq:33}. This is legitimate because the transform and its polynomial inverse are block
+diagonal there. In particular \eqref{eq:33} and \eqref{eq:34} hold for $G_b$ with a new
+polynomial $Q_b$ of the same order and leading coefficient. Now $G_b(s+\pi)=(-1)^m G_b(s)$. A
+periodic exponential polynomial is a finite Fourier sum, by linear independence of polynomial
+multiples of distinct exponentials. Its frequencies are integers congruent to $m$ modulo 2.
+
+Write $\zeta=e^{is}$. The entries of $T=G_1/G_0$ are rational in $\zeta$. They are actually
+Laurent polynomials. Indeed $G_0(T_{ij})^b$ is a matrix entry of $G_b$ on pure basis powers for
+every $b$. A pole off $0,\infty$ would acquire unbounded order there, impossible for Laurent
+polynomials. Thus $T$ is entire in $s$, Hermitian for real $s$, antiperiodic with shift $\pi$,
+and positive definite on $(0,\pi)$.
+
+\subsection{Translation at a complex zero}
+
+Let $\tau\in\C$ be a zero of $\det T$ and choose a nonzero vector $l$
+with $T(\tau)l=0$. The solution
+$G_b(s+\tau)l^{\otimes b}=\det T(s+\tau)(T(s+\tau)l)^{\otimes b}$
+vanishes to order at least $b+1$ at zero. One zero comes from the
+determinant and one from each tensor slot. The columns of
+\[
+G_b,G_b',\ldots,G_b^{(m)}
+\]
+form a basis of the vector solutions of $Q_b(\partial)U=0$. This follows by taking initial
+derivatives of orders $0,\ldots,m$ in \eqref{eq:34}, giving an invertible block matrix with
+$m!I$ on the antidiagonal and zeros on one side. More precisely, if $D_b=\dim V_b$, the columns
+span a space of dimension $(m+1)D_b$, the full dimension of the solution space. Vanishing
+through order $b$ forces the coefficients of the blocks $m,m-1,\ldots,m-b$ to vanish in that
+order. Exactly $m-b=k$ blocks remain available, indexed $0,\ldots,k-1$. Consequently
+\begin{equation}\label{eq:36}
+\frac{\det T(s+\tau)}{\det T(s)}
+      \left(T(s)^{-1}T(s+\tau)l\right)^{\otimes b}
+      =\sum_{j=0}^{k-1}G_b(s)^{-1}G_b^{(j)}(s) v_{jb}
+\end{equation}
+for constant vectors $v_{jb}$. This identity holds meromorphically in $\zeta$.
+
+At each point of the Riemann sphere the pole orders on the right are bounded independently of
+$b$. In the product rule for $\det T\cdot T^{\otimes b}$ at most $j$ tensor factors are
+differentiated. Left multiplication by the inverse cancels the others, leaving products of at
+most $j$ matrices $T^{-1}T^{(h)}$ and possibly a factor $(\det T)^{(h)}/\det T$, with $h\le
+k-1$. Restriction to the symmetric subspace changes only constant linear combinations. This
+bound also works at zero and infinity, since $\partial=i\zeta\partial_\zeta$. On the left a pole
+of order $e>0$ in any component of $T^{-1}T(s+\tau)l$ would give a pole of order $be+O(1)$
+in its pure tensor component, as the determinant ratio is fixed and nonzero as a rational
+function. Every component is thus rational with no poles anywhere on
+the Riemann sphere, hence constant. Write
+\[
+T(s+\tau)l=T(s)c .
+\]
+Set $f(s)=l^*T(s)l$. Reflecting with $T(\bar s)^*=T(s)$ gives $c^*T(s)=l^*T(s+\bar\tau)$.
+Applying this to $l$ and $c$, and using the translation identity at $s+\bar\tau$,
+yields for real $s$
+\[
+c^*T(s)l=f(s+\bar\tau),\qquad
+                  c^*T(s)c=f(s+\tau+\bar\tau).
+\]
+For real $s$, the Hermitian matrix $T(s)$ is either positive or negative semidefinite by
+antiperiodicity. Cauchy--Schwarz gives
+\[
+|f(s+\bar\tau)|^2\le f(s) f(s+2\operatorname{Re}\tau).
+\]
+Integrating over a period bounds the left integral by $\int_0^{2\pi}|f|^2$. As $f$ is real on
+the real axis and nonconstant ($f(0)=0$ and $f>0$ on $(0,\pi)$), Parseval pairs each nonzero
+frequency $j$ with $-j$, multiplying its paired squared norm by
+$\cosh(2j\operatorname{Im}\tau)$ on translation. Thus $\operatorname{Im}\tau=0$. Real zeros can
+only lie in $\pi\mathbb Z$.
+
+It follows that $\det T=\sin^k s$. In detail the only roots in $\C^*$ of its Laurent polynomial
+are $\pm1$, of order $k$ by simple collapse and antiperiodicity. The quotient by $\sin^k s$ is
+a constant times a monomial, positive on the real interval and tending to 1 at zero.
+
+\subsection{Determining the matrix from its first symmetric power}
+
+Put $R(s)=T(s)/\sin s$. Then $R(0)=I$, $\det R=1$. We still have to exclude a varying matrix
+with constant determinant. Use $G_1=\sin^m s\,R(s)$ with $m=k+1$. Write $R=I+sU+s^2 V+O(s^3)$.
+Then $U$ is Hermitian and $\operatorname{tr} V=\operatorname{tr}(U^2)/2$. The transform in
+\eqref{eq:33} for $G_1$ is
+\begin{equation}\label{eq:37}
+Q_1(\lambda)^{-1}=\frac{m!}{\lambda^{m+1}}
+ \left[I+\frac{(m+1)U}{\lambda}
+ +\frac{(m+1)(m+2)(V-mI/6)}{\lambda^2}+O(\lambda^{-3})\right].
+\end{equation}
+It is a sum of simple matrix fractions with poles at $ij$ for integers $j\equiv m\pmod2$. Write
+$d_j$ for the multiplicity of $ij$ in $\det Q_1$. Every zero gives a pole of $1/\det Q_1$, so
+there are no other zeros and $0\le d_j\le k$ by the simple entry poles. Every frequency
+actually present gives a pole of an entry and hence $d_j>0$. The leading coefficient gives
+$\sum d_j=k(m+1)$.
+
+In the logarithm of the determinant, the second coefficient of a bracket
+$I+D/\lambda+E/\lambda^2+\cdots$ is $\operatorname{tr}(E-D^2/2)$. Comparing the coefficient of
+$\lambda^{-2}$ in the log determinant of the normalized bracket in \eqref{eq:37} with the
+product over the zeros yields
+\[
+\sum_j d_j j^2 = k\,m(m+1)(m+2)/3-(m+1)\operatorname{tr}(U^2).
+\]
+The minimum possible left side is $k\sum_{j=-m,-m+2,\ldots,m}j^2=k\,m(m+1)(m+2)/3$, by filling
+the smallest absolute frequencies first. Equality forces all frequencies into that list. Each
+entry of $G_1$ is therefore $e^{-ims}$ times a polynomial of degree at most $m$ in $e^{2is}$.
+Vanishing to order $m$ at zero and the leading term $s^m I$ give $G_1=\sin^m s\ I$. Thus
+$T=\sin s\ I$. With our normalization we obtain $H=(\log B)/\pi$. Undoing the congruence proves
+\eqref{eq:3}.
+
+\subsection{Local spherical charts}
+
+Choose a local logarithm and set $\omega=(2\pi/L)\log z$, so $\operatorname{Re}\omega=s$. The map
+\[
+(z,\xi)\longmapsto
+       \big(e^{i\omega},\ e^{i\omega/2}\exp(-\omega H/2)C^{-1}\xi\big)
+       =:(Z,\eta)
+\]
+has nonzero Jacobian even at a collapse circle. It takes the domain locally to
+$\operatorname{Im} Z>|\eta|^2$, since the two sides of the fiber inequality acquire the same
+factor $e^{-\operatorname{Im}\omega}$. This proves local sphericity. The ball kernel and
+locality then give log-flatness \cite{EXX3}. The real analytic assertion follows because only
+the inner endpoint jet was used in \eqref{eq:32}. This proves
+Theorem~\ref{thm:matrixann}.\hfill$\square$
+
+\subsection{A ball of arbitrary base dimension}
+
+We turn to Theorem~\ref{thm:matrixball}. The base dimension introduces
+a polynomial in the moment parameter. We must remove it before applying
+the translation argument.
+
+The analyticity argument in Section~\ref{sec:matmom} applies at nonzero fibers. At a collapsed
+fiber use a nonzero base coordinate as the transverse circle coordinate. At $z=0$ a radial real
+analytic function is analytic in $y$, as seen by restricting to a complex line. Normalize
+$-A'(1)=I$. Write
+\[
+F_b(s)=\det A(e^{-s})\ \operatorname{Sym}^b A(e^{-s}),\quad
+ M_b(\lambda)=\int_0^\infty e^{-\lambda s}F_b(s)\,ds,\quad m=k+b .
+\]
+The analog of \eqref{eq:32} in degree $n\ge0$ of the base variables has matrix coefficient, up to a fixed positive scalar,
+\[
+\prod_{j=1}^{p-1}(n+j)\ M_b(n+p)^{-1}
+\]
+multiplying $|z|^{2n}$. Indeed the radial integral uses $y^{n+p-1}dy$ and the base sphere
+projection has constant diagonal proportional to the dimension $\binom{n+p-1}{p-1}$ by unitary
+invariance. For $p=1$ interpret the product as 1. Put
+$d(\lambda)=\prod_{j=1}^{p-1}(\lambda-j)$. The kernel argument shows
+$d(\lambda)M_b(\lambda)^{-1}$ has polynomial part $P(\lambda)$ and no negative powers
+asymptotically. The inverse transform of the strictly proper matrix $d P^{-1}$ agrees in every
+Taylor coefficient at zero with $F_b$. Analytic continuation on the half-line gives
+\[
+M_b(\lambda)=d(\lambda)P(\lambda)^{-1}
+\]
+first for sufficiently large real $\lambda$. Hence $P M_b=dI$ throughout the right half-plane by
+holomorphic continuation. At $j=1,\ldots,p-1$,
+\[
+                  P(j)M_b(j)=0,\qquad M_b(j)>0 .
+\]
+Thus $P(j)=0$ and $P$ is entrywise divisible by $d$. We obtain $M_b^{-1}=Q_b$ polynomial of
+degree $m+1$ and leading coefficient $I/m!$. As in \eqref{eq:34},
+$Q_b(\partial)F_b=0$, with $F_b^{(m)}(0)=m!I$ and all lower
+derivatives zero.
+
+Taylor subtraction at $y=0$ shows that the poles of $M_b$ can only be simple entry poles at
+$0,-1,-2,\ldots$. As $Q_b^{-1}$ is strictly proper, each entry is a finite sum of
+fractions $c_j/(\lambda+j)$. Inversion gives $F_b$ polynomial in
+$y=e^{-s}$. In particular
+$A=F_1/F_0$ in the variable $y$ is rational. The entries $F_0(A_{ij})^b$ of $F_b$ show $A$ is
+polynomial. If $\det A(\alpha)=0$ then $\alpha\ne0$. Choose $e^{-\tau}=\alpha$, $0\ne l\in\ker
+A(\alpha)$. The argument of \eqref{eq:36}, now with $T(s)=A(e^{-s})$ and
+$\partial=-y\partial_y$, gives
+\[
+A(\alpha y)l=A(y)c .
+\]
+At $y=0$ we get $c=l$. Differentiation there forces $\alpha=1$, since $A'(0)$ is
+negative definite. In fact at $z=0$ any base vector is complex tangent and the Levi coefficient
+of $\xi^*A(|z|^2)^{-1}\xi-1$ on each base axis is $-\xi^*
+A(0)^{-1}A'(0)A(0)^{-1}\xi>0$ on the fiber boundary. This tests all fiber directions.
+
+Hence $\det A(y)=(1-y)^k$ by normalization. Write $R=A/(1-y)$, $R(1)=I$, $\det R=1$. For $b=1$ put $m=k+1$. Near $s=0$,
+\[
+F_1(s)=s^m[I+s(U-mI/2)+O(s^2)],\qquad
+ U=\left.\frac{d}{ds}R(e^{-s})\right|_{s=0},\qquad \operatorname{tr}U=0.
+\]
+If $d_j$ is the multiplicity of $-j$ in $\det Q_1$, then $0\le d_j\le k$, $j\ge0$, and $\sum
+d_j=k(m+1)$. The coefficient of $1/\lambda$ in the normalized log determinant
+is $(m+1)\operatorname{tr}(U-mI/2)=-km(m+1)/2$. The factored
+determinant gives $-\sum j d_j$ for the same coefficient.
+Hence $\sum j d_j=km(m+1)/2$. Filling the smallest indices first
+attains this minimum, forcing every frequency to belong to
+$0,\ldots,m$. Thus $F_1$ is a polynomial of degree at most $m$ in $y$ vanishing to order $m$ at
+1, so $F_1=(1-y)^m I$. Undo the normalization. The converse follows by linear equivalence to a
+ball. With analyticity given, the proof used log jets only on the inward radius at a single
+collapse point, since the kernel coefficients in the base are radial. This proves
+Theorem~\ref{thm:matrixball}.\hfill$\square$
+
+\paragraph{Examples.} For the determinant-preserving example at the start of this section,
+use $A$ in its original coordinates, before normalizing $-A'(1)$.
+The $(1,1)$ entry of $M_1^{-1}$ equals
+\[
+ \frac{\lambda(\lambda+1)(\lambda+2)(\lambda+3)}6
+ \frac{(\lambda+4)^2(\lambda+5)}
+ {(\lambda+4)^2(\lambda+5)+\lambda/25}.
+\]
+Indeed, after dividing by the beta integral with weight $y^{\lambda-1}(1-y)^3$, the determinant
+of the averaged $R$ is $1+\operatorname{Var}(y)/100$. The inverse entry has coefficient
+$698/375$ at $\lambda^{-1}$. Thus degree one already detects the missing logarithmic condition.
+
+Another example works over every ball. With $k=2$, take
+\[
+A(y)=(1-y)\left[I+\epsilon\left(y\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+                    +y^2\begin{pmatrix}0&1\\1&0\end{pmatrix}\right)\right].
+\]
+For small nonzero $\epsilon$ the defining function obtained by clearing the factor $1-y$ is a
+smooth $C^2$-small perturbation of that of the ball. Positive definiteness, boundedness, and
+strict pseudoconvexity follow. Since $A(0)=I$ and the remaining matrices do not all commute, no
+constant congruence diagonalizes them all. The theorem rules out a flat logarithm for this
+example.
+
+\section{The strong condition over a planar base}\label{sec:scalar}
+
+We return to the defining equation. Under the hypotheses
+\eqref{eq:4}, it has a scalar compatibility condition on the
+base. A local calculation first makes a differential expression
+harmonic. The behavior of the fibers at the boundary specifies its
+Dirichlet data, even if the base has several boundary components.
+
+\subsection{The exact equation and a partial Legendre transform}
+
+Write $m=k+2=N+1$. The fiber sphere portion of the boundary is strictly pseudoconvex by the
+Levi form of $s=\log|\xi|^2+\phi$ on its complex tangent. The base term is $g$ and the vertical
+term is positive off the radial complex line, which by itself is never tangent. At $\xi=0$,
+$|\xi|^2-t$ has nonvanishing differential and its complex tangent is purely vertical with
+identity Levi form. This proves smooth strict pseudoconvexity everywhere.
+
+We use the Lee--Melrose expansion and Graham's criterion \cite{LM,Graham}, as in
+\cite[Proposition~1.1]{EXX}. Under the strong hypothesis the first logarithmic boundary
+coefficient vanishes, so the solution is smooth up to the boundary. It is invariant under
+$U(k)$ by uniqueness. The calculation first takes place over the interior of $U$, where $s<0$
+approaches zero at a noncollapsed fiber. Let
+\[
+-\log v_+=F(z,s)+\frac{\log g+k\phi}{m},\qquad
+ a=\frac{k}{m},\quad w=K+2,\quad c=\frac{k-K}{m}=1-\frac{w}{m}.
+\]
+Then $F=-\log(-s)+f(z,s)$ with $f$ smooth up to $s=0$. Differentiation in $z$ on $F$ holds $s$ fixed. The exact equation is
+\begin{equation}\label{eq:38}
+F_s^{k-1}\big[(F_s+c+\Delta F) F_{ss}-g^{-1}|F_{sz}|^2\big]
+                   =\exp(mF+ks).
+\end{equation}
+To check this, put $\xi=(r,0,\ldots,0)$. The last $k-1$ diagonal Hessian entries are $F_s/r^2$.
+In the base direction subtract $r\phi_z\partial_{\xi_1}$ to make $\partial s$ zero. The
+remaining diagonal entries are $g(F_s+c)+F_{z\bar z}$ and $F_{ss}/r^2$, with off-diagonal
+$F_{sz}/r$. Cancel $g$ and use $r^{2k}=e^{ks-k\phi}$. Comparing the top powers in \eqref{eq:38}
+gives $f(z,0)=0$.
+
+A partial Legendre transform keeps mixed derivatives out of the coefficient calculation. Put
+$p=F_s$, $L(z,p)=ps-F(z,s)$. Near the boundary $1/p$ is smooth in $s$ and has derivative $-1$
+at zero. Hence $L_p=s$, $L_{pp}=1/F_{ss}$ and
+\[
+\Delta L=-\Delta F+\frac{|F_{sz}|^2}{g F_{ss}},\qquad
+ L\sim-\log p-1+\sum_{j\ge1} l_j(z)p^{-j}.
+\]
+All expansions here are asymptotic Taylor jets in $1/p$, smooth locally with all base
+derivatives. In particular no convergence assumption is used. Define
+\[
+E=\exp\{m((p+a)L_p-L)\}\sim p^m\left(1+\sum_{j\ge1} e_j p^{-j}\right).
+\]
+Since $E=\exp(mF+ks)$ and $E'=m(p+a)L_{pp}E$, equation \eqref{eq:38} gives
+\begin{equation}\label{eq:39}
+E'=m(p+a)p^{k-1}(p+c-\Delta L).
+\end{equation}
+The derivative on the left has zero coefficient at $p^{-1}$. To extract the corresponding
+expression on the right let $l_0=0$, $C_j=l_j+a l_{j-1}$ for $j\ge1$, and $C_0=0$. For $1\le
+j\le m-1$ the recursion is
+\begin{equation}\label{eq:40}
+\begin{aligned}
+ e_j&=\frac m{m-j}\big((a+c)\mathbf{1}_{j=1}+ac\mathbf{1}_{j=2}-\Delta C_{j-1}\big),\\
+ h_j&=e_j-\frac1j\sum_{i=1}^{j-1}i h_i e_{j-i},\\
+ l_j&=-\frac{h_j/m+a\mathbf{1}_{j=1}+a(j-1)l_{j-1}}{j+1}.
+ \end{aligned}
+\end{equation}
+Indeed, $h_j$ is the coefficient of $p^{-j}$ in $\log(E/p^m)$. Logarithmic differentiation
+gives the second line, and the term $aL_p$ supplies the contribution $-ma/p$ from the
+derivative of $-\log p$. The missing index $j=m$ imposes
+\begin{equation}\label{eq:41}
+\Delta C_{k+1}=0.
+\end{equation}
+
+\subsection{The boundary value and the converse}\label{sec:converse}
+
+The collapse forces a specific constant in \eqref{eq:41}. In fact
+\[
+B=t^2g=|t_z|^2-t t_{z\bar z}>0\quad\text{on }\overline U,
+ \qquad w=-\Delta\log B\in t^2 C^\infty(\overline U).
+\]
+The operator $\Delta=t^2B^{-1}\partial_z\partial_{\bar z}$ preserves this ideal. Thus
+$C_{k+1}-C_{k+1}^{0}$ belongs to the ideal as well, where the superscript $0$ means evaluating
+\eqref{eq:40} at $w\equiv0$. The Euclidean harmonic maximum principle, on all components of the
+boundary together, yields the necessary equation
+\begin{equation}\label{eq:42}
+\mathcal C_k\coloneqq C_{k+1}-C_{k+1}^{0}=0.
+\end{equation}
+This step uses the entire boundary. Prescribing the scalar value arbitrarily on the open sphere
+bundle would lose the condition at collapse.
+
+In fact $C_{k+1}^0=0$. At $w=0$ the model $F_0=-\log(1-e^s)$
+gives
+\[
+ L_0=-\log p-(p+1)\log(1+1/p),\qquad
+ l_j^0=\frac{(-1)^j}{j(j+1)} .
+\]
+The two contributions to $l_{k+1}^0+a l_k^0$ cancel.
+
+Conversely assume \eqref{eq:42}. Keep the terms through $l_{m-1}$
+in $L$, invert $s=L_p$ at $1/p=0$ and put $F=ps-L$.
+Since $s=-1/p+O(p^{-2})$, the function $F+\log(-s)$ is smooth there.
+Thus $V=\exp(-F-(\log g+k\phi)/m)$ defines the boundary locally on the
+sphere bundle and is comparable to $1/p$. Write $\mathcal R$ for the
+right side of \eqref{eq:39} minus the left. The recursion
+\eqref{eq:40} kills the nonnegative powers and \eqref{eq:41} kills
+$p^{-1}$. Dividing the Hessian equation by its exponential gives
+\[
+ J_N^+(V)-1=\frac{\mathcal R}{E'}=O(p^{-m-1})=O(V^{N+2}),
+ \qquad E'\sim m p^{m-1}.
+\]
+This extra order is essential. The residual at order $N+1$ is the
+obstruction \cite[(1.4) and Proposition~1.2]{EXX}. It vanishes on the
+open sphere bundle and hence, by smoothness of the invariant and density,
+also at collapse. Graham's criterion gives a smooth solution on the
+closure. The inversion was local throughout and required no choice of
+the free solution coefficient.
+
+\subsection{Constant curvature and spherical charts}\label{sec:charts}
+
+Suppose $w=0$. Then $\log B$ is harmonic. In particular the positive defining function
+\[
+V=(t-|\xi|^2) B^{-1/m}
+\]
+is smooth on the closure and satisfies $J_N^+(V)=1$. Indeed, eliminating the
+vertical block $-I_k$ in the bordered determinant gives
+$J_N^+(t-|\xi|^2)=B$. The logarithm of the extra factor is
+pluriharmonic, and $(B^{-1/m})^m$ cancels $B$. The
+Hessian of $-\log V$ at $\xi=0$ has blocks $g$ and $t^{-1}I_k$, so positivity holds throughout
+by nonsingularity and connectedness. Uniqueness gives the strong hypothesis.
+
+For a direct local chart choose a nonzero holomorphic $h$ with $|h|^2=B$, smooth up to any
+nearby boundary arc by integrating the smooth harmonic conjugate differential on a simply
+connected patch. Put $T=t/|h|$. Then
+\[
+|T_z|^2-TT_{z\bar z}=1,\qquad (T_{zz}/T)_{\bar z}=0 .
+\]
+The first identity differentiated in $z$ also gives $T_{zz}=0$ on the boundary, as $T_{\bar
+z}\ne0$ there. Therefore $T_{zz}/T$ extends smoothly up to the arc. Choose a holomorphic
+fundamental pair $f_1,f_2$ for $f''=(T_{zz}/T)f$ locally on the interior side. They are smooth
+up to the arc. Indeed the first-order system for $(f,f')$ has bounded smooth coefficients and
+points on a small smooth one-sided patch can be connected by interior paths of length bounded
+by a constant times their distance. Integration first bounds the solution, then gives a
+Lipschitz extension, and the equation gives all higher derivatives. The Wronskian is constant
+and nonzero.
+
+Writing $(T,T_z)$ in this fundamental matrix gives antiholomorphic coefficients, by the
+equation. The conjugate equation for $T$ shows these coefficients solve the conjugate ODE as
+well (differentiate it once in $z$ and use the invertible matrix). Thus $T$ is a constant
+Hermitian form in the two solutions, Hermitian by reality and independence of the solutions and
+their first jets. Its determinant times the squared modulus of the Wronskian is $TT_{z\bar
+z}-|T_z|^2=-1$. After a constant change of basis $T=|f_1|^2-|f_2|^2$. Here $f_1\ne0$ even at
+$T=0$, since simultaneous zeros contradict the Wronskian. Hence
+\[
+(z,\xi)\longmapsto \left(f_2/f_1,\ \xi/(\sqrt h\, f_1)\right)
+\]
+is a local holomorphic map of nonzero Jacobian, smooth up to the arc, taking the boundary into
+the unit sphere. At a collapse point its boundary restriction has invertible real differential
+onto the sphere tangent space, and the CR equations hold by continuity. This proves local
+sphericity everywhere. The chart uses only a local square root of $h$.
+
+\section{Curvature bounds without rotational symmetry}\label{sec:energy}
+
+To finish the proof of Theorem~\ref{thm:planar} we have to deduce
+$w=0$ from \eqref{eq:42}. In low dimensions we can isolate the
+terms of indefinite sign and absorb them by one weighted identity.
+For general $k$ we instead factor the linear part and control the
+remaining contractions by its energy.
+
+\subsection{Integration on the complete base}
+
+Use $x=-K=2-w$ in this part, and write
+\[
+u=\Delta w,\quad v_2=\Delta u,\quad
+ q=|\partial w|_g^2,\quad Z=|\partial u|_g^2,\quad
+ Y=\operatorname{Re}\langle\partial u,\partial w\rangle_g,\quad
+ H=|\nabla^{2,0}w|_g^2.
+\]
+Integrals use $d\mu=g\,dA$. We use $A\doteq B$ for equality of integrals. Gradients and
+covariant derivatives of any fixed order of $w$ decay in metric norm as $O(t^2)$. Indeed each
+coordinate derivative costs at most one power of $t$, the connection is $O(t^{-1})$ with the
+corresponding differentiated bounds, and each covariant index contributes a factor $O(t)$ in
+the norm. The same estimates apply to $u,v_2$ and other iterated Laplacians. All integrations
+by parts below are justified on $t>\epsilon$ by letting $\epsilon$ decrease to zero. The
+boundary length is $O(\epsilon^{-1})$, and every flux contains at least one such decaying
+factor. The integrands are integrable.
+
+For weights depending on $x$, with primes denoting derivatives in $x$, we have
+\begin{equation}\label{eq:43}
+\begin{aligned}
+ bY&\doteq -b u^2+b' u q,\\
+ A H&\doteq A u^2+A x q-3A' u q+A''q^2.
+ \end{aligned}
+\end{equation}
+The first follows by integration by parts. For the second, take a unitary normal coordinate, put
+$h=w_{;zz}$ and use the contracted identity $\nabla_{\bar z}h=u_z+K w_z$ at that point,
+obtained by differentiating $w_{zz}-(\log g)_z w_z$. One integration gives
+$\int AH=\int(-AY+Axq+A'\operatorname{Re}(w_z^2\bar h))$ in unitary notation. Since $q_{\bar z}=u
+w_{\bar z}+w_z\bar h$ there,
+$A'\operatorname{Re}(w_z^2\bar h)\doteq -2A'uq+A''q^2$. This proves \eqref{eq:43}.
+
+\subsection{The four low-dimensional identities}
+
+In dimension two the first line below is a pointwise identity.
+For $k=2,3,4$ put $I_k=\lambda_k w\mathcal C_k$, with
+$(\lambda_2,\lambda_3,\lambda_4)=(5184,-1152000,648000000)$.
+The last three expressions have integral zero under \eqref{eq:42}.
+\begin{equation}\label{eq:44}
+\begin{aligned}
+ 72\mathcal C_1&=2u+w^2-4w,\\
+ I_2&\doteq 9u^2+(12+30x)q+(4x^2+23x+46)w^2,\\
+ I_3&\doteq 80Z+(720+440x)u^2-280uq+(780x^2+2496x+528)q\\
+    &\hspace{14mm}+(45x^3+522x^2+2268x+4536)w^2,\\
+ I_4&\doteq 1250v_2^2+4500qv_2+4000q^2+6125u^3+(30000+10000x)Z\\
+    &\quad +(29150x^2+168900x+180600)u^2-(36900x+107200)uq\\
+    &\quad +D(x)q+P(x)w^2,\\
+ D(x)&=36960x^3+305040x^2+640320x+83520,\\
+ P(x)&=1152x^4+22464x^3+174368x^2+676096x+1352192 .
+ \end{aligned}
+\end{equation}
+
+To derive \eqref{eq:44}, first postpone the differentiation of the lower coefficients. In
+\eqref{eq:40} treat $T_j=\Delta C_j$ as independent variables at first. For $k=4$ the two
+highest expressions needed are
+\[
+\begin{aligned}
+4050000 C_4={}&151875T_1^2+(8100w^2-114750w+442500)T_1\\
+ &+(54000w-450000)T_2+405000T_3\\
+ &+54w^4-1140w^3+8375w^2-22500w-22500,\\
+20250000 C_5={}&(253125w-2362500)T_1^2+1687500T_1T_2\\
+ &+(6750w^3-137250w^2+960000w-2425000)T_1\\
+ &+(45000w^2-652500w+2625000)T_2\\
+ &+(337500w-2925000)T_3+3375000T_4\\
+ &+36w^5-990w^4+10525w^3-52500w^2+112500w .
+\end{aligned}
+\]
+In $w\mathcal C_k$ transfer $\Delta$ off $C_4$, then off $C_3$, whenever present. For $k=4$ the
+new multiplier of $T_3$ after the first transfer is $u/60+w^2/60-13w/90$. For $k=3$ it is
+$w/5$. Substitute $T_1,T_2$ by the chain rule. With dots denoting derivatives of $f$ with
+respect to $w$, use
+\[
+\begin{aligned}
+ f v_2&\doteq \dot f u^2+\ddot f u q, &
+ f u v_2&\doteq -fZ-\dot f uY,\\
+ 2f Y&\doteq -2f u^2-2\dot f u q, &
+ 2f uY&\doteq -f u^3-\dot f u^2 q,\\
+ f u&\doteq -\dot f q .
+ \end{aligned}
+\]
+In particular the $qv_2$ term is retained. These are direct consequences of the product rule
+for $\Delta$ and self-adjointness. The accompanying script checks the rational polynomial
+calculations.
+
+\paragraph{Complex dimension two.}
+
+Multiply $72\mathcal C_1=0$ by $u$. Integration gives $0=2\int(u^2+xq)=2\int H$ by
+\eqref{eq:43}. Thus $g^{-1}w_{\bar z}$ is holomorphic, extends continuously as zero at
+$\partial U$, and vanishes by the maximum principle. Therefore $w=0$.
+
+\paragraph{Complex dimension three.}
+
+Add $28(wu+q)\doteq0$ to $I_2$. We get
+\[
+I_2\doteq 9(u+14w/9)^2+(40+30x)q+
+                 (4x^2+23x+46-196/9)w^2 .
+\]
+For $x\ge-4/3$ the middle coefficient is nonnegative and the last one is increasing from $2/3$. Hence $w=0$.
+
+\paragraph{Complex dimension four.}
+
+Apply \eqref{eq:43} with $A=280x/3$ to $I_3$. The $uq$ term is absorbed into $AH$, leaving
+coefficients $720+(440-280/3)x$ on $u^2$ and $(780-280/3)x^2+2496x+528$ on $q$. For $x\ge0$
+every term is nonnegative and the coefficient of $w^2$ is positive. Again $w=0$.
+
+\paragraph{Complex dimension five.}
+
+The cubic term can change sign. Transfer the Laplacian in $u=\Delta w$ to $u^2$ to get
+\[
+u^3\doteq 2(2-x)(Z+u v_2).
+\]
+After completing the square in $v_2$ the remaining coefficient of $q^2$ is $-50$. To absorb it
+and the remaining $u q$ term set
+\[
+A=10000-25x^2,\qquad b=-75650x-3750x^2,\qquad L=54500-2250x.
+\]
+Using \eqref{eq:43} gives
+\begin{equation}\label{eq:45}
+\begin{aligned}
+ I_4\doteq {}&1250\left(v_2+\tfrac95 q+\tfrac{49}{10}(2-x)u\right)^2+A H\\
+    &+ L Z+2bY+(D-xA)q\\
+    &+\left(50550+137650x-\tfrac{16675}{2}x^2\right)u^2+P(x)w^2.
+ \end{aligned}
+\end{equation}
+For $0\le x\le15$, $A,L>0$, and the concave coefficient of $u^2$ is positive at both endpoints.
+The middle line is a positive definite form in the two gradients. Its determinant is
+\[
+\begin{aligned}
+ L(D-xA)-b^2={}&4551840000+34164520000x+9483537500x^2\\
+               &+761967500x^3-97278750x^4 .
+ \end{aligned}
+\]
+There is only one change of sign in its coefficients, and its values at 0 and 15 are positive,
+the latter being $297719171250$. Thus it is positive throughout the interval by Descartes'
+rule. Since $P(x)>0$, we get $w=0$.
+
+\subsection{The linear part in arbitrary fiber dimension}
+
+Keep the metric in each Laplacian fixed when expanding the differential polynomial \eqref{eq:40} in $w$. Then
+\begin{equation}\label{eq:46}
+\mathcal C_k=\frac{1}{((k+2)!)^2}
+             \prod_{j=1}^k(\Delta-j(j+1))w+\mathcal N_k .
+\end{equation}
+The nonlinear part is a sum of complete contractions involving at least two factors
+$\nabla^{i}w$. Each summand with $d$ factors has total derivative count at most $2(k+1-d)$,
+always even. Indeed, assign weight 1 to $w$ and 1 to each Laplacian, with constants of weight
+zero. The recursion gives weight at most $j$ for $C_j$. The product rule, without commuting
+derivatives, proves the count.
+
+To see the factorization in \eqref{eq:46}, one can compute the first variation of the residual
+before the Legendre transform. Put $y=e^s$, $r=1-y$, $F_0=-\log(1-y)$, and in the coefficient
+equations vary $w$ by a formal input $W$ and $F$ by $h$. Divide the left side of \eqref{eq:38}
+by the right side and subtract 1. The result is $J_N^+-1$. At $w=0,F=F_0$ it vanishes, and its
+variation is
+\[
+r\{r(1-r)h_{rr}-k h_r+\Delta h-W/m\}-m h.
+\]
+In fact $F_{0,s}=y/(1-y)$, $F_{0,ss}=y/(1-y)^2$ and the mixed squared gradient has zero first
+variation. For $h=\sum_{j\ge1}h_j r^j$, cancel the coefficients below $r^m$ by
+\[
+h_1=-\frac{W}{2m(m-1)},\qquad
+ h_j=\frac{\Delta-(j-1)(j-2)}{(j+1)(m-j)}h_{j-1}\quad(2\le j<m).
+\]
+The $r^m$ coefficient is $(\Delta-(m-1)(m-2))h_{m-1}$, which equals
+$-\Delta\prod_{j=1}^k(\Delta-j(j+1))W/(m!)^2$.
+
+On the other hand, with \eqref{eq:40} imposed, the right side of \eqref{eq:39} minus the left
+side starts with $-m\Delta C_{k+1}/p$, and $E'\sim m p^{m-1}$. Since $1/p=r+O(r^2)$, the $r^m$
+coefficient of $J_N^+-1$ is $-\Delta C_{k+1}$. Both computations use the unique coefficients
+through degree $m-1$. Comparing the linear terms gives \eqref{eq:46} by cancellation of the
+common indeterminate $\Delta$ in a polynomial identity. This cancellation concerns universal
+coefficients and does not require an inverse Laplacian on $U$.
+
+\subsection{Controlling all contractions by the linear energy}
+
+Use the real metric $g|dz|^2$ and its Levi-Civita connection in this subsection, so its scalar
+Laplacian is $4\Delta$ and its Gaussian curvature is $2K$. Set
+\[
+B_j=\int_U |\nabla^j w|^2 d\mu,\qquad E_j=\int_U w(-\Delta)^j w\,d\mu,
+ \qquad \delta=\|w\|_\infty\le1 .
+\]
+All $E_j\ge0$ by integration by parts. The decay established at the start of
+Section~\ref{sec:energy} justifies all identities below, including integration of contractions
+of real covariant derivatives.
+
+For every integer $r\ge1$ and $0<i<r$, we have
+\begin{equation}\label{eq:47}
+\|\nabla^i w\|_{2r/i}
+             \le D_r\delta^{1-i/r} B_r^{i/(2r)}.
+\end{equation}
+For completeness, put $M_i=\|\nabla^i w\|_{2r/i}$ and $M_0=\delta$. Integrate one derivative
+off one copy of $\nabla^i w$ in its $p$th power, $p=2r/i$. The derivative of the tensor
+$|T|^{p-2}T$ has norm at most $(p-1)|T|^{p-2}$ as a function of $T$. The resulting integral is
+bounded by
+$D_r\int |\nabla^{i-1}w||\nabla^{i+1}w||\nabla^i w|^{p-2}$.
+H\"older gives $M_i^2\le D_r M_{i-1}M_{i+1}$. Iterating the log-convexity inequality, or
+subtracting a suitable multiple of $i(r-i)$ from $\log M_i$, proves \eqref{eq:47}. If a norm
+is zero the inequalities give the result directly. There is no chart constant in this argument.
+
+An integral of a contraction of $d\ge2$ factors with total derivative count $2r$ is therefore bounded in absolute value by
+\begin{equation}\label{eq:48}
+c_{r,d}\delta^{d-2} B_r.
+\end{equation}
+For $r=0$ this is immediate. Otherwise if some factor has more than $r$ derivatives, transfer
+an outer derivative to the other factors repeatedly. Their total count before each transfer is
+less than $r$, so no second excessive factor arises. The metric tensors used for contraction
+are parallel. Once all orders are at most $r$, use \eqref{eq:47} and H\"older with exponents
+$2r/i$ for positive orders and infinity for zero orders.
+
+We also have $\sum_{j=0}^k B_j\le D_k\sum_{j=0}^k E_j$. To verify this, integrate the $j$
+derivatives on one side of $B_j$ onto the other side. Order the contracted derivatives in
+adjacent pairs to obtain $4^j E_j$. Each interchange error is a curvature tensor acting on a
+covariant tensor. By the covariant product rule it is a sum of contractions of two derivatives
+of $w$ (allowing order zero) and a covariant derivative of curvature, with total derivative
+count $2j-2$ excluding the curvature's intrinsic order. One may leave the derivative order in
+each error unchanged and only reorder the principal term. On a surface curvature is a parallel
+metric expression times $2(w-2)$. Thus \eqref{eq:48} bounds each error by
+$D_j(1+\delta)B_{j-1}$. Induction gives the asserted comparison, including $B_0=E_0$.
+
+Finally multiply \eqref{eq:46} by $(-1)^k w$ and integrate. The linear contribution is at
+least $c_k\sum_{j=0}^k E_j$ for some $c_k>0$, because every coefficient of
+$\prod_{j=1}^k(t+j(j+1))$ is positive. In $w\mathcal N_k$ there are at least three factors,
+with total derivative count at most $2(k-1)$. By \eqref{eq:48} and the comparison just proved
+its integral has absolute value at most $D_k\delta\sum_{j=0}^k E_j$. Taking $\epsilon_k$ small
+enough forces $E_0=0$ under \eqref{eq:42}. This completes
+Theorem~\ref{thm:planar}.\hfill$\square$
+
+\subsection{Notation for the annular and rational calculations}\label{sec:dictionary}
+
+For the next two applications it is convenient to expand the
+Legendre transform with the opposite sign. We record the exact
+conversion so that both calculations use \eqref{eq:40}.
+Write $F=t$, $u=-\log F$, $f=g$, $r=-K=2-w$ and $d=m=k+2$.
+In these two applications $c$ denotes $a=k/d$, and the former $(k-K)/m$ is
+$\Delta b_0$, where $b_0=1+(\log f+ku)/d$. Set
+\begin{equation}\label{eq:49}
+ \begin{gathered}
+ b_j=-l_j,\quad E_j=e_j,\quad L_j=h_j\quad (j\ge1),\qquad
+ \Delta b_0=(r+k)/d,\\
+ J=b_{k+1}+c b_k=-C_{k+1}=-\mathcal C_k .
+ \end{gathered}
+\end{equation}
+Indeed, for $P=-\log v_+$, $q=\log|\xi|^2$ and $y=P_q$, the raw
+transform $G=P-yq$ equals $yu+(\log f+ku)/d-L(z,y)$.
+Consequently $E_1=(r+2k)/(k+1)$, and the combination in the first
+line of \eqref{eq:40} for $2\le j<d$ becomes
+$\Delta b_{j-1}+c\Delta b_{j-2}$. In particular
+$b_1=(L_1/d+c)/2$, while $(j+1)b_j=L_j/d-c(j-1)b_{j-1}$ for $j\ge2$.
+Only the coefficients through $j=d-1$ are needed.
+
+\section{Rotational Hartogs domains over an annulus}\label{sec:annulus}
+
+For a rotational annulus the energy estimates can be replaced by
+variations in a single real coordinate. They remove the curvature
+restrictions in Theorem~\ref{thm:planar} for $k\le4$. The conclusion
+agrees with the scalar case of Theorem~\ref{thm:matrixann}, obtained
+there from the classical hypothesis in arbitrary dimension.
+
+\begin{theorem}\label{thm:rotational}
+Let $1\le k\le4$, $a<b$ finite, $x=\log|z|^2$, and let $F$ be smooth on $[a,b]$, positive
+inside with simple zeros at both ends. Suppose
+\[
+ \Omega=\{(z,w)\in\C^*\times\C^k:a<x<b,\quad |w|^2<F(x)\}
+\]
+is strictly pseudoconvex and has a smooth admissible defining solution. Then, for some $A>0$ and $B\in\R$,
+\begin{equation}\label{eq:50}
+ F(x)=A e^{Bx}\sin\left(\frac{\pi(x-a)}{b-a}\right).
+\end{equation}
+Conversely, every profile \eqref{eq:50} has a smooth admissible defining solution
+and locally spherical boundary.
+\end{theorem}
+
+Formula \eqref{eq:50} includes the spherical annulus of Burns and Shnider
+\cite{BS}. In their example $k=1$, $a=-2\pi$, $b=0$, $A=1$ and $B=0$,
+so the squared radius is $-\sin(\log|z|)$. These domains omit the axis $z=0$ and so lie outside
+Theorem~\ref{thm:reinhardt}.
+
+For $k=1$ local sphericity already follows from the infinitesimal
+symmetry theorem of Curry and Ebenfelt \cite[Theorem~1.3]{CE}.
+The infinitesimal generator of fiber rotation on this compact
+obstruction-flat CR three-manifold is nontrivial even though it
+vanishes at the collapsed fibers.
+We give a direct derivation of the profile. The main question for
+$k=2,3,4$ is how to force the same sine law from the higher-order
+obstruction.
+
+\subsection{A partial Legendre transform of the exact equation}\label{sec:pullback}
+
+Put $u=-\log F$, $d=k+2$, $c=k/d$, and $q=\log|w|^2$ for $w\ne0$. At $u+q=0$ one may choose a
+tangent vector with any prescribed
+base component and fiber component parallel to $w$. The fiber Levi
+form of $q$ then vanishes, so strict pseudoconvexity gives $u_{xx}>0$.
+
+Let $P_0=-\log v_+$ in Euclidean coordinates. Uniqueness makes $P_0$
+invariant under $U(1)\times U(k)$. For $L(\zeta,w)=(e^\zeta,w)$ and
+$x=\zeta+\bar\zeta$ we have
+\[
+ |\det DL|^2=e^x,\qquad
+ \det\partial\bar\partial(P_0\circ L)
+ =e^x\big(\det\partial\bar\partial P_0\big)\circ L
+ =e^{x+dP_0\circ L}.
+\]
+Thus the normalized potential is
+\[
+ P(x,q)=P_0\circ L+\frac{x}{d}.
+\]
+Indeed $x/d$ is pluriharmonic, so $\det\partial\bar\partial P=e^{dP}$.
+At $w=(e^{q/2},0,\ldots,0)$ the $k-1$ transverse eigenvalues are
+$e^{-q}P_q$. The remaining block in the $\zeta,w_1$ directions is
+\[
+ \begin{pmatrix}
+  P_{xx} & e^{-q/2}P_{xq}\\ e^{-q/2}P_{xq} & e^{-q}P_{qq}
+ \end{pmatrix}.
+\]
+Consequently the exact equation is
+\[
+ P_q^{k-1}(P_{xx}P_{qq}-P_{xq}^2)=e^{dP+kq}.
+\]
+Near $q=-u(x)$ set $y=P_q$ and $G(x,y)=P-yq$.
+This is possible since $P_{qq}>0$. At fixed $y$,
+$q_x=-P_{xq}/P_{qq}$, and hence
+\[
+ G_y=-q,\qquad G_{yy}=-1/P_{qq},\qquad
+ G_{xx}=P_{xx}-P_{xq}^2/P_{qq}.
+\]
+Now $d(G-(y+c)G_y)=dP+kq$. Differentiating its exponential at
+fixed $x$ multiplies it by $d(y+c)/P_{qq}$. Cancelling $P_{qq}$ in
+the determinant equation gives
+\begin{equation}\label{eq:51}
+ \partial_y\exp\{d(G-(y+c)G_y)\}=d(y+c)y^{k-1}G_{xx}.
+\end{equation}
+For example, take $F=\sin x$ on $0<x<\pi$. The Euclidean solution is
+$v_+=e^{x/d}(\sin x-|w|^2)$, as follows from \eqref{eq:13} and the Jacobian.
+The normalized potential becomes $-\log(\sin x-e^q)$.
+Here $y=e^q/(\sin x-e^q)$, and the exponential in \eqref{eq:51} equals
+$y^k(1+y)^2/\sin^2 x$, with $G_{xx}=(1+y)/\sin^2 x$.
+This verifies \eqref{eq:51} directly. In general the affine correction to
+$P$ adds the same term to $G$. It affects neither $y$ nor $G_{xx}$
+and leaves all the negative powers of $y$ unchanged.
+
+For $x$ in a compact subinterval, simple boundary vanishing gives
+$P=-\log(-u-q)$ plus a smooth function. Thus $1/y$ is a smooth
+transverse parameter with derivative one in $-u-q$ at zero, and
+\[
+ G\sim yu+\log y+b_0(x)+\sum_{j\ge1} b_j(x)y^{-j}.
+\]
+This is a differentiable asymptotic expansion of a smooth remainder after removing the displayed singularities.
+
+Use the moment coordinate $p=u_x$, $f(p)=u_{xx}$, and write
+primes for derivatives in $p$. With $r=f''$ and $\Delta g=(fg')'$
+we have $g_{xx}=f\Delta g$ and $(\log f)_{xx}=fr$.
+The leading term in \eqref{eq:51} gives $d(b_0-1)-ku=\log f$, hence
+\[
+ b_0=1+\frac{\log f+ku}{d},\qquad \Delta b_0=\frac{r+k}{d}.
+\]
+Let $E_j$ be the coefficient of $y^{-j}$ in
+$\exp\{d(G-(y+c)G_y)\}/(fy^d)$, and $L_j$ the corresponding
+coefficient in its logarithm. Then $E_0=1$. After division by
+$d f y^{d-1}$, the two sides of \eqref{eq:51} have expansions
+\[
+ \sum_{j\ge0}\frac{d-j}{d}E_j y^{-j},\qquad
+ (1+c/y)\left(1+\sum_{j\ge0}\Delta b_j\,y^{-j-1}\right).
+\]
+
+This is precisely the comparison in \eqref{eq:40} with
+\eqref{eq:49}. The missing $y^{-1}$ term of the derivative again
+gives $\Delta J=0$. The sign of $b_1$ comes from $-c/y$ in
+$G-(y+c)G_y$.
+
+At each end $u$ is minus the logarithm of the distance to the endpoint plus a smooth
+function. Consequently $p$ ranges over all of $\R$, and at either infinity
+\begin{equation}\label{eq:52}
+ f=p^2+C_1p+C_0+O(|p|^{-1}),\qquad r=2+O(|p|^{-3}),
+\end{equation}
+with differentiated expansions and possibly different constants. Indeed the signed
+reciprocal $1/p$ is a smooth local coordinate there. The recurrence \eqref{eq:40} shows
+inductively that $J$ has the same limit at both ends, obtained by substituting $r=2$ and
+setting its derivatives to zero. Since $J_{xx}=0$, $J$ is constant.
+
+\subsection{Differential identities and integral tests}\label{sec:annenergy}
+
+The equation $J'=0$ has high order, and its individual terms have
+no useful sign. We convert it to an Euler equation and choose a
+variation that leaves a positive integral. The choice of variation
+depends on $k$. Define
+\[
+ h=f',\quad v=r',\quad z_2=r'',\quad z_3=r''',\quad
+ Y=\Delta r,\quad Z=fv^2,\quad e=r-2.
+\]
+For a differential polynomial $B$ in $f$, let
+$\mathcal E(B)=\sum_{i\ge0}(-\partial_p)^i\partial B/\partial f^{(i)}$
+denote its Euler derivative. Use the four polynomials
+\begin{equation}\label{eq:53}
+ \begin{aligned}
+ B_1={}&e^2,\\
+ B_2={}&\tfrac92 Z+27e^2+2e^3,\\
+ B_3={}&40Y^2+120(r+4)Z+3e^2(5r^2+92r+756),\\
+ B_4={}&f(Y')^2+(5r+28)Y^2+\tfrac{16}{5}ZY
+       +\tfrac{208r^2+2128r+5712}{25}Z\\
+     &+\tfrac{288}{625}r^5+\tfrac{1344}{125}r^4
+       +\tfrac{12944}{125}r^3+\tfrac{65472}{125}r^2 .
+ \end{aligned}
+\end{equation}
+For $k=1,2,3,4$ respectively, with $C_k=-72,5184,-1152000,1036800$, one has
+\begin{equation}\label{eq:54}
+ C_k f J' + (f^2\mathcal E(B_k))'=0.
+\end{equation}
+To verify \eqref{eq:54}, expand in the independent variables $f_i=f^{(i)}$. Start at
+$f=f_0,r=f_2$. In \eqref{eq:40}, written using \eqref{eq:49}, replace each $\Delta b$ by $f_0 D^2 b+f_1 Db$ with $D=\sum
+f_{i+1}\partial_{f_i}$. Form $U_i=\partial B_k/\partial f_i$ for $0\le i\le k+1$ and
+replace $U_{i-1}$ by $U_{i-1}-D U_i$ in descending order. Substitution gives $-C_k DJ=2f_1
+U_0+f_0 DU_0$. For example $72J=2Y-r^2+4$ when $k=1$, and at $k=2$ the derivative on the
+right uses
+\[
+ \mathcal E(B_2)=\tfrac92 v^2+(54e+6e^2-9Y)''.
+\]
+The recurrence and \eqref{eq:53} specify the expansion also for the longer cases. The
+companion script implements this polynomial check over the rationals.
+
+We record the boundary estimates needed for the variations. Write
+$D=\partial_p$ and $B_{,i}=\partial B/\partial f^{(i)}$ for any density
+in \eqref{eq:53}. Equation \eqref{eq:52} gives $D^j(r-2)=O(|p|^{-3-j})$,
+$Y=O(|p|^{-3})$, $Y'=O(|p|^{-4})$ and $Z=O(|p|^{-6})$.
+Thus $B_{,0}=O(|p|^{-8})$, $B_{,1}=O(|p|^{-7})$,
+$B_{,2}=\mathrm{const}+O(|p|^{-3})$ and
+$B_{,i}=O(|p|^{i-5})$ for $i\ge3$, with differentiated estimates.
+It follows that $\mathcal E(B_k)=O(|p|^{-5})$. By \eqref{eq:54} the expression
+$f^2\mathcal E(B_k)$ is constant. Its limit is zero and $f>0$, so
+$\mathcal E(B_k)=0$.
+
+For $k=1$ this is $2r''=0$, so \eqref{eq:52} gives $r=2$. For $k=2$ integrate the displayed
+expression for $\mathcal E(B_2)$ over the line. Boundary terms vanish, leaving $\int
+v^2=0$.
+
+For $k=3$ differentiate the integral of $B_3$ at $f_\lambda(p)=\lambda^2 f(p/\lambda)$,
+$\lambda=1$. The variation $2f-ph$ grows at most linearly, with first derivative bounded
+and second derivative $O(|p|^{-3})$ by \eqref{eq:52}. Writing $\varphi=2f-ph$, we have
+$D^j\varphi=O(|p|^{-j-1})$ for
+$j\ge2$. For $B_3$ the constant term of $B_{,2}$ is zero. Hence each
+boundary term $(D^{i-1-j}B_{,i})D^j\varphi$, $0\le j<i$, tends to zero.
+The differentiated integrand is integrable by \eqref{eq:52}. Each of $r,Y,Z$ for
+$f_\lambda$ is simply its original value at $p/\lambda$. The integral therefore scales by
+$\lambda$ and must be zero. In fact, writing $\equiv$ for equality after integration on the
+line,
+\begin{equation}\label{eq:55}
+ B_3\equiv 560Z+40\left(f z_2-\frac{r(r-2)}2\right)^2+
+            \frac{(r-2)^2}{3}(55r^2+868r+6804).
+\end{equation}
+To see this, $Y^2\equiv f^2z_2^2-r Z$. For $a(r)=r(r-2)/2$ and $A'=a$, $A(2)=0$ (derivative
+in $r$), use $a f z_2\equiv r A-a'Z$. Expansion gives \eqref{eq:55}, whose last quadratic
+has negative discriminant and positive leading coefficient. Thus $r=2$.
+
+For $k=4$ integrate $\mathcal E(B_4)=0$. Only the partial derivative with respect to $f$ at
+fixed higher jets survives. The boundary terms vanish by \eqref{eq:52}, including the
+derivative of the constant part in $\partial B_4/\partial r$. This step only integrates the
+Euler derivative. With $\ell=67/120$ we obtain
+\begin{equation}\label{eq:56}
+ \begin{aligned}
+ \partial_{f_0}B_4
+ &\equiv 3 f^2 z_3^2+(2r+56)f z_2^2-\tfrac{13}{5}h v^3
+       +\tfrac{108r^2+1428r+5712}{25}v^2\\
+ &\equiv 3\left(f z_3+\tfrac12 h z_2-\tfrac7{12}r v\right)^2
+      +56 f z_2^2+\tfrac34\left(h z_2+\tfrac{4\ell}3 r v\right)^2\\
+ &\hspace{12mm}+\tfrac{1}{5400}(23311r^2+308448r+1233792)v^2 .
+ \end{aligned}
+\end{equation}
+For the first line expand $Y=fz_2+hv$, $Y'=fz_3+2hz_2+rv$. Integrate the terms linear in
+$z_3$ by parts and use $fv^2z_2\equiv-hv^3/3$. For the second line also use
+$hv^3\equiv-r^2v^2-2rh v z_2$ from differentiating $rh v^2$. All products discarded at
+infinity vanish by \eqref{eq:52}. The last quadratic is everywhere positive, so $v=0$ and
+again $r=2$.
+
+\subsection{Recovering the domain}\label{sec:annrecover}
+
+Now $f=(p-p_0)^2+\gamma^2$ with $\gamma>0$ by positivity on the entire line. Solving
+$dp/dx=f$ gives $p=p_0-\gamma\cot(\gamma(x-a))$ and $\gamma=\pi/(b-a)$. Integrating $u_x=p$
+yields \eqref{eq:50} with $B=-p_0$. Locally choose $\zeta=\log z-a/2$, so $x-a=2\Re\zeta$,
+and rescale $w$ holomorphically to $W=A^{-1/2}e^{-B\log z}w$. The new domain is
+$|W|^2<\sin(2\gamma\Re\zeta)$. The map
+\[
+ (\zeta,W)\longmapsto (e^{2i\gamma\zeta},e^{i\gamma\zeta}W)
+\]
+takes its boundary locally to $\Im\eta=|\xi|^2$, the spherical Siegel model, including the
+endpoints. In these coordinates $V=\sin(2\gamma\Re\zeta)-|W|^2$ has $J_{k+1}^+(V)=\gamma^2$
+by \eqref{eq:13} in base dimension one. Multiply by $\gamma^{-2/d}$ and by the inverse
+$2/d$ power of the modulus of the coordinate Jacobian from $(z,w)$ to $(\zeta,W)$. The
+latter modulus is single-valued, and the logarithm of each correcting factor is
+pluriharmonic. Equation \eqref{eq:1} proves the normalization, and positivity follows at
+$W=0$ and then by \eqref{eq:13}. This proves Theorem~\ref{thm:rotational}. The domain retracts onto
+its annular base.\hfill$\square$
+
+\section{Rational squared radii on a planar base}\label{sec:rational}
+
+The local chart in Section~\ref{sec:charts} need not be single-valued.
+Here rationality forces the curvature even without the estimates of
+Section~\ref{sec:energy}, and produces a global pair of rational
+functions. A rational function of $z,\bar z$ means a quotient of
+polynomials with denominator nonzero on the closed base.
+
+\begin{theorem}\label{thm:rational}
+Use \eqref{eq:4} with $U=B$ and $t=F$ rational in $z,\bar z$.
+If the strong hypothesis holds, then $D_F$ is biholomorphic to the ball.
+More precisely $F=|A|^2-|D|^2$ for rational functions $A,D$ holomorphic
+through $\overline B$, with $A$ nonzero there and $D/A$ a conformal
+bijection of $B$ onto the disk.
+\end{theorem}
+
+Write $f,r,d,c$ as in Section~\ref{sec:dictionary}, now in the original
+coordinate $z$, so $\Delta=f^{-1}\partial_z\partial_{\bar z}$.
+By \eqref{eq:42} and \eqref{eq:49}, $J$ is constant and has the value
+of the expression at constant $r=2$. As before,
+\begin{equation}\label{eq:57}
+ H=F^2 f=|F_z|^2-FF_{z\bar z},\qquad
+ r=2+\frac{F^2}{H}(\log H)_{z\bar z}.
+\end{equation}
+Here $H$ is smooth and strictly positive on $\overline B$.
+For $k=1$ we already have $r=2$ by Theorem~\ref{thm:planar}.
+
+\subsection{The constant-curvature specialization of the recurrence}\label{sec:ratconstant}
+
+Assume $k\ge2$ and $F$ rational through Section~\ref{sec:divisors}.
+Along a mixed irreducible factor of $F$ of signed multiplicity $m$,
+the curvature expression $r$ will specialize to $2/m$. We need to
+distinguish this value from the boundary value $2$ using $J$ alone. We will use the exact
+value $J_0(R)$ of the differential expression $J$ at constant $r=R$. With $X$ formal set
+\[
+ E_R(X)=1+\frac{R+2k}{k+1}X+\frac{R+k}{k+2}X^2 .
+\]
+By \eqref{eq:40} and \eqref{eq:49}, these are the coefficients $E_j$ for constant $r$ through
+$j=d-1$, with all $j>2$ zero. We claim
+\begin{equation}\label{eq:58}
+ J_0(R)-J_0(2)=\frac{R-2}{d^2(k+1)^2}[X^k]\frac{1}{E_R(X)} .
+\end{equation}
+In fact set $T_j=j(j+1)b_j$. For $j\ge2$, $T_j=j L_j/d-c T_{j-1}$ and $T_1=L_1/d+c$. Since
+$c=(d-2)/d$, $d(d-1)J_0=T_{d-1}+T_{d-2}$. Differentiate in $R$ and take generating
+functions using $L_j=[X^j]\log E_R$. This yields
+\[
+ J_0'(R)=\frac{1}{d^2(d-1)}[X^{d-1}]\frac{1+X}{1+cX}\,
+ X\partial_X\partial_R\log E_R
+ =\frac{1}{d^2(k+1)^2}[X^k]\frac{(1+X)^2}{E_R^2}.
+\]
+For the last equality use
+$\partial_X\partial_R\log E_R=(1+X)(1+cX)/((k+1)E_R^2)$.
+Since $E_R$ is affine in $R$, we have
+\[
+ \partial_R\frac{R-2}{E_R}=\frac{E_{R=2}}{E_R^2}
+ =\frac{(1+X)^2}{E_R^2}.
+\]
+Integration gives \eqref{eq:58}.
+
+For $-2\le R\le2$ the coefficient on the right of \eqref{eq:58} has sign $(-1)^k$ and is
+nonzero. Write $E_R=1+aX+bX^2$, $a>0$, $b\ge0$. For $a^2\ge4b$ factor into two real linear
+factors with nonnegative slopes. Otherwise let $\cos\theta=a/(2\sqrt b)$, $0<\theta<\pi/2$.
+This ratio is minimized at $R=0$ because the derivative of its logarithm is
+$R/(2(R+2k)(R+k))$. Hence $\sin\theta\le1/(k+1)$, so $(k+1)\theta<\pi$ by the elementary
+chord bound for sine. The coefficient is $(-1)^k b^{k/2}\sin((k+1)\theta)/\sin\theta$,
+proving the claim.
+
+\subsection{Divisors in the complexified base}\label{sec:divisors}
+
+Use independent coordinates $z,\zeta$ in the rational functions. All differential
+expressions $f,r,b_j$ for $j\ge1$, and $J$ are rational since logarithms occur only under
+differentiated expressions. Their identities on the real slice continue identically. Call
+an irreducible polynomial mixed if it depends on both variables. At a generic point of a
+mixed divisor $P=0$, both $P_z$ and $P_\zeta$ are nonzero, since neither lower-degree
+derivative is divisible by $P$.
+
+First $f$ has no mixed zero divisor. Otherwise write $f=A P^a$ with positive integer $a$
+and a regular nonzero factor $A$ near a generic point. Set $D=P_zP_\zeta/A$. The leading
+polar term of $r$ is $-aD P^{-a-2}$. Applying $\Delta$ to a term $C P^{-b}$, $b>0$,
+produces leading term $b(b+1)CD P^{-b-a-2}$. Induction in \eqref{eq:40} using \eqref{eq:49} gives the leading
+terms of $E_j$ and $b_j$ as negative real constants times
+$D^jP^{-(a+2)j}$. Indeed the $\Delta b_{j-1}$ term dominates in $E_j$ (at $j=2$ use $\Delta
+b_0=(r+k)/d$). Once the common power is factored out, the logarithm preserves strict negativity
+since every coefficient of $\log(1-X)$ in positive degree is negative. Thus $b_{k+1}$ dominates
+$c b_k$, contradicting
+constancy of $J$.
+
+Next write $F=P^m A$ along any mixed zero or pole, with nonzero signed integer $m$ and a
+regular nonzero factor $A$. Then
+\[
+ f=m P_zP_\zeta P^{-2}+O(P^{-1}),\qquad r=2/m+O(P).
+\]
+All $b_j$ for $j\ge1$ are regular at the generic point, and $\Delta$ of a regular function
+vanishes there because $1/f=O(P^2)$. For the exceptional term use $\Delta b_0=(r+k)/d$
+directly. Consequently $J_0(2/m)=J_0(2)$, using the real boundary value from \eqref{eq:57}.
+Since $2/m\in[-2,2]$, \eqref{eq:58} forces $m=1$.
+
+The only possible mixed poles of $f=-\partial_z\partial_\zeta\log F$ lie on these same
+divisors. Each is a double pole, so $H=F^2 f$ has neither mixed zeros nor mixed poles. By
+unique factorization it is a product of a rational function of $z$ and a rational function
+of $\zeta$. Thus $(\log H)_{z\bar z}=0$ throughout the real base, and \eqref{eq:57} yields
+$r=2$ in all cases.
+
+\subsection{From the metric to a global map}\label{sec:ratmap}
+
+We now allow every $k\ge1$ and assume $F$ rational.
+The identity $r=2$ follows from Theorem~\ref{thm:planar} for $k=1$ and from
+Sections~\ref{sec:ratconstant}--\ref{sec:divisors} for $k\ge2$. At $k=1$ the abstract ball conclusion
+already follows by combining Curry--Ebenfelt \cite[Theorem~1.3]{CE}
+with Huang--Ji \cite[Theorem~1.2]{HJ}. Indeed, if $F=P/Q$, a real
+polynomial equation for the boundary is
+\[
+ |Q|^2 |w|^2-\Re(P\overline Q)=0.
+\]
+It has nonzero differential there. For the resulting real analytic
+hypersurface, local CR equivalences to the sphere extend to local
+biholomorphisms \cite{CM}. Huang--Ji's theorem requires no simple
+connectivity assumption. The following argument gives the rational
+factorization and the map explicitly in every fiber dimension.
+
+We use rationality to remove possible monodromy. Locally write $H=|h|^4$ with $h$
+nonvanishing holomorphic, using \eqref{eq:57} with $r=2$. Put $K=F/|h|^2$. Then
+$K K_{z\bar z}-K_z K_{\bar z}=-1$.
+Differentiating in $z$ shows $K_{zz}/K$ is holomorphic. On a small disk the polarized
+function $K(z,\zeta)$ thus satisfies the same second-order linear ODE in $z$ for every
+fixed $\zeta$. Its columns span a space of dimension at most two. The displayed determinant
+gives independence of the value and first $\zeta$ derivative columns at the center.
+Multiplication by $h(z)\overline{h(\bar\zeta)}$ preserves this rank for $F$.
+
+Choose as basis the two rational columns $F(z,\bar z_0)$, $F_\zeta(z,\bar z_0)$ at an
+interior point. They span all columns locally. The conjugate statement holds for rows by
+Hermitian symmetry. More explicitly, solve for the column coefficients by evaluating the
+value and first $z$ derivative at $z_0$ using the invertible two-by-two matrix of mixed
+jets there. The coefficients are constant linear combinations of the conjugate basis.
+Consequently $F$ is a constant Hermitian form on the pair of rational basis functions. Its
+determinant is negative, since its product with the squared modulus of the basis Wronskian
+is $FF_{z\bar z}-|F_z|^2=-H<0$. Diagonalization gives $F=|A|^2-|D|^2$ locally and then as a
+rational identity. Neither basis function can have a pole on $\overline B$. Indeed at a
+pole of maximum order, the leading polar coefficient in the polarized identity would be a
+nonzero linear combination of the independent opposite columns, forcing a vertical pole of
+$F$ there. This contradicts the hypothesis on its denominator.
+
+The identity $H=|AD'-A'D|^2>0$ through the closure precludes simultaneous zeros. Thus $A$
+never vanishes there and $g=D/A$ maps $B$ into the unit disk with $|g|=1$ on its boundary.
+Its derivative is nonzero throughout the closure. It is proper, hence an unbranched
+covering of the disk, necessarily one-sheeted. The map $(z,w)\mapsto(g(z),w/A(z))$ is the
+required biholomorphism. Its differential is invertible also at the boundary. The inverse
+is $(\eta,\xi)\mapsto(g^{-1}(\eta),A(g^{-1}(\eta))\xi)$. This proves
+Theorem~\ref{thm:rational}.\hfill$\square$
+
+\paragraph{Radial corollary.} For a disk centered at zero, if $F$ is rational in $|z|^2$
+alone, it is affine in $|z|^2$. Indeed $g$ is a disk bijection. Postcompose it with a disk
+automorphism sending $g(0)$ to zero, multiplying $A$ by the corresponding holomorphic
+denominator divided by the square root of $1-|g(0)|^2$ to preserve $F$. Now $g$ is a
+rotation times the inverse disk radius times $z$. The resulting nonvanishing $A$ has radial
+modulus, so its harmonic log modulus is constant by the mean value property. A concentric
+annulus is excluded by simple connectivity of the disk.
+
+\section{A complexified boundary test and real ellipsoids}\label{sec:ellipsoid}
+
+\begin{theorem}\label{thm:ellipsoid}
+Let $n\ge2$. A real ellipsoid in $\C^n$ admits a smooth admissible defining solution only
+if it is a complex affine image of the ball. The converse holds as well. In fact a
+non-Hermitian ellipsoid cannot have vanishing Fefferman obstruction on any open boundary
+patch.
+\end{theorem}
+
+In complex dimension two Gregorovic, Kossovskiy, Li and Shi
+\cite[Theorem~1.1]{GKLS} proved the strong Ramadanov conjecture for
+real ellipsoids without a smallness assumption. Hirachi \cite{Hirachi}
+computed the second variation of the Bergman logarithm for ellipsoids
+near the ball in arbitrary dimension. This perturbative calculation concerns the Bergman
+expansion, whereas the hypothesis here concerns the defining solution.
+
+We test the local Fefferman obstruction in every dimension. The
+complexified ellipsoid has points where the tangential pairing drops
+rank, although the real boundary is strictly pseudoconvex. A dilation
+there produces a cubic model whose obstruction has a definite sign
+at a nearby nondegenerate point. Only a finite rational expression
+in the boundary jets will be continued.
+
+\subsection{The finite compatibility condition over independent variables}\label{sec:complexification}
+
+We recall Fefferman's normalization \cite{FMA}. Write $d=n+1$. For
+independent coordinate sets $z,\zeta\in\C^n$ replace $\bar z$ by $\zeta$ in \eqref{eq:1},
+keeping the order of the two derivative sets. Let $s=0$ be a hypersurface with
+$J_n^+(s)\ne0$ there. Locally start with
+$V=s J_n^+(s)^{-1/d}$, using any analytic branch in the complexified setting. Then
+$J_n^+(V)=1+O(s)$. For $j\ge1$ one has
+\begin{equation}\label{eq:59}
+ J_n^+(V+aV^{j+1})=J_n^+(V)
+ \big(1+(j+1)(d-j)a V^j+O(V^{j+1})\big).
+\end{equation}
+Here $V$ may be any simple defining function with nonsingular border. To check the formula,
+put $P=\partial_z\partial_\zeta(-\log V)$ as a matrix and $g=\log(1+aV^j)$. By \eqref{eq:1}
+the ratio is $e^{dg}\det(I-P^{-1}g_{z\zeta})$. The inverse of $P$ is $-V$ times the
+lower-right block of $M(V)^{-1}$, hence is $O(V)$. Multiplying by the derivative column
+$V_z$ gives $O(V^2)$ since $V_z$ is the bottom of the first column of $M(V)$. The same
+holds for the derivative row on the other side. In fact
+\[
+ V_\zeta P^{-1} V_z=V^2+O(V^3),\qquad
+ \operatorname{tr}(P^{-1}V_{z\zeta})=-(n-1)V+O(V^2).
+\]
+For the first identity use $M(V)e_0-Ve_0$ and its row counterpart, and for the second use
+the definition of $P$. Consequently $P^{-1}g_{z\zeta}=O(V^j)$ with trace $j(j-n)a
+V^j+O(V^{j+1})$. This proves \eqref{eq:59}.
+
+At orders $1\le j<d$ remove the residual by taking $a=-(J_n^+(V)-1)/((j+1)(d-j)V^j)$ in
+\eqref{eq:59}. Equivalently the update, with the vanishing power already cancelled, is
+\[
+ V\longmapsto V\left(1-\frac{J_n^+(V)-1}{(j+1)(d-j)}\right).
+\]
+At order $d$ the boundary value of $(J_n^+(V)-1)/V^d$ is the compatibility condition.
+Indeed a second normalized defining function with the same leading root differs first by
+$O(V^2)$, and successive use of \eqref{eq:59} shows agreement modulo $V^{d+1}$ if both
+determinants are $1+O(V^d)$. A change of order $V^{d+1}$ cannot change the residual at
+order $d$. In particular an exact smooth solution forces compatibility. A different leading
+root multiplies the entire construction by a constant $d$th root of unity and preserves
+vanishing.
+
+For polynomial $s$ the resulting test is rational on the nondegenerate part of the
+complexified boundary. To see this, extend $J_n^+(s)^{-1/d}$ off the boundary using the
+same polynomial determinant. At every step $V$ is this root times a rational function,
+since derivatives of the root are rational multiples of it and the bordered determinant is
+homogeneous of degree $d$. The quotient by a vanishing power of $s$ in the recursion has a
+removable singularity along the smooth hypersurface. In local coordinates it is computed by
+a finite Taylor division. This also shows continuous dependence of the test on analytic
+defining functions converging with all derivatives at a nondegenerate point. On an
+irreducible complexification, vanishing on a real open patch implies vanishing on the
+entire nondegenerate locus. The real form there is maximally totally real, so the rational
+identity holds first in an open complex neighborhood and then identically.
+
+Vanishing is preserved by separate invertible analytic changes of $z$ and $\zeta$ and by
+changing the defining function. For a coordinate change divide the pulled-back normalized
+approximation by the $d$th root of the product of the two Jacobians. Its logarithm has zero
+mixed Hessian, so \eqref{eq:1} gives exactly the required transformation. Changing the
+defining function follows from the uniqueness to finite order just proved.
+
+\subsection{The cubic model}\label{sec:cubic}
+
+Take independent coordinates $(x,y,Z)$ and $(t,Y,W)$ with $y,Y$ of length $n-2$. Put
+\begin{equation}\label{eq:60}
+ r=x+t,\qquad s=-Z-W-y\cdot Y-r^3/6 .
+\end{equation}
+We work near $s=0,r=1$. Direct differentiation gives $J_n^+(s)=r$. For a function $V(r,s)$
+the bordered determinant depends only on $r,s$. Indeed, for $P=-\log V$ the mixed Hessian
+determinant is
+\[
+ (-P_s)^{n-2}\big((P_{rr}-rP_s)P_{ss}-P_{rs}^2\big).
+\]
+Use the covectors $dr,ds,dy$ on the first side and $dr,ds,dY$ on the second, whose
+change-of-basis determinants have product one. The only additional second derivatives of
+$s$ are $-r$ and the negative identity in the transverse directions. Thus the entire
+approximation in \eqref{eq:59} can be chosen in $r,s$ alone.
+
+Let that approximation have determinant $1+C(r)s^d+O(s^{d+1})$. Set $y_0=-P_s$ and $G=P+y_0
+s$ so $G_{y_0}=s$, $G_{y_0y_0}=-1/P_{ss}$. The calculation can be made with formal Laurent
+series since $V=s r^{-1/d}+O(s^2)$ and $s=1/y_0+O(y_0^{-2})$. As in \eqref{eq:51} we find
+\begin{equation}\label{eq:61}
+ \partial_{y_0}e^{d(G-y_0G_{y_0})}
+ = d y_0^{n-1}\frac{G_{rr}+r y_0}{1+C(r)y_0^{-d}+O(y_0^{-d-1})}.
+\end{equation}
+Write $G=\log y_0+b_0+\sum_{j\ge1} b_j y_0^{-j}$. The leading term gives $b_0=1+\log r/d$.
+If $E_j$ denotes the coefficient of $y_0^{-j}$ in the exponential divided by $r y_0^d$,
+comparison through $j=d-1$ gives
+\begin{equation}\label{eq:62}
+ E_j=\frac{d}{d-j}\frac{b_{j-1}''}r,\qquad
+ b_j=\frac{[X^j]\log(1+\sum_{i=1}^j E_i X^i)}{d(j+1)} .
+\end{equation}
+Primes here are in $r$. Thus $E_1=-r^{-3}/(d-1)$. Inductively both $E_j$ and $b_j$ are
+strictly negative constants times $r^{-3j}$ for positive $r$. Two derivatives of a negative
+inverse power are negative, and every positive-degree coefficient of $\log(1-U)$ is
+negative when $U$ has strictly positive coefficients through that degree and no constant
+term. At the power $y_0^{-1}$ the left side of \eqref{eq:61} has zero coefficient. Hence
+\begin{equation}\label{eq:63}
+ C(r)=b_{d-1}''(r)/r<0\quad(r>0).
+\end{equation}
+For example $C(1)$ is $-175/12,-6125/72,-3501927/6400,-210485429/56250$ in dimensions two
+through five. The sign proof applies to every $n\ge2$.
+
+\subsection{Degeneration of an ellipsoid}\label{sec:degenerate}
+
+After translation, reducing its positive Hermitian part to the identity, and unitary
+diagonalization of the symmetric quadratic part by Takagi factorization, the complexified
+ellipsoid has equation
+\begin{equation}\label{eq:64}
+ s=1-z\cdot\zeta-\tfrac12(z^t A z+\zeta^t A\zeta)=0,\qquad
+ A=\operatorname{diag}(a_i),\quad 0\le a_i<1 .
+\end{equation}
+The bounds follow by positivity on each real coordinate plane. All pairings in
+\eqref{eq:64} are bilinear. Its quadratic part is nonsingular of rank $2n$, hence the
+polynomial is irreducible for $n\ge2$. Set $g=\zeta+Az$ and $h=z+A\zeta$. On the boundary
+$J_n^+(s)=g\cdot h$. Suppose $A\ne0$. We produce a point with
+\begin{equation}\label{eq:65}
+ g,h\ne0,\qquad g\cdot h=0,\qquad
+ h^t A h\ne0,\qquad g^t A g\ne0 .
+\end{equation}
+If $a_i\ne a_j$, take $g=h=c(e_i+i e_j)$, $z=\zeta=(I+A)^{-1}g$. The quadratic expression
+subtracted from one in \eqref{eq:64} is $c^2((1+a_i)^{-1}-(1+a_j)^{-1})$. Choose $c$ to
+make it one. Both pure pairings equal $c^2(a_i-a_j)$. If $A=aI$ with $a>0$, take $g=c
+e_1,h=c e_2$ and solve the invertible linear system for $z,\zeta$. The subtracted
+expression is $(g\cdot h-a(g^2+h^2)/2)/(1-a^2)$, where $g^2=g\cdot g$. Use
+$c^2=-(1-a^2)/a$.
+
+At this point the mixed pairing on $g^\perp\times h^\perp$ has left and right radicals
+spanned by $h$ and $g$, respectively. Choose coordinates in these directions denoted by
+$x,t$, and mutually dual bases of complementary tangential spaces, denoted by $y,Y$. Choose
+transverse vectors $v,w$ with $g\cdot v=h\cdot w=1$, giving normal coordinates $Z,W$.
+Flatten the pure terms on each side separately. More precisely, with the opposite point
+held fixed, let the increment on the first side be
+$hx+L y+v\lambda(x,y,Z)$, where $L$ is the chosen tangential frame and $\lambda$ is
+determined by requiring $s=-Z$ on this slice. It has linear term $Z$ and coefficient
+$-h^tAh/2$ at $x^2$. The opposite increment is $gt+M Y+w\mu(t,Y,W)$ with linear normal term
+$W$ and coefficient $-g^tAg/2$ at $t^2$. Both changes are locally invertible by the
+implicit function theorem.
+
+In these coordinates $s$ equals $-Z-W$ minus the dot product of the two increments. Give
+$x,t$ weight two, $y,Y$ weight three and $Z,W$ weight six. There are no terms of smaller
+weight than six by the radical conditions. The weight-six expression is
+\[
+ -Z-W-y\cdot Y+\tfrac12(h^t A h)x^2t+\tfrac12(g^t A g)xt^2 .
+\]
+Both cubic coefficients are nonzero. Independent nonzero rescalings of $x,t$ make them both
+$-1/2$ (the two exponent vectors have determinant three). Shifts of $Z,W$ by pure cubes now
+give \eqref{eq:60}. Dilate the variables by $\epsilon$ to their respective weights and
+divide the defining function by $\epsilon^6$. As $\epsilon\to0$ the functions converge with
+all derivatives on a neighborhood of the model point
+\[
+ x=1,\quad t=0,\quad y=Y=0,\quad Z=-1/6,\quad W=0.
+\]
+Here $r=1$, $s=0$, $s_Z=-1$ and $J_n^+(s)=1$.
+Solving for $Z$ gives points of the rescaled zero sets tending to this
+point with nonsingular borders. No obstruction is evaluated at the
+rank-drop point itself.
+
+If the obstruction vanished on an open real patch of \eqref{eq:64}, Section~\ref{sec:complexification}
+would give vanishing at each of these points, and then at the limiting point. This
+contradicts \eqref{eq:63}. Thus $A=0$ is necessary. The ball has defining solution
+$1-|z|^2$, and a constant Jacobian correction proves the converse for its complex affine
+images. This proves Theorem~\ref{thm:ellipsoid}.\hfill$\square$
+
+\section{A conormal criterion in complex dimension two}\label{sec:conormal}
+
+For a fixed ellipsoid in $\C^2$ we can also treat nonsymmetric
+perturbations. We use the integral identity of Curry and Ebenfelt.
+The choice of holomorphic tensor depends on the geometry of the
+conormals and requires no infinitesimal symmetry.
+
+\begin{proposition}\label{prop:conormal}
+Let $D\Subset\C^2$ have smooth strictly pseudoconvex boundary, with real defining function $r$.
+Suppose a symmetric holomorphic matrix $A=(A^{ij})$ on a neighborhood of $\overline D$
+satisfies
+\begin{equation}\label{eq:66}
+\operatorname{Re}\sum_{i,j} A^{ij}r_{z_i}r_{z_j}>0
+                  \qquad\text{on }\partial D .
+\end{equation}
+Then the strong hypothesis implies local sphericity. Strict positivity may also be replaced by
+nonnegativity with strict positivity on a dense set.
+\end{proposition}
+
+\begin{proof}
+Fix the contact scale of $r$. By Curry and Ebenfelt~II
+\cite[Lemma~3.1, Theorem~1.7 and Corollary~5.1]{CE2}, the Hamiltonians
+of holomorphic fields satisfy the infinitesimal automorphism equation,
+and their mixed product integrates to zero against the squared Cartan
+curvature on an obstruction-flat boundary. Theorem~1.7 there uses the
+complex square $u^2$. Corollary~5.1 already gives the polarized identity
+with an arbitrary anti-CR multiplier. Taking that multiplier to be one,
+using $iXr$ for the Hamiltonian up to sign and conjugation, and
+conjugating the identity if necessary, we obtain
+\[
+              \int_{\partial D}(Xr)(Yr)|Q|^2\,d\nu=0 ,
+\]
+where $Q$ is Cartan curvature and the positive contact measure is
+common to all the fields. For fixed $i,j$ take
+$X=A^{ij}\partial_{z_i}$ and $Y=\partial_{z_j}$. Sum over both indices
+and take real parts. The continuous nonnegative integrand vanishes,
+so $Q=0$ on the dense set of strict positivity and hence everywhere.
+The Cartan criterion gives local sphericity.
+\end{proof}
+
+\paragraph{Thin tubes.} Let $S$ be a smooth compact embedded totally real surface without
+boundary in $\C^2$. All sufficiently small Euclidean distance tubes about $S$ satisfy
+\eqref{eq:66}, as do smooth strictly pseudoconvex domains whose boundary unit conormals lie
+sufficiently close in the unit cotangent bundle to the unit conormals of $S$, with closure in a
+fixed small neighborhood of $S$.
+
+Indeed, if $e_1,e_2$ is an orthonormal real tangent frame, write $E_j=(e_j-iJe_j)/2$ and form
+the frame-independent smooth tensor $A_0=-\sum E_j\otimes E_j$ on $S$. For a real unit conormal
+$\eta$,
+\[
+A_0(\eta^{1,0},\eta^{1,0})
+                   =\tfrac14\sum_j \eta(Je_j)^2>0,
+\]
+since $TS+JTS$ is the full real tangent space of the ambient manifold along $S$. Compactness
+gives a uniform gap. Approximate the entries uniformly on $S$ by holomorphic functions on a
+neighborhood using Range and Siu \cite[Theorem~1]{RangeSiu}. The resulting tensor is positive
+in real part on an open neighborhood of the unit conormal bundle. For squared distance to $S$
+the real Hessian on $S$ is twice orthogonal projection onto the normal directions, so the Levi
+form is positive by total reality. This proves strict pseudoconvexity on a small tube. Its
+boundary normals are the transported unit normals at the nearest points.
+
+In particular, if $S$ is a torus, the strong hypothesis \emph{cannot hold} on any sufficiently
+thin tube or its sufficiently small smooth $C^1$ perturbations that retain strict
+pseudoconvexity. Indeed projection of $JTS$ onto the normal bundle identifies the latter with
+$TS$. The tube has connected boundary and retracts to the torus, and a sufficiently small $C^1$
+perturbation is a normal graph over that boundary. Thus the fundamental group is $\mathbb Z^2$.
+This strictly pseudoconvex domain in $\C^2$ is Stein. If its boundary
+were spherical, the uniformization theorem of Nemirovski and Shafikov
+would give the ball as universal cover. For the smooth boundary case,
+see in particular \cite[Corollary~3.2(2)]{NS2}, extending
+\cite[Theorem~A.2]{NS1}. The invariant complex hyperbolic metric thus
+descends to a complete metric on the domain.
+
+Every nontrivial free homotopy class then has a length-minimizing closed geodesic. Indeed, a
+sequence of loops of bounded length with base points tending to the boundary must have
+Euclidean diameters tending to zero. To see this, lift to the ball, precompose the covering by
+ball automorphisms sending zero to the lifted base points, and pass to a normal limit. The
+image of zero lies on the boundary. A local strictly plurisubharmonic defining function and the
+maximum principle make the limit constant near zero, hence everywhere. Such a defining function
+exists by adding a sufficiently large positive multiple of the square of a defining function
+locally. Lifted paths started at zero stay in a fixed compact metric ball, proving the diameter
+assertion. The original loops would be null-homotopic in a boundary chart. Thus a minimizing
+sequence for a nontrivial class stays in a compact set by completeness and bounded length.
+Constant-speed parametrization and compactness give a minimizing loop in the same class, which
+is a geodesic by local minimization.
+
+The corresponding deck isometry translates along the lifted geodesic. Its axis is unique by
+strict negative sectional curvature (two parallel axes would bound a flat strip). Every
+commuting deck transformation preserves this axis and acts by a translation there. The action
+on the axis is faithful and discrete by freeness and proper discontinuity, so its centralizer
+in the deck group is cyclic. This contradicts $\mathbb Z^2$. For comparison, Foo, Merker and Ta
+\cite{FMT} prove nonvanishing of Cartan curvature for particular Grauert tubes over hyperbolic
+surfaces. Here the conclusion concerns the obstruction on a neighborhood of a tube about any
+embedded totally real torus in $\C^2$.
+
+\paragraph{Arbitrary convex profiles on a real plane.} For every smooth convex
+$f:\R^2\to[0,\infty)$ with $f(0)=0$, the strong hypothesis implies sphericity for
+\[
+D_f=\{|z|^2+f(\operatorname{Im}z)<1\}.
+\]
+This conclusion persists in a $C^1$ neighborhood of each fixed example among smooth strictly
+pseudoconvex domains. No smallness, evenness or rotational symmetry of $f$ is needed.
+
+Indeed $r=|z|^2+f(\operatorname{Im} z)-1$ is strongly convex with minimum $-1$ at zero. Put
+$z=x+i y$, $F=|y|^2+f(y)$, $p=\nabla F/2$, and $X=|x|^2=1-F$ on the boundary. Convexity gives
+$2y\cdot p\ge F+|y|^2$. For $A=zz^{\mathsf T}-I$ we have $\partial r=x-i p$ and
+\[
+\begin{aligned}
+ \operatorname{Re}A(\partial r,\partial r)
+ &=(X+y\cdot p)^2-(x\cdot(y-p))^2-X+|p|^2\\
+ &\ge X(4y\cdot p-F-|y|^2)+(y\cdot p)^2+F|p|^2 .
+\end{aligned}
+\]
+The bound is positive for $y\ne0$. At $y=0$, $p=0$, $X=1$. Replacing $I$ in $A$ by
+$(1-\epsilon)I$ adds $\epsilon(X-|p|^2)$, positive near this compact zero set. Taking
+$\epsilon>0$ sufficiently small preserves positivity on the remaining compact set. Thus
+\eqref{eq:66} holds with a uniform gap. The proof uses only the displayed radial inequality
+and $F>0$ off the origin once smooth strict pseudoconvexity, boundedness and $F(0)=0$ are
+given.
+
+\paragraph{Perturbations of arbitrary real ellipsoids.} In complex affine coordinates write the
+ellipsoid as $r=\sum_j(X_j^2+Y_j^2)-1<0$, $z_j=a_jX_j+i b_jY_j$, $a_j\ge b_j>0$. This normal form
+follows by making the Hermitian part of the positive quadratic form the identity and applying
+unitary congruence to its complex symmetric part. This case is included in the preceding result
+after a diagonal scaling. For an explicit gap take
+\[
+A=zz^{\mathsf T}-\operatorname{diag}(a_j^2-b_j^2).
+\]
+Since $r_{z_j}=X_j/a_j-iY_j/b_j$, the left side of \eqref{eq:66} is
+\[
+1-\left(\sum_j(a_j/b_j-b_j/a_j)X_jY_j\right)^2
+ -\sum_j(1-b_j^2/a_j^2)X_j^2+\sum_j(a_j^2/b_j^2-1)Y_j^2 .
+\]
+The squared sum is bounded by the final sum by Cauchy--Schwarz and $\sum X_j^2\le1$. Thus the
+gap is at least $\min_j b_j^2/a_j^2$. For each fixed ellipsoid this persists on a $C^1$
+neighborhood, within the smooth strictly pseudoconvex domains. This includes perturbations with
+no imposed symmetry. For the ellipsoids themselves see also \cite[Theorem~1.1]{GKLS} and
+Theorem~\ref{thm:ellipsoid}.
+
+\appendix
+\section{Limits of the construction}\label{app:limits}
+\subsection{The two-dimensional hypotheses}
+In $\C^2$ the obstruction vanishes precisely when the boundary value
+of the Bergman logarithmic coefficient vanishes. Second-order vanishing
+suffices for local sphericity \cite{Ebe,EXX,Graham,GrahamB}. These are distinct
+orders of vanishing. The local nonspherical obstruction-flat
+hypersurfaces of \cite[Theorem~4.1]{EXX} need not close up as boundaries
+of bounded domains. The results of \cite[Theorem~1.3 and
+Corollary~1.4]{CE2} use a holomorphic vector field satisfying a strict
+approximate tangency condition almost everywhere. None of these
+implications resolves the general global zero-trace problem.
+
+\subsection{The strong condition at a weakly pseudoconvex point}
+
+Suppose a smooth bounded pseudoconvex domain admits a solution
+$V>0$ of \eqref{eq:1} with $J_N^+(V)=1$, zero boundary values and
+$C^2$ regularity up to the boundary. Put $\rho=-V$. The top row of
+$M(\rho)$ forces $d\rho\ne0$ there. In unitary coordinates with last
+axis normal,
+\[
+ 1=-\det M(\rho)=|\rho_N|^2\det(\rho_{a\bar b})_{a,b<N}.
+\]
+The tangential matrix is semipositive and hence positive definite.
+Thus a genuinely weak point is excluded by the Dirichlet hypothesis
+alone. This argument makes no use of a kernel expansion at a weak point.
+
+\subsection{The threshold in the round class}
+Here we consider the bare round tube and its additive lifts
+$t(r)-|w|^2$ with trivial fiber, allowing free orthogonal quotients of
+the center. The embeddings under consideration are biholomorphic
+through the boundary. In the table of Section~\ref{sec:3}, the tests for
+$m=2,3,4$ have no zero with $u>1$.
+
+By \eqref{eq:9} the nonzero coefficients obstruct smoothness of the
+actual solution. The first admissible zero occurs at $m=5$ and $u=125/123$. The same computation
+applies to $S^3$ viewed as $SU(2)$ with a
+round bi-invariant metric, its quotient $SO(3)$, and round lens spaces, since the
+calculation is local and a change of length scale multiplies the order-$d$ coefficient by a
+nonzero constant.
+
+For a bare tube, comparison with prescribed density $|a_\omega|^2$ gives invariance under
+real rotations, hence radiality. A Euclidean solution on an image under a biholomorphism
+$\Phi$ defined through the boundary pulls back to that density upon multiplying by
+$(|a_\omega|^2/|\det D\Phi|^2)^{1/(m+1)}$. The logarithm of this factor is pluriharmonic.
+For the additive lifts \eqref{eq:12} the same normalization uses exponent $1/(N+1)$.
+Smoothness of an additive solution forces smoothness of its restriction to $w=0$. Even if
+one starts by defining the domain with the radial shooting profile, a nonsmooth profile
+cannot be hidden at collapse. On a real line $w=(b,0,\ldots)$ the inverse radial graph is
+$r=t^{-1}(b^2)$. A smooth boundary transverse to $r$ would make this a smooth even function
+of $b$, forcing smoothness in $b^2$ and then smoothness of $t$ by its simple zero.
+
+In dimension one the model solution is $t(r)=\cos(\lambda r)/\lambda$ with
+$\lambda=\pi/(2R)$. In the local parametrization $z=(\cos\zeta,\sin\zeta)$ one has
+$r=2|\Im\zeta|$. The map
+\[
+ (\zeta,w)\longmapsto(e^{2\lambda\zeta},\sqrt\lambda\,e^{\lambda\zeta}w)
+\]
+has nonzero Jacobian and carries the lifted boundary to $\Re\eta=|\xi|^2$. Thus the
+identically zero one-dimensional resonance leads to a spherical model.
+
+\paragraph{The bare five-dimensional tube.}
+
+At a point of the real sphere in $X_5$, the complex tangent space of the ambient quadric is
+the complexification of the tangent to $S^5$. A holomorphic embedding of any neighborhood
+of the center in $\C^5$ would restrict to a totally real embedding of $S^5$. The necessary
+condition of Audin \cite{Audin} in real dimension $4\ell+1$ is vanishing of the mod-two
+semi-characteristic $\sum_{i=0}^{2\ell} b_i(M;\mathbb F_2)$ modulo two, for closed orientable
+$M$. It equals one for $S^5$. See Kasuya and Takase \cite[Definition~2.3 and
+Theorem~2.4]{KT} and the discussion after \cite[Corollary~2.3]{Isaev}.
+
+A finite free orthogonal quotient does not remove the obstruction. All elements preserve
+orientation, since a determinant-minus-one orthogonal matrix of size six has a $+1$
+eigenvalue. For odd group order, transfer injects the mod-two cohomology of the quotient
+into that of $S^5$, leaving semi-characteristic one. For even order the group contains an
+involution, necessarily $-I$ by freeness. The quotient is covered by $\mathbb{RP}^5$. A
+totally real embedding in $\C^5$ would trivialize the complexified tangent bundle after
+pullback. Its underlying real bundle on $\mathbb{RP}^5$ is twice the tangent bundle. From
+$T\mathbb{RP}^5\oplus\R\cong6\gamma$ for the tautological real line $\gamma$, its total
+Stiefel--Whitney class is $(1+a)^{12}$ with $a=w_1(\gamma)$. The term $\binom{12}4 a^4=a^4$
+in mod-two cohomology is nonzero.
+
+These facts exclude $m=5,k=0$. With $k\ge1$ the single holomorphic normal coordinate in
+\eqref{eq:12} solves the embedding problem for $m=5$. This proves the stated threshold in
+the round class.
+
+\subsection{Rank-one centers and the projective root}
+
+After a fixed rescaling of radius the densities for compact rank-one centers take the form
+$A=\sinh^{m-1}r\cosh^b r$. The round spaces have $b=0$, $\mathbb{CP}^\ell$ has $(m,b)=(2\ell,1)$,
+$\mathbb{HP}^\ell$ has $(4\ell,3)$, and the Cayley plane has $(16,7)$. Here $m$ is the real
+dimension of the center, also the complex dimension of its tube. See Kan \cite[(5.1) and
+\S6]{Kan}. The projective radii use half the variable in Kan's hyperbolic factors.
+Multiplicative constants in $A$ cancel in $B$.
+
+For a direct polynomial construction valid for every pair, take
+\[
+ B(s)=(\cosh s-h\sinh s)^{m-1}(\cosh s-h^{-1}\sinh s)^b,\qquad
+ P_{m,b}(u)=h^{m+1}G_{m+1},\quad u=h^2 .
+\]
+Apply \eqref{eq:10} with this $B$. This is a finite rational recursion for the exact
+polynomial, including in dimensions outside the table. For a term of degree $j$ in $s$,
+each Laurent monomial $h^i$ has $|i|\le j$ and $i\equiv j\pmod 2$. Multiplication,
+composition with $s(x)=x+O(x^2)$ with the corresponding weight bound $j-1$ on $s_j$, and
+expansion at $H_0=1$ preserve these bounds by induction. Thus $P_{m,b}$ has degree at most
+$m+1$ in $u$. The direct version \eqref{eq:11} has the same bound by giving $y_j$ weight
+$j-1$. Values at $m+2$ distinct positive rational nodes $h$ therefore determine the full
+polynomial.
+
+\begin{center}\renewcommand{\arraystretch}{1.13}\begin{tabular}{@{}clc@{}}\toprule
+Center & $P_{m,b}(u)$ & $u>1$ roots \\ \midrule
+$\mathbb{CP}^1$ & $-(u-1)^2(u+1)/4$ & none \\
+$\mathbb{CP}^2$ & $(u-1)^2(333u^3-93u^2-93u-179)/2304$ & one \\
+$\mathbb{HP}^1$ & $(u-1)^2(u+1)(37u^2-70u+37)/256$ & none \\
+$\mathbb{CP}^3$ & $-(u-1)^2 C(u-1)/23328000$ & none \\
+$\mathbb{HP}^2$ & $(u-1)H(u-1)/1007052390400$ & one \\
+\bottomrule\end{tabular}\end{center}
+
+Here
+\[
+ \begin{aligned}
+ C(x)={}&2362375x^5+8618550x^4+11041720x^3\\
+        &+5228880x^2-234144x+51840,\\
+ H(x)={}&78279133121x^8+295761165350x^7+377192440492x^6\\
+        &+155408942360x^5-8740426800x^4-557621216x^3\\
+        &-13014769600x^2-10731084672x-3448220160 .
+ \end{aligned}
+\]
+The cubic for $\mathbb{CP}^2$ is negative at one and increasing thereafter. The last three
+terms of $C$ form a positive quadratic. Descartes' rule of signs and the endpoint signs
+give exactly one positive zero of $H$. These are compatibility results for the radial
+equation. A zero in the table supplies no Euclidean embedding by itself.
+
+\paragraph{The four-dimensional projective root.}
+
+One can verify the $\mathbb{CP}^2$ density without a symmetric-space formula. Use pairs of
+projective points in the complement of the incidence divisor. In an affine chart use
+$Z,W\in\C^\ell$ and
+\[
+ U=\log\frac{(1+|Z|^2)(1+|W|^2)}{|1+Z\cdot W|^2}=2\log\cosh r .
+\]
+The real center is $W=\bar Z$. The Hessian $g$ of $U$ is the product of two Fubini--Study
+metrics. The unitary action moves a pair to $Z=0$, $W=(\sinh r,0,\ldots)$. There $|\partial
+U|_g^2=2\sinh^2r$, by evaluating the two gradient blocks at that pair. For $\psi=P(U)$ one
+gets
+\[
+ \det(\psi_{i\bar j})=P_U^{m-1}(P_U+2\sinh^2r P_{UU})\det g
+ =\frac{(\psi')^{m-1}\psi''}{2^m\sinh^{m-1}r\cosh r}\,|1+Z\cdot W|^{-2(\ell+1)} .
+\]
+Here $P_U=\psi'/(2\tanh r)$, $P_U+2\sinh^2r P_{UU}=\psi''\cosh^2r/2$, and $m=2\ell$. Thus the
+radial equation uses exactly the claimed density relative to a locally holomorphic nonzero
+volume factor. The level tubes are relatively compact since the incidence divisor is
+excluded by the finite upper bound on $U$. The shooting and endpoint proofs furnish an
+actual smooth profile at the projective root.
+
+For $\ell=2$, write $a$ for the positive generator of $H^2(\mathbb{CP}^2;\mathbb Z)$. The
+complexification $E$ of the real tangent bundle is $T^{1,0}\oplus\overline{T^{1,0}}$. The
+Euler sequence gives $c_1(E)=0$ and
+\[
+ c_2(E)=2c_2(T^{1,0})-c_1(T^{1,0})^2=6a^2-9a^2=-3a^2 .
+\]
+Since the center is totally real of maximal dimension in the base, a holomorphic embedding
+into $\C^5$ would inject $E$ into the trivial rank-five bundle. The line quotient must have
+first Chern class zero and cannot cancel $c_2(E)$. Even changing the one-dimensional fiber
+bundle cannot repair this. In a product with any number of trivial complex directions
+the total tangent bundle along the center has the same nonzero second Chern class,
+precluding an equal-dimensional Euclidean realization of that product. This explains why
+the new root does not lower the Euclidean threshold.
+
+\subsection{Flat and real hyperbolic centers}
+
+For $A=\sigma^{m-1}$, $\sigma''=c\sigma$, $\sigma(0)=0$, $\sigma'(0)=1$, replace $h$ by
+$\sigma'(R)/\sigma(R)$ and $u-1$ by $u-c$ in the round table. In the other factors
+homogenize in $u,c$, for instance $37u-36c$ and $123u-125c$. Indeed $\sigma(R-s)/\sigma(R)$
+has coefficients $c^j/(2j)!$ at $2j$ and $-hc^j/(2j+1)!$ at $2j+1$. Formula \eqref{eq:10}
+preserves weighted degree with $h,c$ of weights one and two.
+
+For $\sigma=r$, the cases $m=2,3,4,5$ give nonzero multiples of $h^{m+1}$ at all finite
+radii. This includes radial logarithmic tubes around flat tori. For $\sigma=\sin r$ and
+$0<R<\pi$, the only root in those dimensions is $R=\pi/2$. Then $t=\cos r$ satisfies
+\eqref{eq:5} with the new density, and is the unique admissible radial solution by
+comparison. For radial solutions, any interior extremum needed for comparison occurs in a
+compact radial interval, also on the noncompact cover. In the real hyperbolic quadric
+$z_0^2-\sum_{j>0}z_j^2=1$ with $\cos r=|z_0|^2-\sum_{j>0}|z_j|^2$, divide
+$(z_1,\ldots,z_m,w)$ by $z_0$ to obtain a local spherical chart. Here $z_0\ne0$ on the
+relevant tube and boundary, and the quadratic relation determines it locally up to sign. A
+quotient retains local sphericity.
+
+\subsection{Products and changes of fiber}
+
+\paragraph{Round products with a common radius.} Take at least two flat or round factors
+with radii $r_i$ normalized as in Section~\ref{sec:2} of the proof, set $r^2=\sum r_i^2$
+and $m=\sum m_i$. A potential $\psi(r)$ has, relative to the product volume density,
+Hessian determinant
+\[
+ \psi''(r)\left(\frac{\psi'(r)}r\right)^{m-1}
+ \prod_i\left(\frac{r_i}{\sigma_i(r_i)}\right)^{m_i-1}.
+\]
+Indeed the radial block in the individual radius directions reduces to the real Hessian of
+$\psi$ in those variables after cancelling the chart factors as in Section~\ref{sec:2}. Its
+eigenvalues are $\psi''$ and $\psi'/r$ in the other radial directions. Each transverse
+block supplies $(\psi'/r)r_i/\sigma_i(r_i)$. Flat factors use $\sigma_i=r_i$. A product of
+these factors can depend only on $r$ if the sum of their logarithms is a function of $\sum
+r_i^2$. Mixed derivatives in two different $r_i^2$ force that function to be affine, so
+each logarithm must be affine. For a nonflat round factor with $m_i>1$ this contradicts the
+nonzero quartic term in $\log(r_i/\sinh r_i)=-r_i^2/6+r_i^4/180+O(r_i^6)$. This excludes a
+common-radius potential, for example on the product of a round $SU(2)$ with a flat circle.
+It leaves separate dependence on the different radii open.
+
+\paragraph{Products with multiplicative radius.} A product of bases with transverse
+boundary faces does not become smooth by the inequality $|w|^2<t_1t_2$. Near the corner
+write $t_i=x_i$, $x_i\ge0$. At $x_1=x_2=0,w=0$ the projected tangent cone on the two normal
+coordinates is the closed quadrant, impossible for the projection of a smooth half-space.
+The same argument works for positive powers of the factors.
+
+\paragraph{Weighted collapse.} A radius condition $|w|^2<t^\beta$, $\beta>0$, with $t$ a
+simple smooth base defining function, forces $\beta=1$ for smooth strict pseudoconvexity.
+Invariance in $w$ makes the normal at collapse a base normal. In base normal coordinates
+the graph is $t=|w|^{2/\beta}$. Along a real fiber line, exponent less than two precludes a
+smooth even graph with bounded second derivative, and exponent greater than two gives zero
+Levi form in the fiber. A smooth positive weight with pluriharmonic logarithm is locally
+removed by holomorphic rescaling of the fiber. More generally replacing $w$ by a
+holomorphically varying invertible matrix times $w$ preserves the local geometry. These
+arguments do not remove arbitrary matrix-valued Hermitian weights.
+
+\paragraph{Variable radial weights.} Theorem~\ref{thm:rotational} covers the entire smooth annulus
+class for $k=1,2,3,4$, including profiles unrelated to a base solution. Theorem~\ref{thm:rational}
+covers every rational squared fiber radius in the pair $z,\bar z$ on a smooth bounded
+planar base for all $k$. Theorem~\ref{thm:planar} includes smooth nonradial profiles in the
+curvature ranges stated there. A disk has one radial end at its center where the
+boundary terms used in Section~\ref{sec:annulus} need not vanish. This is why the unrestricted
+smooth disk case for $k\ge2$ does not follow from the annulus calculation.
+
+\paragraph{Ball topology and convexity.} Both Euclidean families in Theorem~\ref{thm:strong}
+have nonzero positive-degree homology and are simply connected. Convex domains are
+contractible. Theorem~\ref{thm:ellipsoid} excludes the whole real ellipsoid class as a source of
+strictly convex counterexamples. No claim for arbitrary smooth strictly convex domains or
+all domains of ball topology follows from these tests.
+
+\section{Finite algebraic checks}\label{app:checks}
+The companion Python program uses integer and rational arithmetic.
+The gcds and quadratic sign tests of Section~\ref{sec:7} are finite computations
+in the proof. The remaining checks provide independent tests of
+identities also derived in the text.
+
+\paragraph{Radial equations.}
+The program compares \eqref{eq:10} with \eqref{eq:11} at $m+2$ nodes for each round
+$m=1,\ldots,6$ and each of the five tabulated projective cases.
+It checks the flat and trigonometric analogues by direct substitution
+in \eqref{eq:11}. The degree bounds in Appendix~\ref{app:limits} justify the
+interpolation.
+
+\paragraph{The Euclidean border.}
+
+For $N=6$ rotate to a point $(a,ib,0,\ldots,0)$, $a>b>0$, put $P=a^2-b^2$, $L=a^2+b^2$, and
+use $(z,iy)$ on the first two axes. A common phase can be absorbed in the fiber coordinate,
+leaving its value and its conjugate arbitrary. If $T,U,V$ denote the value and first two
+derivatives of $t(\operatorname{arcosh} u)$ in $u=|Z|^2/|q(Z)|$, the four inactive axes
+give $(U/P)^4$. On the active pair put $A=(a,b)$, $e=(a,-b)$. Then
+\[
+ P^2u_i=P A_i-Le_i,\qquad
+ P^3u_{i\bar j}=P^2\delta_{ij}-P(A_i e_j+e_i A_j)+L e_i e_j .
+\]
+The holomorphic fiber derivatives are $P^2e_i$. Multiplying every entry in the
+three-by-three border by $P^4$, its determinant becomes
+$P^{14}((L^2-P^2)(U^2-TV)-PLTU)$ by polynomial expansion. Restoring the factors gives
+$U^4((u^2-1)(U^2-TV)-uTU)$, the positive determinant in \eqref{eq:5} divided by $\sinh^4r$.
+
+\paragraph{Moments.}
+The two formulas for $a_7$ and $P_7-P_6$ at $k=1$ are affine in the
+free parameter by Section~\ref{sec:7}. The program tests them at three rational
+values and compares both normalizations of the moment coefficients.
+For $1\le k\le15$ it compares \eqref{eq:16} and \eqref{eq:19} at all five
+nodes, interpolates the two polynomials, checks their degrees and computes
+their gcds. For $8\le k\le11$
+it additionally checks the leading coefficients, discriminants and
+the four rows of integer parts.
+
+\paragraph{Hartogs and cubic identities.}
+For $1\le k\le4$ the annulus test checks the exponent of the
+Jacobian correction, the cleared two-by-two determinant and the
+Legendre identity \eqref{eq:51}, including direct substitution of $F=\sin x$.
+It exponentiates the series from \eqref{eq:40} via \eqref{eq:49} and checks the coefficients
+back in \eqref{eq:51} up to the resonant residual $\Delta J$. In the
+polynomial ring of independent derivatives of $f$ it tests \eqref{eq:54},
+constructs primitives for \eqref{eq:55} and both reductions of \eqref{eq:56}, and
+checks their decay by expanding $f''=2+O(|p|^{-3})$ in each primitive.
+
+For the cubic model it compares the direct border of
+$s r^{-1/d}\sum a_j(s/r^3)^j$ at $r=1$ with \eqref{eq:62}--\eqref{eq:63}
+in dimensions two through ten, including a change of the free jet.
+Finally it checks \eqref{eq:58} for $1\le k\le16$ at $k+2$ rational values
+of $R$. This suffices for the identity at each tested $k$ because
+\eqref{eq:40} gives degree at most $j$ in $R$ at order $j$ for constant
+curvature. The sign check there samples the same points for $k\ge2$.
+
+\paragraph{Planar curvature.}
+For $1\le k\le4$ the program expands the exponential by partitions,
+checks the logarithmic recurrence, the ball coefficients and linear
+terms, and performs the integration replacements leading to
+\eqref{eq:44} and \eqref{eq:45}. It counts roots by Sturm sequences
+on $[0,15]$. Independently, it expands \eqref{eq:38} in $-s$ before
+the Legendre transform. It compares the residual, for two choices of
+the free coefficient, with $-\Delta C_{k+1}$ on the local metrics
+\[
+ g^{-1}=((1+2y)(1-y))^3,\quad y=z+\bar z,\qquad
+ g^{-1}=(1+X^2+2Y^2)^2,\quad z=X+iY .
+\]
+In the second example the gradients of $w$ and $\Delta w$ are
+independent at $(1/3,1/5)$. The linear identity \eqref{eq:46}
+is checked at $k+1$ spectral nodes for $1\le k\le20$.
+The weight count gives degree at most $k$ for each such polynomial.
+A separate calculation in $\mathbb Q[h]$ checks the round residuals
+of Section~\ref{sec:3} for base dimensions two through five.
+
+\paragraph{Classical moments and conormals.}
+The tests cover simplex moments with exponents at most two for
+$2\le N\le5$, three gapped lists in \eqref{eq:29}, complete shift cycles
+for $p=2,3,5,7$ and $1\le L\le3$, and the example with first negative
+power $a^{-2}$. They check the two spherical transforms and frequency
+sums through $m=9$, the two-by-two log determinant coefficient, the
+determinant-preserving example for base dimensions $1,2,5$, and the
+Cauchy--Schwarz remainder in the convex profile calculation.
+
+The computations certify finite algebra only. The endpoint and remainder
+estimates, harmonic analysis, all-dimensional order bound, analytic
+continuation, prime-power tail, moment determinacy, argument in
+arbitrary symmetric powers, integrations by parts, and geometric
+rigidity are proved in the text.
+
+\section*{Acknowledgments}
+This work was developed with AI assistance from Antigravity and Codex for proof exploration, computational verification, and manuscript drafting. All mathematical claims, derivations, and final text were verified by the authors, who take full responsibility for the content.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.73em}
+\bibitem{Audin}
+M.~Audin,
+\href{https://doi.org/10.1007/BF02566781}{Fibrés normaux d'immersions en dimension double,
+points doubles d'immersions lagrangiennes et plongements totalement réels},
+\emph{Comment. Math. Helv.} \textbf{63} (1988), 593--623.
+
+\bibitem{BC}
+D.~Boichu and G.~Coeur\'e,
+\href{https://doi.org/10.1007/BF01389131}{Sur le noyau de Bergman des domaines de Reinhardt},
+\emph{Invent. Math.} \textbf{72} (1983), no.~1, 131--152.
+
+\bibitem{BS}
+D.~Burns, Jr., and S.~Shnider,
+\href{https://doi.org/10.1007/BF01404204}{Spherical hypersurfaces in complex manifolds},
+\emph{Invent. Math.} \textbf{33} (1976), no.~3, 223--246.
+
+\bibitem{CY}
+S.-Y.~Cheng and S.-T.~Yau,
+\href{https://doi.org/10.1002/cpa.3160330404}{On the existence of a complete K\"ahler metric
+on non-compact complex manifolds and the regularity of Fefferman's equation},
+\emph{Comm. Pure Appl. Math.} \textbf{33} (1980), no.~4, 507--544.
+
+\bibitem{CM}
+S.-S.~Chern and J.~K.~Moser,
+\href{https://doi.org/10.1007/BF02392146}{Real hypersurfaces in complex manifolds},
+\emph{Acta Math.} \textbf{133} (1974), 219--271.
+
+\bibitem{CE}
+S.~N.~Curry and P.~Ebenfelt,
+\href{https://doi.org/10.1353/ajm.2021.0004}{Bounded strictly pseudoconvex domains
+in $\C^2$ with obstruction flat boundary},
+\emph{Amer. J. Math.} \textbf{143} (2021), no.~1, 265--306.
+
+\bibitem{CE2}
+S.~N.~Curry and P.~Ebenfelt,
+\href{https://doi.org/10.1016/j.aim.2019.06.011}{Bounded strictly pseudoconvex domains
+in $\C^2$ with obstruction flat boundary II},
+\emph{Adv. Math.} \textbf{352} (2019), 611--631.
+
+\bibitem{Ebe}
+P.~Ebenfelt,
+\href{https://doi.org/10.4171/DM/657}{The log term in the Bergman and Szeg\H{o}
+kernels in strictly pseudoconvex domains in $\C^2$},
+\emph{Doc. Math.} \textbf{23} (2018), 1659--1676.
+
+\bibitem{EX}
+P.~Ebenfelt and M.~Xiao,
+\href{https://doi.org/10.1007/978-3-031-69702-9_6}{Bergman logarithmically flat and
+obstruction flat hypersurfaces and their CR structures}, in
+\emph{Geometric Analysis of PDEs and Several Complex Variables},
+Latin American Mathematics Series, Springer, Cham, 2024, 115--142.
+
+\bibitem{EXX1}
+P.~Ebenfelt, M.~Xiao and H.~Xu,
+\href{https://doi.org/10.1016/j.matpur.2023.07.003}{K\"ahler--Einstein metrics and
+obstruction flatness of circle bundles},
+\emph{J. Math. Pures Appl.} (9) \textbf{177} (2023), 368--414.
+
+\bibitem{EXX2}
+P.~Ebenfelt, M.~Xiao and H.~Xu,
+\href{https://doi.org/10.1016/j.jfa.2024.110366}{K\"ahler--Einstein metrics and
+obstruction flatness II: Unit sphere bundles},
+\emph{J. Funct. Anal.} \textbf{286} (2024), no.~9, Paper No.~110366.
+
+\bibitem{EXX}
+P.~Ebenfelt, M.~Xiao and H.~Xu,
+\href{https://doi.org/10.1007/s10114-025-3239-x}{On the analytic and geometric aspects
+of obstruction flatness},
+\emph{Acta Math. Sin. (Engl. Ser.)} \textbf{42} (2026), no.~5, 1171--1182.
+
+\bibitem{EXX3}
+P.~Ebenfelt, M.~Xiao and H.~Xu,
+Bergman kernels over polarized K\"ahler manifolds, Bergman logarithmic
+flatness, and a question of Lu--Tian, \arxiv{2510.22169}.
+
+\bibitem{EXX4}
+P.~Ebenfelt, M.~Xiao and H.~Xu,
+Szeg\H{o} kernels and logarithmic flatness of K\"ahler metrics,
+\arxiv{2611.27099}.
+
+\bibitem{EZ}
+M.~Engli\v{s} and G.~Zhang,
+\href{https://doi.org/10.1007/s00209-009-0495-x}{Ramadanov conjecture and line bundles
+over compact Hermitian symmetric spaces},
+\emph{Math. Z.} \textbf{264} (2010), no.~4, 901--912.
+
+\bibitem{Feff}
+C.~Fefferman,
+\href{https://doi.org/10.1007/BF01406845}{The Bergman kernel and biholomorphic mappings
+of pseudoconvex domains},
+\emph{Invent. Math.} \textbf{26} (1974), no.~1, 1--65.
+
+\bibitem{FMA}
+C.~L.~Fefferman,
+\href{https://doi.org/10.2307/1970945}{Monge--Ampère equations, the Bergman kernel,
+and geometry of pseudoconvex domains},
+\emph{Ann. of Math.} (2) \textbf{103} (1976), no.~3, 395--416.
+
+\bibitem{FMT}
+W.~G.~Foo, J.~Merker and T.-A.~Ta,
+Nonvanishing of Cartan CR curvature on boundaries of Grauert tubes around
+hyperbolic surfaces, \arxiv{1904.10203}.
+
+\bibitem{Graham}
+C.~R.~Graham,
+\href{https://www.numdam.org/item/CM_1987__64_2_133_0/}{Higher asymptotics of the complex
+Monge--Ampère equation},
+\emph{Compositio Math.} \textbf{64} (1987), no.~2, 133--155.
+
+\bibitem{GrahamB}
+C.~R.~Graham,
+\href{https://doi.org/10.1007/BFb0078958}{Scalar boundary invariants and the Bergman
+kernel}, in \emph{Complex Analysis, II} (College Park, MD, 1985--86),
+Lecture Notes in Math., vol.~1276, Springer, Berlin, 1987, 108--135.
+
+\bibitem{GKLS}
+J.~Gregorovic, I.~Kossovskiy, S.-Y.~Li and K.~Shi,
+Strong Ramadanov conjecture for real ellipsoids in $\C^2$: two approaches,
+\arxiv{2607.23185}.
+
+\bibitem{Hirachi}
+K.~Hirachi,
+\href{https://doi.org/10.18910/9487}{The second variation of the Bergman kernel of ellipsoids},
+\emph{Osaka J. Math.} \textbf{30} (1993), no.~3, 457--473.
+
+\bibitem{HJ}
+X.~Huang and S.~Ji,
+\href{https://doi.org/10.4310/MRL.1998.v5.n2.a11}{Global holomorphic extension of a
+local map and a Riemann mapping theorem for algebraic domains},
+\emph{Math. Res. Lett.} \textbf{5} (1998), no.~2, 247--260.
+
+\bibitem{Isaev}
+A.~V.~Isaev,
+\href{https://doi.org/10.1142/S0129167X1350064X}{On the classification of homogeneous
+hypersurfaces in complex space}, \emph{Int. J. Math.} \textbf{24} (2013),
+no.~8, 1350064.
+
+\bibitem{Kan}
+S.-J.~Kan,
+\href{https://doi.org/10.4310/MRL.2007.v14.n4.a8}{Some complete invariant metrics in Grauert tubes},
+\emph{Math. Res. Lett.} \textbf{14} (2007), no.~4, 633--648.
+
+\bibitem{KT}
+N.~Kasuya and M.~Takase,
+\href{https://doi.org/10.1142/S0129167X18500738}{Generic immersions and totally real embeddings},
+\emph{Int. J. Math.} \textbf{29} (2018), no.~11, 1850073.
+
+\bibitem{KM}
+B.~Kloeckner and V.~Minerbe,
+\href{https://doi.org/10.1016/j.difgeo.2009.01.005}{Rigidity in CR geometry:
+The Schoen--Webster theorem},
+\emph{Differential Geom. Appl.} \textbf{27} (2009), no.~3, 399--411.
+
+\bibitem{LM}
+J.~M.~Lee and R.~Melrose,
+\href{https://doi.org/10.1007/BF02392727}{Boundary behavior of the complex Monge--Ampère equation},
+\emph{Acta Math.} \textbf{148} (1982), 159--192.
+
+\bibitem{LS}
+Z.~Lu and Y.~Shi, Local rigidity of Bergman logarithmic flatness on
+compact Hermitian symmetric spaces, \arxiv{2611.14507}.
+
+\bibitem{Morrey}
+C.~B.~Morrey, Jr.,
+\href{https://doi.org/10.2307/2372830}{On the analyticity of the solutions of analytic
+non-linear elliptic systems of partial differential equations. Part I. Analyticity in the interior},
+\emph{Amer. J. Math.} \textbf{80} (1958), no.~1, 198--218.
+
+\bibitem{Nak}
+N.~Nakazawa,
+\href{https://doi.org/10.18910/10493}{Asymptotic expansion of the Bergman kernel for
+strictly pseudoconvex complete Reinhardt domains in $\C^2$},
+\emph{Osaka J. Math.} \textbf{31} (1994), no.~2, 291--329.
+
+\bibitem{NS1}
+S.~Nemirovski and R.~Shafikov,
+\href{https://doi.org/10.1070/IM2005v069n06ABEH002295}{Uniformization of strictly pseudoconvex domains. I},
+\emph{Izv. Math.} \textbf{69} (2005), no.~6, 1189--1202.
+
+\bibitem{NS2}
+S.~Nemirovski and R.~Shafikov,
+\href{https://doi.org/10.1070/IM2005v069n06ABEH002296}{Uniformization of strictly pseudoconvex domains. II},
+\emph{Izv. Math.} \textbf{69} (2005), no.~6, 1203--1210.
+
+\bibitem{Ram}
+I.~P.~Ramadanov, A characterization of the balls in $\C^n$ by means of the
+Bergman kernel, \emph{C. R. Acad. Bulgare Sci.} \textbf{34} (1981), no.~7, 927--929.
+
+\bibitem{RangeSiu}
+R.~M.~Range and Y.-T.~Siu,
+\href{https://people.math.harvard.edu/~siu/siu_reprints/siu_range_approximation_math_ann1974.pdf}{$C^k$
+approximation by holomorphic functions and $\bar\partial$-closed forms on $C^k$
+submanifolds of a complex manifold},
+\emph{Math. Ann.} \textbf{210} (1974), no.~2, 105--122.
+
+\bibitem{RS}
+M.~Reiter and D.~N.~Son,
+\href{https://doi.org/10.2969/jmsj/82598259}{On the Chern--Moser--Weyl tensor of
+real hypersurfaces}, \emph{J. Math. Soc. Japan} \textbf{73} (2021), no.~1, 77--98.
+\end{thebibliography}
+\endgroup
+
+\end{document}
