@@ -42,24 +42,24 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For every $N=5+k\ge6$ we construct a bounded strictly pseudoconvex
-domain in $\C^N$ whose Cheng--Yau defining function extends real
-analytically across the boundary, although no open boundary patch is
-spherical. The domain retracts onto $S^5$. At every point where its
-ball fiber collapses, the Bergman logarithmic coefficient has order
-at most $5\binom{2k+16}{4}$ along the inward radial curve in the zero
-section, and at most one for $6\le N\le20$. Thus the examples disprove
-the strong Ramadanov conjecture while failing the classical hypothesis.
+For every $N\ge6$ we construct a bounded strictly pseudoconvex domain
+in $\C^N$ with no spherical boundary patch. Its Cheng--Yau defining
+function extends real analytically across the entire boundary, disproving
+the strong Ramadanov conjecture. The domain retracts onto $S^5$.
+Wherever the ball fibers collapse, the logarithmic coefficient of the
+diagonal Bergman kernel has order at most $9\binom{N+4}{4}$ along
+the inward radial curve in the zero section, and at most one for
+$6\le N\le20$. Thus the classical Ramadanov hypothesis fails.
 
-We prove that a smoothly bounded strictly pseudoconvex complete
-Reinhardt domain has flat Bergman logarithm precisely when it is a
-diagonal ellipsoid. We also classify log-flat domains with radially
-varying Hermitian ellipsoid fibers over balls and annuli, allowing the
-principal axes to vary. For ball fibers over an arbitrary planar domain
-we characterize the strong hypothesis by a scalar curvature equation.
-We obtain local sphericity under explicit curvature bounds in dimensions
-two through five and under a uniform smallness condition in every
-dimension.
+Among smoothly bounded strictly pseudoconvex complete Reinhardt
+domains, Bergman log-flatness characterizes diagonal ellipsoids.
+We also classify log-flat domains with radially varying Hermitian
+ellipsoid fibers collapsing simply over balls and annuli.
+For ball fibers over a smooth bounded planar domain with simple
+collapse at the boundary, the strong condition reduces to an equation
+for the base curvature $K$. It forces local sphericity in dimension
+two, under explicit curvature bounds in dimensions three through five,
+and in every dimension when $\|K+2\|_\infty$ is sufficiently small.
 \end{abstract}
 
 \section{The two boundary conditions}\label{sec:1}
@@ -91,7 +91,8 @@ Gregorovic, Kossovskiy, Li and Shi \cite[Conjecture~1.1]{GKLS}
 asks whether \(v_+\in C^{n+2}(\overline D)\) forces local sphericity
 of the boundary of a smoothly bounded strictly pseudoconvex domain
 \(D\Subset\C^n\). Here local sphericity means local CR equivalence to
-the unit sphere. The Lee--Melrose expansion and Graham's obstruction
+the unit sphere. For real analytic strictly pseudoconvex hypersurfaces
+the map and its inverse extend holomorphically \cite{BJT}. The Lee--Melrose expansion and Graham's obstruction
 criterion identify this regularity with vanishing of the Fefferman
 obstruction along the boundary, which in turn gives smoothness
 \cite{EXX,Graham,LM}. See also \cite[\S2.3]{EX} for the Euclidean
@@ -116,8 +117,8 @@ convention
 \[
  K_D(Z,Z)=A(Z)v_+(Z)^{-N-1}+\Psi(Z)\log v_+(Z)
 \]
-when \(v_+\) is smooth. For general smooth boundaries we use any smooth positive defining
-function in its place. Both coefficients are smooth up to the boundary.
+when \(v_+\) is smooth. On a smooth strictly pseudoconvex boundary we may always
+use a smooth positive defining function in its place. Both coefficients are smooth up to the boundary.
 The logarithmic coefficient is determined modulo a flat function, so its
 boundary jets are intrinsic to this expansion. The classical hypothesis
 is that all these jets vanish.
@@ -154,6 +155,8 @@ point. For \(N=6\) the trace at every such point is
 For \(13\le N\le16\) it is strictly negative at every such point.
 \end{theorem}
 
+Section~\ref{sec:8} also gives the sharper bound $9\binom{k+9}{4}$
+by keeping track of the two exponential shifts in the moment formula.
 Here the order is the least \(j\ge0\) with nonzero \(j\)th derivative.
 The theorem separates smooth solvability from the classical log-flatness
 hypothesis in each dimension \(N\ge6\). These domains leave the classical
@@ -169,7 +172,10 @@ sixth-order equation in inverse coordinates is independent of the
 sixth coefficient of the unknown \(H\) in \eqref{eq:8}.
 The residual is proportional to
 \(\coth^2 R\,(\coth^2 R-1)(123\coth^2R-125)\).
-The last factor selects a finite radius. Sections~\ref{sec:2}
+The last factor selects a finite radius. The key point is that
+adjoining $k$ ball coordinates leaves the bordered determinant
+unchanged, as the Schur complement in \eqref{eq:13} shows.
+Thus one radius works in every higher dimension. Sections~\ref{sec:2}
 and~\ref{sec:3} show that compatibility there controls the actual
 solution, including the free coefficient.
 
@@ -300,7 +306,9 @@ bundle is recalled in \cite[Remark~1.5]{EXX2}. The metric there is $kg$,
 so its value $-2/k$ corresponds to $-2$ here. Our task is to force the
 curvature from the defining equation and to reach the collapsed fibers.
 Sections~\ref{sec:scalar} and~\ref{sec:energy} do this without smallness
-of curvature derivatives. The bounds are sufficient and need not be optimal.
+of curvature derivatives. A refinement after \eqref{eq:45} allows $K\le15/4$ in dimension
+three, $K\le1$ in dimension four and $-15\le K\le1/8$ in dimension
+five. These bounds are sufficient and need not be optimal.
 
 For a rotational annulus the strong hypothesis forces the scalar sine
 profile without any curvature bound when $1\le k\le4$
@@ -605,7 +613,8 @@ In fact no nonempty open piece of these boundaries is spherical. The defining fu
 constructed is real analytic on a neighborhood of the closure, including the center since
 the Taylor series there is even. In CR dimension at least two the Chern--Moser--Weyl tensor
 is analytic for an analytic strictly pseudoconvex defining function, and its identical
-vanishing characterizes local sphericity. See Reiter and Son \cite[Theorem~3.1]{RS}.
+vanishing characterizes local sphericity \cite{CM}. For its expression
+in terms of a defining function see Reiter and Son \cite[Theorem~3.1]{RS}.
 Vanishing on an open set would imply vanishing on the entire connected boundary, contrary
 to the preceding argument. This statement concerns spherical neighborhoods, and does not
 require pointwise nonvanishing of the curvature tensor. This completes the proof of
@@ -666,6 +675,17 @@ equation. Rotation invariance makes the weighted Gram matrix scalar in each degr
 scalar is obtained by integrating the reproducing sum and dividing by $d_\ell$. Thus each
 degree contributes $d_\ell$ times its zonal value divided by the radial integral of that
 value.
+
+Rescale the probability-orthonormal polynomials by
+$\sqrt{C_\ell^2(1)/d_\ell}=\sqrt{2/n}$. Their addition sum is then
+$C_\ell^2$ itself. After lifting to the domain and normalizing in
+Euclidean volume they form a basis of the fiber-invariant subspace.
+Its orthogonal complement is separable and infinite dimensional
+(it contains the positive powers of $w_1$), and every member vanishes
+at $w=0$ by phase averaging. Thus one can enumerate an orthonormal basis of the
+complement, assigning one vector to each integer $n\ge0$, with
+harmonics present only for $n\ge2$. Orthogonal truncations of any
+unit vector have coefficient norm at most one and converge in $L^2$.
 
 \subsection*{An exact Laplace representation}
 Set $s=R-r$, $S(s)=\sinh(R-s)$, $H_r=\coth r$, $T(s)=t(R-s)$, and extend $t$ evenly to
@@ -933,6 +953,29 @@ give $\max_{|r|\le M}|g|=O(1+M)$. Cauchy's estimates make $g$ affine, and evenne
 exponential forces the linear term to vanish. Now $t$ is quadratic, whereas the right side of
 \eqref{eq:5} is $\sinh^4 r$. This contradiction proves Theorem~\ref{thm:separate}.\hfill$\square$
 
+\paragraph{A smaller order bound.}
+In fact the proof works with $L=9\binom{k+9}{4}$. Only the dimension
+count following \eqref{eq:23} needs to change. Let $\mathcal V$ be the
+$(k+6)$-dimensional space of solutions of $P_*(\partial_s)u=0$,
+and let $\mathcal H$ be spanned by $e^s,e^{-s}$. By \eqref{eq:21},
+the Laplace transform of $E_*$ is
+\[
+ \frac{e^R D_*(\lambda+1)-e^{-R}D_*(\lambda-1)}{2\lambda}.
+\]
+In each summand the numerator of $D_*(\lambda\pm1)$ before
+cancellation contains $\lambda^2$. Division by $\lambda$ therefore
+leaves a strictly proper fraction with denominator
+$P_*(\lambda\pm1)$, even if this denominator vanishes at zero.
+Partial fractions now put $E_*$ in the span of products
+$\mathcal V\mathcal H$. In particular integration costs no extra
+constant mode. This space is closed under differentiation. Each term
+of $\mathcal P(E_*)$ belongs to the span of products of four factors
+from $\mathcal V$ and eight from $\mathcal H$. There are at most
+$\binom{k+9}{4}$ symmetric products of four basis elements of
+$\mathcal V$, and the eight exponential factors give just the nine
+exponents $-8,-6,\ldots,8$. This proves the asserted bound by the
+same initial-value argument.
+
 \section{Complete Reinhardt domains}\label{sec:reich}
 
 In the examples of Theorem~\ref{thm:separate}, a single inverse power of a
@@ -957,7 +1000,7 @@ in each variable.
 
 On a patch with $z_i\ne0$ the graph is therefore
 \[
-|z_i|^2=e^{-\phi(z')},\qquad g_{a\bar b}=\phi_{a\bar b}>0,qquad
+|z_i|^2=e^{-\phi(z')},\qquad g_{a\bar b}=\phi_{a\bar b}>0,\qquad
        z'=(z_j)_{j\ne i}.
 \]
 Indeed the Levi form of $\log|z_i|^2+\phi$ on the complex tangent pulls back to $g$. Only the
@@ -1210,6 +1253,15 @@ Log-flatness transfers locally near its boundary by
 \cite[Theorem~1.2 and Corollary~1.4]{EXX3}. Theorem~\ref{thm:reinhardt}
 identifies the unit sublevel, and homogeneity determines $H$.
 \end{proof}
+
+The corollary also holds for every positive tensor power
+$\mathcal O(q)$, $q\ge1$, with the corresponding power of the
+Fubini--Study metric. Indeed the positive $q$th root of the metric
+in local frames defines a smooth positive torus-invariant metric on
+$\mathcal O(1)$, since its curvature is divided by $q$. On the dual
+bundles the map $v\mapsto v^{\otimes q}$ is locally biholomorphic
+near the unit circles and preserves the disk side. Locality therefore
+transfers log-flatness to the root metric.
 
 \section{Hermitian ellipsoid fibers}\label{sec:matrix}
 
@@ -1835,6 +1887,46 @@ There is only one change of sign in its coefficients, and its values at 0 and 15
 the latter being $297719171250$. Thus it is positive throughout the interval by Descartes'
 rule. Since $P(x)>0$, we get $w=0$.
 
+\paragraph{Larger curvature ranges.}
+The integrated expressions admit some freedom in the choice of
+multiplier. In dimensions three, four and five, respectively, the
+conclusion of Theorem~\ref{thm:planar} still holds under
+\[
+ K\le15/4,\qquad K\le1,\qquad -15\le K\le1/8 .
+\]
+Here are direct checks. In dimension three the coefficient of $q$
+in $I_2$ is $72-30w$. We can cancel its slope where $w>0$ without
+altering the integrand where $w<0$. Put $w_+=\max(w,0)$ and
+$F(w)=15w_+^2-36\sqrt3\,w_+$. Add
+$F(w)u+F'(w)q\doteq0$ to the right side of \eqref{eq:44} for $I_2$.
+The Lipschitz chain rule suffices, since $q=0$ almost everywhere on
+$\{w=0\}$, and $F(w)=O(t^2)$ at the ends. On $w>0$ the result is
+\[
+ 9\big(u+F(w)/18\big)^2+(72-36\sqrt3)q
+       +w^3\big(30\sqrt3-39-9w/4\big).
+\]
+The final bracket is positive for $w\le23/4$, since
+$30\sqrt3>831/16$. On $w\le0$ the original integrand is nonnegative
+and dominates $108w^2$ almost everywhere. Thus $w=0$.
+
+In dimension four set $y=x+1\ge0$. Use $A=280y/3$ in
+\eqref{eq:43} and add $1200(wu+q)\doteq0$ to $I_3$. Besides
+$80Z+AH+1200wu$, the coefficients of $u^2,q,w^2$ are respectively
+\[
+ 280+\tfrac{1040}3 y,\quad
+ 12+\tfrac{3088}3 y+\tfrac{2060}3 y^2,\quad
+ 2745+1359y+387y^2+45y^3.
+\]
+The mixed term is absorbed since $1200^2<4\cdot280\cdot2745$.
+
+In dimension five keep \eqref{eq:45}. On $-1/8\le x\le0$ the
+coefficients $A,L,P$ and that of $u^2$ are positive by direct bounds.
+The determinant is at least
+\[
+ 4551840000-34164520000/8-761967500/8^3-97278750/8^4>0.
+\]
+This gives the same conclusion on the enlarged interval.
+
 \subsection{The linear part in arbitrary fiber dimension}
 
 Keep the metric in each Laplacian fixed when expanding the differential polynomial \eqref{eq:40} in $w$. Then
@@ -1992,41 +2084,25 @@ tangent vector with any prescribed
 base component and fiber component parallel to $w$. The fiber Levi
 form of $q$ then vanishes, so strict pseudoconvexity gives $u_{xx}>0$.
 
-Let $P_0=-\log v_+$ in Euclidean coordinates. Uniqueness makes $P_0$
-invariant under $U(1)\times U(k)$. For $L(\zeta,w)=(e^\zeta,w)$ and
-$x=\zeta+\bar\zeta$ we have
+Use the logarithmic coordinate $z=e^\zeta$, so $x=\zeta+\bar\zeta$.
+Uniqueness gives rotation invariance in the base and the fiber.
+In this coordinate the normalized potential and its transform are
 \[
- |\det DL|^2=e^x,\qquad
- \det\partial\bar\partial(P_0\circ L)
- =e^x\big(\det\partial\bar\partial P_0\big)\circ L
- =e^{x+dP_0\circ L}.
+ P=(-\log v_+)\circ L+x/d,\qquad L(\zeta,w)=(e^\zeta,w),\qquad
+ y=P_q,\qquad G=P-yq.
 \]
-Thus the normalized potential is
+The plus sign follows from $|\det DL|^2=e^x$ and pluriharmonicity
+of $x$. Thus $\det\partial\bar\partial P=e^{dP}$. The base metric
+coefficient in these coordinates is $f=u_{xx}$. By the conversion in
+Section~\ref{sec:dictionary}, with $L(z,y)$ there denoted here by
+$\mathcal L(x,y)$, we have
 \[
- P(x,q)=P_0\circ L+\frac{x}{d}.
+ G=yu+(\log f+ku)/d-\mathcal L,\qquad
+ G_{xx}=f\big(y+(k-K)/d-\Delta\mathcal L\big).
 \]
-Indeed $x/d$ is pluriharmonic, so $\det\partial\bar\partial P=e^{dP}$.
-At $w=(e^{q/2},0,\ldots,0)$ the $k-1$ transverse eigenvalues are
-$e^{-q}P_q$. The remaining block in the $\zeta,w_1$ directions is
-\[
- \begin{pmatrix}
-  P_{xx} & e^{-q/2}P_{xq}\\ e^{-q/2}P_{xq} & e^{-q}P_{qq}
- \end{pmatrix}.
-\]
-Consequently the exact equation is
-\[
- P_q^{k-1}(P_{xx}P_{qq}-P_{xq}^2)=e^{dP+kq}.
-\]
-Near $q=-u(x)$ set $y=P_q$ and $G(x,y)=P-yq$.
-This is possible since $P_{qq}>0$. At fixed $y$,
-$q_x=-P_{xq}/P_{qq}$, and hence
-\[
- G_y=-q,\qquad G_{yy}=-1/P_{qq},\qquad
- G_{xx}=P_{xx}-P_{xq}^2/P_{qq}.
-\]
-Now $d(G-(y+c)G_y)=dP+kq$. Differentiating its exponential at
-fixed $x$ multiplies it by $d(y+c)/P_{qq}$. Cancelling $P_{qq}$ in
-the determinant equation gives
+Since $G_y=-q$ and $s=q+u$, the exponential of
+$d(G-(y+c)G_y)$ equals $f$ times $E$ in \eqref{eq:39}.
+Multiplying that equation by $f$ gives
 \begin{equation}\label{eq:51}
  \partial_y\exp\{d(G-(y+c)G_y)\}=d(y+c)y^{k-1}G_{xx}.
 \end{equation}
@@ -2039,34 +2115,11 @@ This verifies \eqref{eq:51} directly. In general the affine correction to
 $P$ adds the same term to $G$. It affects neither $y$ nor $G_{xx}$
 and leaves all the negative powers of $y$ unchanged.
 
-For $x$ in a compact subinterval, simple boundary vanishing gives
-$P=-\log(-u-q)$ plus a smooth function. Thus $1/y$ is a smooth
-transverse parameter with derivative one in $-u-q$ at zero, and
-\[
- G\sim yu+\log y+b_0(x)+\sum_{j\ge1} b_j(x)y^{-j}.
-\]
-This is a differentiable asymptotic expansion of a smooth remainder after removing the displayed singularities.
-
-Use the moment coordinate $p=u_x$, $f(p)=u_{xx}$, and write
-primes for derivatives in $p$. With $r=f''$ and $\Delta g=(fg')'$
-we have $g_{xx}=f\Delta g$ and $(\log f)_{xx}=fr$.
-The leading term in \eqref{eq:51} gives $d(b_0-1)-ku=\log f$, hence
-\[
- b_0=1+\frac{\log f+ku}{d},\qquad \Delta b_0=\frac{r+k}{d}.
-\]
-Let $E_j$ be the coefficient of $y^{-j}$ in
-$\exp\{d(G-(y+c)G_y)\}/(fy^d)$, and $L_j$ the corresponding
-coefficient in its logarithm. Then $E_0=1$. After division by
-$d f y^{d-1}$, the two sides of \eqref{eq:51} have expansions
-\[
- \sum_{j\ge0}\frac{d-j}{d}E_j y^{-j},\qquad
- (1+c/y)\left(1+\sum_{j\ge0}\Delta b_j\,y^{-j-1}\right).
-\]
-
-This is precisely the comparison in \eqref{eq:40} with
-\eqref{eq:49}. The missing $y^{-1}$ term of the derivative again
-gives $\Delta J=0$. The sign of $b_1$ comes from $-c/y$ in
-$G-(y+c)G_y$.
+In the moment coordinate $p=u_x$ write $f(p)=u_{xx}$, with primes
+denoting derivatives in $p$. Thus $r=f''=-K$ and $\Delta g=(fg')'$,
+since $g_{xx}=f\Delta g$ and $(\log f)_{xx}=fr$. The expansion
+$G\sim yu+\log y+b_0+\sum_{j\ge1}b_j y^{-j}$ has the coefficients in \eqref{eq:49}. In particular
+$J=0$ by Theorem~\ref{thm:planar}, without any curvature restriction.
 
 At each end $u$ is minus the logarithm of the distance to the endpoint plus a smooth
 function. Consequently $p$ ranges over all of $\R$, and at either infinity
@@ -2074,9 +2127,7 @@ function. Consequently $p$ ranges over all of $\R$, and at either infinity
  f=p^2+C_1p+C_0+O(|p|^{-1}),\qquad r=2+O(|p|^{-3}),
 \end{equation}
 with differentiated expansions and possibly different constants. Indeed the signed
-reciprocal $1/p$ is a smooth local coordinate there. The recurrence \eqref{eq:40} shows
-inductively that $J$ has the same limit at both ends, obtained by substituting $r=2$ and
-setting its derivatives to zero. Since $J_{xx}=0$, $J$ is constant.
+reciprocal $1/p$ is a smooth local coordinate there.
 
 \subsection{Differential identities and integral tests}\label{sec:annenergy}
 
@@ -2306,7 +2357,7 @@ polynomial equation for the boundary is
 \]
 It has nonzero differential there. For the resulting real analytic
 hypersurface, local CR equivalences to the sphere extend to local
-biholomorphisms \cite{CM}. Huang--Ji's theorem requires no simple
+biholomorphisms \cite{BJT}. Huang--Ji's theorem requires no simple
 connectivity assumption. The following argument gives the rational
 factorization and the map explicitly in every fiber dimension.
 
@@ -2736,7 +2787,7 @@ identically zero one-dimensional resonance leads to a spherical model.
 At a point of the real sphere in $X_5$, the complex tangent space of the ambient quadric is
 the complexification of the tangent to $S^5$. A holomorphic embedding of any neighborhood
 of the center in $\C^5$ would restrict to a totally real embedding of $S^5$. The necessary
-condition of Audin \cite{Audin} in real dimension $4\ell+1$ is vanishing of the mod-two
+condition of Audin \cite{Audin} in real dimension $4\ell+1\ge5$ is vanishing of the mod-two
 semi-characteristic $\sum_{i=0}^{2\ell} b_i(M;\mathbb F_2)$ modulo two, for closed orientable
 $M$. It equals one for $S^5$. See Kasuya and Takase \cite[Definition~2.3 and
 Theorem~2.4]{KT} and the discussion after \cite[Corollary~2.3]{Isaev}.
@@ -2762,8 +2813,21 @@ After a fixed rescaling of radius the densities for compact rank-one centers tak
 $A=\sinh^{m-1}r\cosh^b r$. The round spaces have $b=0$, $\mathbb{CP}^\ell$ has $(m,b)=(2\ell,1)$,
 $\mathbb{HP}^\ell$ has $(4\ell,3)$, and the Cayley plane has $(16,7)$. Here $m$ is the real
 dimension of the center, also the complex dimension of its tube. See Kan \cite[(5.1) and
-\S6]{Kan}. The projective radii use half the variable in Kan's hyperbolic factors.
-Multiplicative constants in $A$ cancel in $B$.
+\S6]{Kan}. For the projective cases write $v=2r$ for Kan's radial
+variable. The two transverse Jacobi frequencies $1/2,1$ have
+multiplicities $m-1-b,b$. Continuing the normalized Jacobi factors
+$\sin(av)/(av)$ to imaginary radius gives
+\[
+ \widehat S(v)=
+ \left(\frac{\sinh(v/2)}{v/2}\right)^{m-1-b}
+ \left(\frac{\sinh v}{v}\right)^b
+ =\left(\frac{\sinh r}{r}\right)^{m-1}\cosh^b r .
+\]
+Thus the power of $v$ outside the hyperbolic factors in the three
+densities on p.~647 of \cite{Kan} should be $1-m$ in place of $m-1$,
+as also follows from $\widehat S(0)=1$. Equation (5.1) there uses
+$v^{m-1}\widehat S(v)$, a constant multiple of $A(r)$.
+This constant cancels in $B$.
 
 For a direct polynomial construction valid for every pair, take
 \[
@@ -3002,20 +3066,31 @@ rigidity are proved in the text.
 
 \section*{Formalization}
 \addcontentsline{toc}{section}{Formalization}
-In Lean 4 we constructed both families of analytic defining solutions, proved the stated topological properties, excluded local ambient biholomorphic sphere charts and established the radial logarithmic jet bounds for the series on the right of (17), leaving the extension of intrinsic CR equivalences and the harmonic decomposition identifying this series with the Euclidean Bergman kernel outside the formalization.
+The 129 Lean 4 modules contain 2,440 theorem declarations. No numbered
+theorem is formalized in full. Lean constructs both families and proves their topology
+(Theorem~\ref{thm:strong}) and rules out local biholomorphic sphere charts
+via Segre varieties. Extension of CR equivalences remains external.
 
-For the $S^5$ family the transfer to the kernel in Theorem~\ref{thm:separate}
-assumes entire functions satisfying the real addition formula, one
-complementary function per block vanishing on the zero section, and
-exact $L^2$ norms of finite linear combinations. It also assumes that
-finite sums with coefficient norm at most one are dense in the
-holomorphic $L^2$ unit ball. For Theorems~\ref{thm:reinhardt}--\ref{thm:ellipsoid}
-the library proves selected implications, including the sine-profile
-and affine-ball converses. None of the nine numbered theorems is
-formalized in full under the definitions of this paper.
+Lean proves the coprimality and jet assertions of Theorem~\ref{thm:separate}
+for the $S^5$ series \eqref{eq:17}. Transfer to the kernel assumes entire
+columns satisfying the real Gegenbauer addition law and one complementary
+function per block vanishing on the zero section. Section~\ref{sec:6}
+supplies these data and the required holomorphic lifts, exact norm
+identity for finite sums and density of sums with coefficient norm at
+most one in the holomorphic $L^2$ unit ball.
 
-\section*{Acknowledgments}
-This work was developed with AI assistance from Antigravity and Codex for proof exploration, computational verification, Lean 4 formalization, and manuscript drafting. All mathematical claims, derivations, and final text were verified by the authors, who take full responsibility for the content.
+For Theorems~\ref{thm:reinhardt}--\ref{thm:matrixball}, Lean derives the
+profiles from moment root data or normalized spectral data. For
+Theorems~\ref{thm:planar}--\ref{thm:ellipsoid} it proves the tabulated energy
+inequalities, sine recovery given momentum data and integrated identities,
+constant-curvature separation, the ball map given holomorphic factors
+with nonvanishing Wronskian, the cubic recurrence sign and the sine and
+affine-ball converses. The sharper jet bound, tensor-power extension and
+wider curvature ranges in Sections~\ref{sec:8}, \ref{sec:reich} and
+\ref{sec:energy} are proved only in the text.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
 
 \clearpage
 \phantomsection
@@ -3029,6 +3104,11 @@ M.~Audin,
 \href{https://doi.org/10.1007/BF02566781}{Fibrés normaux d'immersions en dimension double,
 points doubles d'immersions lagrangiennes et plongements totalement réels},
 \emph{Comment. Math. Helv.} \textbf{63} (1988), 593--623.
+
+\bibitem{BJT}
+M.~S.~Baouendi, H.~Jacobowitz and F.~Trèves,
+\href{https://doi.org/10.2307/1971307}{On the analyticity of CR mappings},
+\emph{Ann. of Math.} (2) \textbf{122} (1985), no.~2, 365--400.
 
 \bibitem{BC}
 D.~Boichu and G.~Coeur\'e,
@@ -3136,7 +3216,7 @@ Monge--Ampère equation},
 \bibitem{GrahamB}
 C.~R.~Graham,
 \href{https://doi.org/10.1007/BFb0078958}{Scalar boundary invariants and the Bergman
-kernel}, in \emph{Complex Analysis, II} (College Park, MD, 1985--86),
+kernel}, in \emph{Complex Analysis II} (College Park, MD, 1985--86),
 Lecture Notes in Math., vol.~1276, Springer, Berlin, 1987, 108--135.
 
 \bibitem{GKLS}
@@ -3199,12 +3279,12 @@ strictly pseudoconvex complete Reinhardt domains in $\C^2$},
 \emph{Osaka J. Math.} \textbf{31} (1994), no.~2, 291--329.
 
 \bibitem{NS1}
-S.~Nemirovski and R.~Shafikov,
+S.~Yu.~Nemirovskii and R.~G.~Shafikov,
 \href{https://doi.org/10.1070/IM2005v069n06ABEH002295}{Uniformization of strictly pseudoconvex domains. I},
 \emph{Izv. Math.} \textbf{69} (2005), no.~6, 1189--1202.
 
 \bibitem{NS2}
-S.~Nemirovski and R.~Shafikov,
+S.~Yu.~Nemirovskii and R.~G.~Shafikov,
 \href{https://doi.org/10.1070/IM2005v069n06ABEH002296}{Uniformization of strictly pseudoconvex domains. II},
 \emph{Izv. Math.} \textbf{69} (2005), no.~6, 1203--1210.
 
@@ -3214,7 +3294,7 @@ Bergman kernel, \emph{C. R. Acad. Bulgare Sci.} \textbf{34} (1981), no.~7, 927--
 
 \bibitem{RangeSiu}
 R.~M.~Range and Y.-T.~Siu,
-\href{https://people.math.harvard.edu/~siu/siu_reprints/siu_range_approximation_math_ann1974.pdf}{$C^k$
+\href{https://doi.org/10.1007/BF01360034}{$C^k$
 approximation by holomorphic functions and $\bar\partial$-closed forms on $C^k$
 submanifolds of a complex manifold},
 \emph{Math. Ann.} \textbf{210} (1974), no.~2, 105--122.

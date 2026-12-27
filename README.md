@@ -5,7 +5,7 @@
 [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485)  
 December 26, 2026 · [Correspondence](mailto:qianpeng@student.unimelb.edu.au)
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Lean 4 archive](ramadanov-lean4-l89.tar.xz) · [Exact calculations](verify.py) · [Citation metadata](CITATION.cff)
+[Published version on Zenodo](https://doi.org/10.5281/zenodo.25667320) · [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Lean 4 archive](ramadanov-lean4-l89.tar.xz) · [Exact calculations](verify.py) · [Citation metadata](CITATION.cff)
 
 ## Two conditions on the boundary
 
@@ -17,7 +17,7 @@ Theorem 1 constructs domains with real analytic defining solution and no spheric
 
 | Dimensions | Conclusion |
 | --- | --- |
-| $N\ge6$ | The order is at most $5\binom{2k+16}{4}$. |
+| $N\ge6$ | Section 8 sharpens the bound $5\binom{2k+16}{4}$ in Theorem 2 to $9\binom{k+9}{4}$. |
 | $6\le N\le20$ | The order is at most one by coprimality of two moment polynomials. |
 | $N=6$ | The trace is positive, with the value in equation (2). |
 | $13\le N\le16$ | The trace is negative. |
@@ -46,6 +46,8 @@ Theorem 6 concerns $|\xi|^2<t(z)$ over an arbitrary smooth bounded planar domain
 | 5 | $-15\le K\le0$ |
 | All $N\ge2$ | $\lVert K+2\rVert_\infty\le\epsilon_k$ for some $\epsilon_k>0$ depending only on $k$ |
 
+The argument following (45) enlarges the ranges in dimensions 3, 4 and 5 to $K\le15/4$, $K\le1$ and $-15\le K\le1/8$, respectively. These refinements are proved in the text only.
+
 Theorem 7 removes the bounds for rotational annuli in dimensions two through five. Theorem 8 gives a rational ball map for rational squared radii over a planar base. Theorem 9 treats real ellipsoids in every dimension. Section 16 applies a conormal criterion to convex profiles, perturbations of real ellipsoids and thin tubes about totally real surfaces in complex dimension two.
 
 The unrestricted strong problem in dimensions two through five and the unrestricted classical problem in higher dimensions remain outside these results.
@@ -55,7 +57,7 @@ The unrestricted strong problem in dimensions two through five and the unrestric
 The [Lean library](ramadanov-lean4-l89.tar.xz) proves parts of Theorems 1 and 2 and selected implications of Theorems 3–9. None of the nine numbered statements is formalized in full under the definitions of the paper.
 
 - **Theorem 1.** Both analytic defining solutions and the stated topology are proved in all the indicated dimensions. The proof excludes local ambient biholomorphic sphere charts. Extending an intrinsic CR equivalence to such a chart remains external.
-- **Theorem 2.** For the $S^5$ family, the radial logarithmic jet bounds hold for the series on the right of (17). Their transfer to the Euclidean Bergman kernel assumes the harmonic system, its addition law, the vanishing of the complementary functions on the zero section, exact norm identities and density. Constructing this system for the domains remains external.
+- **Theorem 2.** For the $S^5$ family, the radial bounds as stated in Theorem 2 hold for the series on the right of (17). Their transfer to the Euclidean Bergman kernel assumes the harmonic system, its addition law, the vanishing of the complementary functions on the zero section, exact norm identities and density. Constructing this system for the domains remains external.
 
 To check the archived evidence with Python 3 and its standard library, run
 
@@ -64,7 +66,7 @@ tar -xJf ramadanov-lean4-l89.tar.xz
 (cd LEAN_BUNDLE && python3 -B check_bundle.py)
 ```
 
-The checker reads the complete compressed export and verifies its SHA-256, the declaration index, source inventory, axiom reports and saved kernel transcripts. It runs no new kernel replay. Inside the archive, read the scope clarifications in `README.md` together with `SCOPE_MANIFEST.md` and the types in `verification/statements.log`. The manuscript hash there identifies the published source used for the audit. The theorem statements and their line numbers are unchanged.
+The checker reads the complete compressed export and verifies its SHA-256, the declaration index, source inventory, axiom reports and saved kernel transcripts. It runs no new kernel replay. Inside the archive, read the scope clarifications in `README.md` together with `SCOPE_MANIFEST.md` and the types in `verification/statements.log`. The manuscript hash there identifies the published source used for the audit. The nine theorem statements are unchanged. Line references in the archive refer to that source. The sharper bound at the end of Section 8 and the extension to positive tensor powers in Section 9 are proved in the text only.
 
 ## Reproduce the calculations
 
